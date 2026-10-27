@@ -11,13 +11,15 @@
 本目录作为独立 Git 仓库管理。`v0.1.0-baseline` 标记机器教学与案例 Tutorial 拆分前的基线；该标签用于比较与恢复，不代表已完成实拍验收。
 
 - `main` 保存通过现有校验的版本。每次功能或模板调整从 `main` 新建分支，提交应能独立说明这次修改的目的。
-- 修改内容类型时，同步检查 `SKILL.md`、`config/content_profiles.yaml`、对应 `references/`、`schemas/`、`scripts/_common.py` 和受影响示例。
-- 合并前运行全部离线示例的 `scripts/check_run.py <示例目录> --no-export`。GitHub Actions 会自动执行同样的校验；校验通过说明现有格式、时长与引用规则满足要求，脚本的教学效果仍需人工审阅。
+- 修改内容类型时，同步检查 `SKILL.md`、`config/content_profiles.yaml`、对应 `references/`、`schemas/` 和 `scripts/_common.py`。
+- 合并前检查发布目录、Python 语法、配置与 Schema；GitHub Actions 会自动执行这些检查。涉及运行逻辑的变更还应使用本机开发样例或实际 run 执行 `scripts/check_run.py <目录> --no-export`。开发样例及其产物不提交到发布仓库，脚本的教学效果仍需人工审阅。
 - 用 `git diff v0.1.0-baseline` 对比基线，用 `git log --oneline --decorate` 查看提交记录。
 - 要撤销已提交的单次修改，先保存当前未提交工作，再执行 `git revert <提交号>`，生成可追溯的撤销提交。
 - 要查看旧版本而不切换当前工作目录，可执行 `git worktree add ../xtool-storyboard-baseline v0.1.0-baseline`。
 
-仓库保留 Skill、脚本、配置示例、模板及虚构产品的离线示例。真实资料源配置、密钥、`runs/` 中的产物与快照，以及 `scripts/doc_ids.json` 中的真实文档导出仅保存在本机。版本回滚不会恢复这些被排除的文件。
+仓库只保留 `SKILL.md`、必要的 `scripts/`、`references/`、`schemas/`、`templates/`、可分发的 `config/` 配置及仓库说明和校验配置。`source_registry.example.yaml` 是安装时必需的配置样板，保留在发布目录中。
+
+开发示例 `examples/`、运行目录 `runs/`、真实资料源配置、密钥及 `scripts/doc_ids.json` 中的真实文档导出仅保存在本机。它们不进入后续版本；Git 回滚不会恢复这些被排除的本机文件。原始基线标签仍保留清理前的历史快照。
 
 ## 安装
 
@@ -64,11 +66,10 @@ cp config/source_registry.example.yaml config/source_registry.yaml
 
 在 Claude 里说：「用 xtool-live-action-storyboard 做一条 XX 的软件教学视频方案」。它会按 `SKILL.md` 走完四个阶段，在方案、脚本、分镜三处停下等你确认。说「这次一路做完」可以跳过中途确认。
 
-手动跑一遍示例：
+实际产物的校验命令：
 
 ```bash
-cd scripts
-python check_run.py ../examples/software_tutorial_example
+python scripts/check_run.py runs/<run> --no-export
 ```
 
 ## 三种资料源的差异
@@ -132,18 +133,11 @@ sources/lark_raw/         飞书 raw 方式的原始输出
 
 引用链是 镜头 → 结论 → 文档 → 快照。只要有一条结论引用某文档，它的快照就要等分镜确认后才能删。manifest 里的结论和原文摘录不删，追溯链不断；要复核原文时按 `source_ref` 回门户或官网看。
 
-## 示例与验收
+## 验收
 
-`examples/` 下四个离线示例，全部基于 `examples/_fixture_kb/` 里**虚构**的 LM-Demo 机型与 Studio-Demo 软件。它们演示的是流程与格式，不是真实产品事实。
+发布检查验证 Skill 结构、Python 语法、JSON Schema、配置与内容类型一致性，并确认发布树不含开发示例、运行产物或本机私有配置。
 
-| 示例 | 类型 |
-|---|---|
-| `machine_training_example/` | 机器功能教学 |
-| `product_unboxing_example/` | 产品开箱 |
-| `service_troubleshooting_example/` | 售后排障 |
-| `software_tutorial_example/` | 软件教学 |
-
-验收（对每个示例运行 `check_run.py`，全部通过）：
+实际执行时，对 run 运行 `check_run.py` 检查以下要求；需要开发回归样例时使用本机保留的副本：
 
 - 所有事实性脚本内容都有内部或官方来源 → `validate_research.py` + `validate_timing.py`
 - 外部灵感来源不能成为产品事实依据 → `validate_research.py`

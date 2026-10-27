@@ -35,7 +35,7 @@ description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指
 ## 3. 前置条件
 
 - Python 3.10+，PyYAML。`jsonschema` 可选，没有就用内置校验。
-- 资料源配置：`config/source_registry.yaml`（复制 `.example.yaml` 填写）。没有真实配置时脚本会退回 example 并提示，此时只能跑 `examples/`。
+- 资料源配置：`config/source_registry.yaml`（复制 `.example.yaml` 填写）。没有真实配置时脚本会退回 example 并提示；该文件含占位值，配置完成前不要进行真实资料检索。
 - 飞书：本机 `lark-cli` 已登录。**Microsoft Store 版 Python 的子进程读不到 lark-cli 令牌**，此时用 raw 方式（见 §4.2）。
 - 所有脚本在 `scripts/` 目录下运行，或用绝对路径。
 
@@ -190,7 +190,7 @@ python scripts/checkpoint.py status runs/<run>
 
 ```
 SKILL.md                      本文
-README.md                     安装、配置、三种资料源、示例、验收
+README.md                     安装、配置、资料源、版本管理与验收
 config/
   source_registry.example.yaml   资料源注册表模板（复制为 source_registry.yaml）
   content_profiles.yaml          五种类型的必确认项、默认值、别名表、关卡
@@ -211,10 +211,6 @@ references/
   software_tutorial.md / product_promo.md
 templates/
   research_packet.md / proposal.md
-examples/
-  _fixture_kb/                虚构的示例知识库（LM-Demo、Studio-Demo）
-  source_registry.fixture.yaml
-  machine_training_example/ product_unboxing_example/
-  service_troubleshooting_example/ software_tutorial_example/
-runs/                         每次运行的产物（gitignore）
 ```
+
+发布仓库不包含开发示例、测试运行目录或历史产物。`runs/` 在实际执行时创建；本机已有的 `examples/` 和 `runs/` 均不纳入版本管理。

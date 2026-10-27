@@ -1,4 +1,4 @@
-name: Validate skill examples
+name: Validate release skill
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  examples:
+  skill:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,9 +18,39 @@ jobs:
           python-version: '3.13'
       - name: Install validation dependencies
         run: python -m pip install PyYAML jsonschema
-      - name: Check all offline examples
-        shell: bash
+      - name: Check release contents and skill structure
+        shell: python {0}
         run: |
-          for run in examples/*_example; do
-            python scripts/check_run.py "$run" --no-export || exit 1
-          done
+          import ast
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+          import yaml
+          from jsonschema import Draft7Validator
+
+          root = Path.cwd()
+          tracked = subprocess.check_output(['git', 'ls-files', '-z']).decode('utf-8').split('\0')
+          excluded = ('examples/', 'runs/', 'config/source_registry.yaml', 'config/secrets.env', 'scripts/doc_ids.json')
+          assert not any(p.startswith(excluded) for p in tracked if p), 'Local-only files entered release tree'
+          skill = (root / 'SKILL.md').read_text(encoding='utf-8')
+          metadata = yaml.safe_load(skill.split('---', 2)[1])
+          assert metadata['name'] == 'xtool-live-action-storyboard'
+          assert metadata.get('description'), 'Skill description is required'
+          for path in root.joinpath('scripts').glob('*.py'):
+              ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+          for path in root.joinpath('schemas').glob('*.json'):
+              Draft7Validator.check_schema(json.loads(path.read_text(encoding='utf-8')))
+          for path in root.joinpath('config').glob('*.yaml'):
+              yaml.safe_load(path.read_text(encoding='utf-8'))
+          sys.path.insert(0, str(root / 'scripts'))
+          from _common import CONTENT_TYPES, load_profiles
+          profiles = load_profiles()['profiles']
+          assert set(profiles) == set(CONTENT_TYPES), 'Profile types differ from CLI types'
+          for profile in profiles.values():
+              assert root.joinpath(profile['reference']).is_file(), 'Missing content type reference'
+          for path in root.joinpath('schemas').glob('*.json'):
+              content_type = json.loads(path.read_text(encoding='utf-8')).get('properties', {}).get('content_type', {})
+              if 'enum' in content_type:
+                  assert set(content_type['enum']) == set(CONTENT_TYPES), f'{path.name}: inconsistent content types'
+          print('Release skill checks passed.')

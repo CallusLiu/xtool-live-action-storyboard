@@ -1,9 +1,9 @@
 # 真实资料源配置含内部路径与 Wiki 节点，不入库
 config/source_registry.yaml
 
-# 每次运行的产物与资料快照含内部资料，不入库（examples/ 下的示例产物保留）
-runs/*
-!runs/.gitkeep
+# 发布仓库只保留 Skill 本体；运行产物、资料快照和开发示例仅留本机
+/runs/
+/examples/
 
 __pycache__/
 *.pyc
