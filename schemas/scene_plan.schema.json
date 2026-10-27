@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "scene_plan",
+  "description": "分镜与素材需求表。scene_plan.md / .csv 由 export_scene_plan.py 导出。",
+  "type": "object",
+  "required": ["version", "run_id", "content_type", "title", "target_duration_s", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": "1.0"},
+    "run_id": {"type": "string"},
+    "content_type": {"enum": ["machine_training", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
+    "title": {"type": "string"},
+    "target_duration_s": {"type": "number", "minimum": 1},
+    "global_notes": {"type": "array", "items": {"type": "string"}, "description": "全片通用的拍摄 / 录屏要求"},
+    "skipped_steps": {
+      "type": "array",
+      "description": "被引用的流程结论里，明确决定不拍的步骤及原因。漏步检查对这些步骤放行",
+      "items": {
+        "type": "object", "required": ["step", "reason"], "additionalProperties": false,
+        "properties": {
+          "step": {"type": "string", "pattern": "^C[0-9]{2,3}\\.[0-9]{1,2}$"},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "shots": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "section_id", "start_s", "end_s", "purpose", "visual_action", "voiceover", "on_screen_text", "material_mode", "material_needs", "evidence_refs", "pending_items"],
+        "additionalProperties": false,
+        "properties": {
+          "shot_id": {"type": "string", "pattern": "^[0-9]{2,3}$", "description": "镜号，全片唯一"},
+          "section_id": {"type": "string", "pattern": "^S[0-9]{2}$", "description": "对应脚本段落"},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "minimum": 0},
+          "purpose": {"type": "string", "minLength": 1, "description": "镜头目的：让观众理解什么"},
+          "visual_action": {"type": "string", "minLength": 1, "description": "画面与动作"},
+          "camera": {"type": "string", "description": "旧字段（景别 / 机位 / 运镜的抽象标签），已被 shooting 取代；保留只为兼容旧 run"},
+          "shooting": {
+            "type": "object",
+            "description": "拍摄方式：回答相机在哪、框住什么、焦点在哪、动不动与起落。实拍镜头必填，与 visual_action（人和机器做什么）严格分工",
+            "required": ["position", "frame", "focus", "movement"],
+            "additionalProperties": false,
+            "properties": {
+              "position": {"type": "string", "minLength": 1, "description": "相机位置：相对机器的方位、距离、高度、俯仰"},
+              "frame": {"type": "string", "minLength": 1, "description": "画框：画面边缘框住什么、切在哪、主体占比"},
+              "focus": {"type": "string", "minLength": 1, "description": "焦点：对准哪、要不要虚化、曝光按什么"},
+              "movement": {"type": "string", "minLength": 1, "description": "运镜与起落：固定还是动、起幅落幅是什么、哪段不能切不变焦"}
+            }
+          },
+          "voiceover": {
+            "type": "object",
+            "description": "本镜头内的口播。成片输出英文，中文供内部对照。无口播时两项都为空字符串",
+            "required": ["zh", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "zh": {"type": "string", "description": "中文，内部审阅用"},
+              "en": {"type": "string", "description": "英文，成片实际口播"}
+            }
+          },
+          "subtitle": {
+            "type": "object",
+            "description": "说明字幕：无口播时替代口播的完整句子，固定底部居中。成片输出英文，中文对照。有口播的片子可省略",
+            "required": ["zh", "en"],
+            "additionalProperties": false,
+            "properties": {"zh": {"type": "string"}, "en": {"type": "string"}}
+          },
+          "sfx": {"type": "string", "description": "必要时的点击声、提示音、特效音。不需要就省略或留空"},
+          "on_screen_text": {
+            "type": "object",
+            "description": "屏幕文字。内容写死，颜色 / 位置 / 大小 / 效果只是建议",
+            "required": ["zh", "en"],
+            "additionalProperties": false,
+            "properties": {
+              "zh": {"type": "string", "description": "中文内容，内部对照"},
+              "en": {"type": "string", "description": "英文内容，成片实际显示"},
+              "kind": {"type": "string", "description": "文字类型：标题卡 / 指引 / 标注 / 要点卡，多种用「+」连接，如「指引 + 标注」。说明字幕另走 subtitle 字段。有内容时必填"},
+              "color": {"type": "string", "description": "建议颜色，如「白字黑底」「品牌蓝」"},
+              "position": {"type": "string", "description": "建议位置，如「底部居中」「右上角」"},
+              "size": {"type": "string", "description": "建议大小，如「大标题」「中号字幕」「小号标注」"},
+              "effect": {"type": "string", "description": "建议效果，如「淡入停留 3 s」「逐条出现」，简单写"}
+            }
+          },
+          "material_mode": {"enum": ["shoot", "screen_recording", "reuse", "composite"]},
+          "material_needs": {"type": "string", "minLength": 1, "description": "要拍什么 / 要录什么 / 复用哪个资产 / 需合成什么"},
+          "screen_recording": {
+            "type": "object",
+            "description": "material_mode=screen_recording 时必填",
+            "required": ["software", "steps", "expected_ui_result"],
+            "additionalProperties": false,
+            "properties": {
+              "software": {"type": "string", "minLength": 1, "description": "软件名 + 版本 + 操作系统"},
+              "steps": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "expected_ui_result": {"type": "string", "minLength": 1},
+              "speed": {"enum": ["realtime", "speed_up", "cut"]},
+              "callouts": {"type": "array", "items": {"enum": ["highlight_box", "arrow", "step_label", "keystroke_badge", "blur_mask", "zoom"]}}
+            }
+          },
+          "reuse_asset_id": {"type": "string", "description": "material_mode=reuse 时填 source_registry.reuse_assets 的 id"},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^C[0-9]{2,3}(\\.[0-9]{1,2})?$"}, "description": "结论 id。结论带 steps 时必须引用到步（C36.3），不能只引用 C36"},
+          "evidence_note": {"type": "string", "description": "evidence_refs 为空时必填：为什么此镜头不需要资料依据"},
+          "pending_items": {"type": "array", "items": {"type": "string"}, "description": "只列阻碍执行的未知项"}
+        }
+      }
+    }
+  }
+}

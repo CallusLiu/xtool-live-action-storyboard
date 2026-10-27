@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "proposal",
+  "description": "Proposal 阶段的结构化摘要。proposal.md 是给人读的版本，二者的 target_duration_s 必须一致。",
+  "type": "object",
+  "required": ["version", "run_id", "content_type", "title", "audience", "platform", "target_duration_s", "aspect_ratio", "core_goal", "narrative_structure", "recommended", "material_mix", "information_boundary", "source_summary"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": "1.0"},
+    "run_id": {"type": "string"},
+    "content_type": {"enum": ["machine_training", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
+    "title": {"type": "string", "minLength": 1},
+    "audience": {"type": "string", "minLength": 1},
+    "platform": {"type": "string"},
+    "target_duration_s": {"type": "number", "minimum": 1},
+    "aspect_ratio": {"type": "string"},
+    "language": {"type": "string"},
+    "core_goal": {"type": "string", "minLength": 1, "description": "一句话：看完观众能做什么"},
+    "narrative_structure": {"type": "string", "minLength": 1},
+    "recommended": {
+      "type": "object",
+      "required": ["name", "outline", "why"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "outline": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["section", "duration_s", "content"], "additionalProperties": false,
+            "properties": {
+              "section": {"type": "string"},
+              "duration_s": {"type": "number", "minimum": 0},
+              "content": {"type": "string"}
+            }
+          }
+        },
+        "why": {"type": "string"}
+      }
+    },
+    "alternatives": {
+      "type": "array", "maxItems": 2,
+      "items": {
+        "type": "object", "required": ["name", "difference", "when_to_choose"], "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "difference": {"type": "string"},
+          "when_to_choose": {"type": "string"}
+        }
+      }
+    },
+    "decision_log": {
+      "type": "array",
+      "description": "精简决策记录：为什么选推荐方案而不是备选",
+      "items": {
+        "type": "object", "required": ["decision", "options_considered", "reason"], "additionalProperties": false,
+        "properties": {
+          "decision": {"type": "string"},
+          "options_considered": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+          "reason": {"type": "string"},
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "material_mix": {
+      "type": "object",
+      "required": ["shoot", "screen_recording", "reuse", "composite"],
+      "additionalProperties": false,
+      "description": "计划时长占比，四项之和应为 1",
+      "properties": {
+        "shoot": {"type": "number", "minimum": 0, "maximum": 1},
+        "screen_recording": {"type": "number", "minimum": 0, "maximum": 1},
+        "reuse": {"type": "number", "minimum": 0, "maximum": 1},
+        "composite": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "information_boundary": {
+      "type": "object",
+      "required": ["confirmed", "pending"],
+      "additionalProperties": false,
+      "properties": {
+        "confirmed": {"type": "array", "items": {"type": "string"}, "description": "已证实、可进脚本的要点，引用 claim id"},
+        "pending": {"type": "array", "items": {"type": "string"}, "description": "待确认项，引用 gap 或 pending claim"},
+        "excluded": {"type": "array", "items": {"type": "string"}, "description": "明确不讲的内容及原因"}
+      }
+    },
+    "source_summary": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["doc_id", "title", "authority"], "additionalProperties": false,
+        "properties": {
+          "doc_id": {"type": "string"},
+          "title": {"type": "string"},
+          "authority": {"enum": ["canonical", "official", "inspiration_only"]},
+          "used_for": {"type": "string"}
+        }
+      }
+    }
+  }
+}

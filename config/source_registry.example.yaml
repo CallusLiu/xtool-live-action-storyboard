@@ -1,0 +1,93 @@
+# 资料源注册表（示例）。复制为 source_registry.yaml 后填写真实值。
+# source_registry.yaml 已在 .gitignore 中，不会被提交。
+#
+# authority 只允许三档，决定该来源能证明什么：
+#   canonical        内部知识库 / 已验证 SOP。可证明一切事实。
+#   official         xTool 官网 / 官方 Wiki / 官方教程与下载页。可证明一切事实。
+#   inspiration_only 外部网页。只能参考镜头节奏、教学形式、视觉案例，
+#                    不能证明规格、步骤、UI、售后判断、安全要求。
+#
+# 权威优先级：canonical > official > inspiration_only
+# 同一事实内部与官方冲突时，以内部为准并在 research_packet 中记录冲突。
+
+sources:
+  - id: internal-kb
+    type: local_directory
+    authority: canonical
+    label: 内部知识库
+    # Windows 路径用正斜杠
+    path: C:/path/to/knowledge-base
+    include: ["*.md", "*.txt", "*.docx", "*.pdf"]
+    exclude_dirs: [".git", "node_modules", "_archive"]
+    # 按文件名或相对路径排除目录说明、索引页等无产品事实的文件
+    exclude_files: ["README.md", "index.md", "目录.md"]
+    # 始终登记的文档（不看关键词）：拍摄 / 录屏通用要求、复用素材清单这类制作 SOP，
+    # 它们不含机型词，按主题检索永远搜不到，但每条片子都要用
+    always_include: ["sop/*", "制作规范/*"]
+
+  - id: xtool-kb
+    type: xtool_kb_api
+    authority: canonical
+    label: xTool 内部知识库（检索接口）
+    # 接入说明：references/xtool_kb_api.md。令牌区分环境，测试令牌只能打测试环境。
+    base_url: https://dtc-api-test.xtool.com/divi-api      # 生产：https://dtc-api.xtool.com/divi-api
+    # 令牌绝不写在这里。脚本先读环境变量，再读 token_file（形如 XTOOL_KB_TOKEN=xxx 的一行，文件已在 .gitignore）。
+    token_env: XTOOL_KB_TOKEN
+    token_file: config/secrets.env
+    top_k: 10
+    # 可选：在令牌授权范围内收窄到某些知识库 / 目录；越界会被接口静默忽略
+    scope: []
+    #  - kb_id: "2001"
+    #    collection_ids: ["4001"]
+    # 可选：固定附带的产品型号判别信号（关键词里形如 F2 Ultra / M1 的词会自动附带）
+    product_models: []
+
+  - id: feishu-wiki
+    type: lark_wiki
+    authority: canonical
+    label: 飞书 Wiki
+    # 通过本机已登录的 lark-cli 读取，不在此处存任何凭证。
+    identity: user
+    # 允许遍历的根节点。每项给 Wiki 链接或 node_token，label 只是给人看的。
+    root_nodes: []
+    #  - url: https://xxx.feishu.cn/wiki/XXXXXXXXXXXXXXXXXXXX
+    #    label: 产品培训资料
+    max_depth: 3          # 从根节点向下最多遍历几层
+    max_nodes: 200        # 单次运行最多登记多少节点，防止全库遍历
+    fetch_types: [docx]   # MVP 只拉 docx 正文；sheet/bitable 只登记标题
+
+  - id: official-wiki
+    type: web_allowlist
+    authority: official
+    label: xTool 官网与官方 Wiki
+    # 只有这些域名下的页面可标为 official。子域名需逐个列出。
+    allowed_domains: []
+    #  - support.xtool.com   # 官方支持中心，文章页服务端渲染可直接抓
+    #  - wiki.xtool.cn       # 官方 Wiki
+    # 每次运行的起点页面。脚本只抓这些 URL，外加从种子页跟一层同域、匹配 follow_pattern 的链接。
+    seed_urls: []
+    #  - https://support.xtool.com/product/70
+    follow_links: true
+    follow_pattern: "/article/"
+    max_follow: 20
+
+  - id: external-reference
+    type: web_search
+    authority: inspiration_only
+    label: 外部视觉与形式参考
+    # 该来源不由脚本抓取，由 Claude 在对话中用 WebSearch 完成，
+    # 结果只能登记为 inspiration_only。
+
+# 可复用素材（reuse 模式引用）。路径相对框架根目录或绝对路径。
+reuse_assets:
+  - id: intro
+    label: 通用片头
+    path: ../../_srckeep/片头.mp4
+    duration_s: 5
+  - id: outro
+    label: 通用片尾
+    path: ../../_srckeep/片尾.mp4
+    duration_s: 3
+  - id: bg-loop
+    label: 背景循环
+    path: ../../_srckeep/背景.mp4

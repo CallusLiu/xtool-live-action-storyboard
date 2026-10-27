@@ -1,0 +1,874 @@
+{
+  "version": "1.0",
+  "run_id": "machine_training_example",
+  "content_type": "machine_training",
+  "topic": "LM-Demo 切割 3 mm 椴木胶合板",
+  "generated_at": "2026-09-22T12:00:33+08:00",
+  "keywords": [
+    "LM-Demo",
+    "Studio-Demo",
+    "切割",
+    "对焦",
+    "护目镜",
+    "拍摄",
+    "排烟",
+    "片头",
+    "胶合板"
+  ],
+  "documents": [
+    {
+      "doc_id": "D01",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "machines/LM-Demo_材料参数表_胶合板.md",
+      "title": "LM-Demo 材料参数表 · 3 mm 椴木胶合板",
+      "version_or_date": "2026-09-22T11:44:19+08:00",
+      "retrieved_at": "2026-09-22T12:00:33+08:00",
+      "snapshot_path": "sources/snapshots/D01.txt",
+      "content_hash": "04a5eef78dae"
+    },
+    {
+      "doc_id": "D02",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "machines/LM-Demo_快速上手指南.md",
+      "title": "LM-Demo 快速上手指南",
+      "version_or_date": "2026-09-22T11:44:07+08:00",
+      "retrieved_at": "2026-09-22T12:00:33+08:00",
+      "snapshot_path": "sources/snapshots/D02.txt",
+      "content_hash": "57598357b1b6"
+    },
+    {
+      "doc_id": "D03",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "unboxing/LM-Demo_卖点与不可声称事项.md",
+      "title": "LM-Demo 核心卖点与不可声称事项（对外口径）",
+      "version_or_date": "2026-09-22T11:44:38+08:00",
+      "retrieved_at": "2026-09-22T12:00:33+08:00",
+      "snapshot_path": "sources/snapshots/D03.txt",
+      "content_hash": "e44af7120b3f"
+    },
+    {
+      "doc_id": "D04",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "unboxing/LM-Demo_包装清单.md",
+      "title": "LM-Demo 标准版包装清单",
+      "version_or_date": "2026-09-22T11:44:27+08:00",
+      "retrieved_at": "2026-09-22T12:00:33+08:00",
+      "snapshot_path": "sources/snapshots/D04.txt",
+      "content_hash": "ae43dee82f34"
+    },
+    {
+      "doc_id": "D05",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md",
+      "title": "Studio-Demo v2.3 · 导入图片与设置图层（Windows）",
+      "version_or_date": "2026-09-22T11:45:06+08:00",
+      "retrieved_at": "2026-09-22T12:00:33+08:00",
+      "snapshot_path": "sources/snapshots/D05.txt",
+      "content_hash": "b9b06e02ea9b"
+    },
+    {
+      "doc_id": "D06",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "service/LM-Demo_排障_作业中不出光.md",
+      "title": "LM-Demo 排障手册 · 作业中不出光",
+      "version_or_date": "2026-09-22T11:44:53+08:00",
+      "retrieved_at": "2026-09-22T12:00:33+08:00",
+      "snapshot_path": "sources/snapshots/D06.txt",
+      "content_hash": "8e3a82d94c51"
+    },
+    {
+      "doc_id": "D07",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "README.md",
+      "title": "示例知识库（fixture）",
+      "version_or_date": "2026-09-22T11:43:52+08:00",
+      "retrieved_at": "2026-09-22T12:00:33+08:00",
+      "snapshot_path": "sources/snapshots/D07.txt",
+      "content_hash": "a936a86e64e6"
+    },
+    {
+      "doc_id": "D08",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "sop/复用素材与拍摄通用要求.md",
+      "title": "视频复用素材与拍摄通用要求",
+      "version_or_date": "2026-09-22T11:45:14+08:00",
+      "retrieved_at": "2026-09-22T12:03:08+08:00",
+      "snapshot_path": "sources/snapshots/D08.txt",
+      "content_hash": "14670cf436a5"
+    },
+    {
+      "doc_id": "D09",
+      "source_id": "external-reference",
+      "authority": "inspiration_only",
+      "ref": "https://example.com/laser-plywood-cutting-tutorial-reference",
+      "title": "（示例占位）同类桌面激光切割教学视频",
+      "version_or_date": "2026-09-22（登记日）",
+      "retrieved_at": "2026-09-22T12:05:00+08:00",
+      "note": "示例占位 URL。真实使用时用 WebSearch 找到的外部教学视频替换；只能借镜头形式，不能借任何产品事实。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "LM-Demo 主机标配 10 W 激光模组，出厂已安装。",
+      "kind": "fact",
+      "doc_id": "D04",
+      "source_ref": "unboxing/LM-Demo_包装清单.md · 包装清单表 第 1 行",
+      "authority": "canonical",
+      "version_or_date": "包装清单 生产版本 PL-2026-08，updated 2026-08-01",
+      "evidence_excerpt": "| 1 | LM-Demo 主机（含 10 W 激光模组，出厂已安装） | 1 | 主箱中层 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "machine_model"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C02",
+      "claim": "胶合板参数表中的参数由示例工艺组在 LM-Demo 10 W 模组上测试得出。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 文首说明",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "以下参数为虚构演示值，由「示例工艺组」在 LM-Demo 10 W 模组上测试。",
+      "usable_for": [
+        "script"
+      ],
+      "covers": [
+        "machine_model",
+        "material"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C03",
+      "claim": "配套软件为 Studio-Demo 2.3.x，适用 Windows 10 / 11；macOS 版本菜单位置相同，快捷键把 Ctrl 换成 Cmd。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · 适用版本",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "适用版本：Studio-Demo 2.3.x，Windows 10 / 11。macOS 版本菜单位置相同，快捷键把 Ctrl 换成 Cmd。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "machine_model"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C04",
+      "claim": "LM-Demo 标准版随机附带：对焦尺 1 个、排烟管 1.5 m 1 根、蜂窝板 1 块、3 mm 椴木胶合板样品 3 片、护目镜 1 副。",
+      "kind": "fact",
+      "doc_id": "D04",
+      "source_ref": "unboxing/LM-Demo_包装清单.md · 包装清单表 第 4–8 行",
+      "authority": "canonical",
+      "version_or_date": "包装清单 生产版本 PL-2026-08，updated 2026-08-01",
+      "evidence_excerpt": "| 4 | 对焦尺 | 1 | 主箱上层右格 |\n| 5 | 排烟管 1.5 m | 1 | 主箱上层右格 |\n| 6 | 蜂窝板 | 1 | 主箱底层 |\n| 7 | 3 mm 椴木胶合板样品 | 3 | 主箱底层 |\n| 8 | 护目镜 | 1 | 配件盒 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "machine_model",
+        "material"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C05",
+      "claim": "3 mm 椴木胶合板切割参数：功率 100%、速度 6 mm/s、1 遍，单遍切透，背面轻微焦边。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 参数表 第 1 行「切割」",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "| 切割 | 100% | 6 mm/s | 1 | — | 单遍切透，背面轻微焦边 |",
+      "usable_for": [
+        "script",
+        "shot",
+        "screen_recording"
+      ],
+      "covers": [
+        "material"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C06",
+      "claim": "3 mm 椴木胶合板低焦边切割备选参数：功率 90%、速度 4 mm/s、2 遍，焦边更浅，耗时约 2 倍。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 参数表 第 2 行「切割（低焦边）」",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "| 切割（低焦边） | 90% | 4 mm/s | 2 | — | 两遍，焦边更浅，耗时约 2 倍 |",
+      "usable_for": [
+        "script"
+      ],
+      "covers": [
+        "material"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C07",
+      "claim": "参数基于对焦尺标准对焦；对焦偏差超过 1 mm 时切割可能不穿透。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 使用说明 第 1 条",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "参数基于对焦尺标准对焦。对焦偏差超过 1 mm 时切割可能不穿透。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "material",
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C08",
+      "claim": "板材下方务必使用蜂窝板；直接放在底板上会在背面产生大面积回烟焦痕。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 使用说明 第 3 条",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "板材下方务必使用蜂窝板，直接放在底板上会在背面产生大面积回烟焦痕。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "steps",
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C09",
+      "claim": "胶合板受潮后切割效果明显变差，开封后应密封保存。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 使用说明 第 2 条",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "胶合板受潮后切割效果明显变差，开封后请密封保存。",
+      "usable_for": [
+        "script"
+      ],
+      "covers": [
+        "material",
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C10",
+      "claim": "对外口径中「3 mm 胶合板单遍切透」的依据是材料参数表，可表述为「3 mm 椴木胶合板一遍切透」。",
+      "kind": "fact",
+      "doc_id": "D03",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md · 可对外表述的卖点 表 第 5 行",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3，updated 2026-08-20",
+      "evidence_excerpt": "| 3 mm 胶合板单遍切透 | 材料参数表 | 「3 mm 椴木胶合板一遍切透」 |",
+      "usable_for": [
+        "script"
+      ],
+      "covers": [
+        "material"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C11",
+      "claim": "对外表述不得使用「无烟」「零气味」，只能说「配合排烟使用」。",
+      "kind": "fact",
+      "doc_id": "D03",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md · 不可声称事项 第 4 条",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3，updated 2026-08-20",
+      "evidence_excerpt": "不得使用「无烟」「零气味」等表述，只能说「配合排烟使用」。",
+      "usable_for": [
+        "script"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C12",
+      "claim": "排烟管一端接到机身后部的排烟口，另一端引至窗外或过滤器。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §1 放置与连接 第 3 步",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "将排烟管一端接到机身后部的排烟口，另一端引至窗外或过滤器。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C13",
+      "claim": "按机身右前方电源键开机，指示灯从白色呼吸变为常亮蓝色即表示就绪。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §2 开机",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "按下机身右前方的电源键，指示灯从白色呼吸变为常亮蓝色即表示就绪。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C14",
+      "claim": "电源键旁的红色按钮为急停键，任何情况下按下即刻停止出光和运动。",
+      "kind": "safety",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §2 开机",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "电源键旁的红色按钮为急停键，任何情况下按下即刻停止出光和运动。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C15",
+      "claim": "放料：打开上盖，把材料平放在蜂窝板上，材料不要压住四周的定位边。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §3 放置材料与对焦 第 1 步",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "打开上盖，把材料平放在蜂窝板上，材料不要压住四周的定位边。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C16",
+      "claim": "对焦：把随机附带的对焦尺立在材料表面，下调激光模组直到模组底部刚好触到对焦尺顶端，再锁紧模组两侧的旋钮。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §3 放置材料与对焦 第 2 步",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "使用随机附带的对焦尺：把对焦尺立在材料表面，下调激光模组直到模组底部刚好触到对焦尺顶端，锁紧模组两侧的旋钮。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C17",
+      "claim": "对焦后关闭上盖；上盖未关闭时机器不会出光。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §3 放置材料与对焦 第 3 步",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "关闭上盖。上盖未关闭时机器不会出光。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "steps",
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C18",
+      "claim": "开始加工：在 Studio-Demo 点击右上角「开始」，机器先走一遍边框预览；确认位置无误后按下机身电源键（此时电源键闪烁）开始加工。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §4 开始加工",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "在 Studio-Demo 中点击右上角「开始」，机器会先走一遍边框预览；确认位置无误后，按下机身电源键（此时电源键闪烁）开始加工。",
+      "usable_for": [
+        "script",
+        "shot",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C19",
+      "claim": "加工结束后机器发出两声提示音，等待 10 秒排烟后再打开上盖取件。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §6 加工完成",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "加工结束后机器发出两声提示音，等待 10 秒排烟后再打开上盖取件。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C20",
+      "claim": "Studio-Demo 2.3.x（Windows 10 / 11）导入图片路径：顶部菜单「文件」→「导入」，或快捷键 Ctrl+I。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §1 导入图片",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "路径：顶部菜单「文件」→「导入」，或快捷键 Ctrl+I。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C21",
+      "claim": "Studio-Demo 2.3.x（Windows）导入后预期：图片出现在画布中央，四周有蓝色选择框和 8 个缩放手柄；右侧「图层」面板新增一行，颜色自动分配。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §1 导入图片 · 预期结果",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "预期结果：图片出现在画布中央，四周有蓝色选择框和 8 个缩放手柄；右侧「图层」面板新增一行，颜色为自动分配。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C22",
+      "claim": "Studio-Demo 2.3.x 导入支持格式：PNG、JPG、SVG、DXF。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §1 导入图片",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "支持格式：PNG、JPG、SVG、DXF。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C23",
+      "claim": "Studio-Demo 2.3.x（Windows）设置加工方式：在「图层」面板点击该图层，下方「加工参数」面板出现「雕刻」「切割」「仅显示」三个选项。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "在「图层」面板点击该图层，下方「加工参数」面板出现三个选项：「雕刻」「切割」「仅显示」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C24",
+      "claim": "Studio-Demo 2.3.x（Windows）选择「切割」后出现功率、速度、遍数三个输入框。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "选择「切割」后出现功率、速度、遍数三个输入框；选择「雕刻」后额外出现「线间距」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C25",
+      "claim": "Studio-Demo 2.3.x（Windows）设为「切割」后，图层行右侧出现剪刀图标；「仅显示」的图层在预览与加工时被忽略。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §3 设置图层加工方式 · 预期结果",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "预期结果：图层行右侧出现加工方式图标（雕刻为网格、切割为剪刀）。「仅显示」的图层在预览与加工时被忽略。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps",
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C26",
+      "claim": "Studio-Demo 2.3.x（Windows）预览：点击顶部工具栏「预览」按钮，弹出预览窗口，显示加工路径和预计时长。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §4 预览",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "点击顶部工具栏「预览」按钮，弹出预览窗口，显示加工路径和预计时长。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C27",
+      "claim": "Studio-Demo 2.3.x（Windows）预览窗口底部显示「预计时长 mm:ss」；若有图层功率为 0，顶部出现黄色提示条「存在功率为 0 的图层」。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §4 预览 · 预期结果",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "预期结果：预览窗口底部显示「预计时长 mm:ss」。若有图层功率为 0，预览窗口顶部出现黄色提示条「存在功率为 0 的图层」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps",
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C28",
+      "claim": "Studio-Demo 2.3.x「切割」图层的功率、速度输入框单位与参数表的单位（% 与 mm/s）一致，可直接输入 100 / 6 / 1。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md · §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11，文档 updated 2026-09-02",
+      "evidence_excerpt": "选择「切割」后出现功率、速度、遍数三个输入框；选择「雕刻」后额外出现「线间距」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "steps"
+      ],
+      "status": "pending",
+      "pending_reason": "软件教程只说明出现三个输入框，未写功率、速度输入框的单位是否为 % 与 mm/s，也未说明是否与参数表 D01 一致。排障手册 D06 步 4 提到「参数面板功率显示 0%」，可推断功率以 % 显示，但速度单位仍无依据。找 Studio-Demo 软件组确认；录屏时对照界面核对，不一致则停下反馈。"
+    },
+    {
+      "id": "C29",
+      "claim": "加工过程中人不得离开机器。",
+      "kind": "safety",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §5 安全注意事项 第 1 条",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "加工过程中人不得离开机器。",
+      "usable_for": [
+        "script",
+        "safety_note"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C30",
+      "claim": "上盖开启时不要用手触碰模组下方。",
+      "kind": "safety",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §5 安全注意事项 第 2 条",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "上盖开启时不要用手触碰模组下方。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C31",
+      "claim": "加工木材、皮革等材料必须接排烟管并开启排烟。",
+      "kind": "safety",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §5 安全注意事项 第 3 条",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "加工木材、皮革等材料必须接排烟管并开启排烟。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "risks",
+        "steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C32",
+      "claim": "若出现持续明火，立即按急停键并关闭上盖，不要打开上盖吹气。",
+      "kind": "safety",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md · §5 安全注意事项 第 4 条",
+      "authority": "canonical",
+      "version_or_date": "用户手册节选 updated 2026-08-14",
+      "evidence_excerpt": "若出现持续明火，立即按急停键并关闭上盖，不要打开上盖吹气。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C33",
+      "claim": "常见失败·局部没切透：原因是板材不平或对焦偏差；处理为用压条压平、重新对焦。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 常见失败 表 第 1 行",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "| 局部没切透 | 板材不平或对焦偏差 | 用压条压平；重新对焦 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C34",
+      "claim": "常见失败·边缘发黑严重：原因是速度过低或排烟不足；处理为提高速度或分两遍、检查排烟。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md · 常见失败 表 第 2 行",
+      "authority": "canonical",
+      "version_or_date": "参数表 updated 2026-07-30（已验证参数表，LM-Demo 10 W 模组）",
+      "evidence_excerpt": "| 边缘发黑严重 | 速度过低或排烟不足 | 提高速度或分两遍；检查排烟 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C35",
+      "claim": "排障手册前置条件要求：佩戴护目镜；上盖开启期间不要给机器上电出光。",
+      "kind": "safety",
+      "doc_id": "D06",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md · 前置条件 第 3 条",
+      "authority": "canonical",
+      "version_or_date": "售后排障 SOP updated 2026-08-25，适用固件 v1.4 及以上",
+      "evidence_excerpt": "佩戴护目镜；上盖开启期间不要给机器上电出光。",
+      "usable_for": [
+        "script",
+        "safety_note"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C36",
+      "claim": "Studio-Demo 中图层功率为 0 或被设为「仅显示」时，机器只运动不出光（参数面板功率显示 0%）。",
+      "kind": "fact",
+      "doc_id": "D06",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md · 诊断步骤 表 第 4 行",
+      "authority": "canonical",
+      "version_or_date": "售后排障 SOP updated 2026-08-25，适用固件 v1.4 及以上",
+      "evidence_excerpt": "| 4 | Studio-Demo 中该图层功率是否为 0，或图层被设为「仅显示」 | 参数面板功率显示 0% | 设置正确功率 |",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "risks"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C37",
+      "claim": "通用片头 intro 时长 5 s，用于所有对外视频开头；通用片尾 outro 时长 3 s，用于所有对外视频结尾。",
+      "kind": "fact",
+      "doc_id": "D08",
+      "source_ref": "sop/复用素材与拍摄通用要求.md · 复用素材 表 第 1–2 行",
+      "authority": "canonical",
+      "version_or_date": "内部制作 SOP updated 2026-09-10",
+      "evidence_excerpt": "| intro | 通用片头 | 5 s | 所有对外视频开头 |\n| outro | 通用片尾 | 3 s | 所有对外视频结尾 |",
+      "usable_for": [
+        "shot"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C38",
+      "claim": "背景循环 bg-loop 用作章节卡、要点卡底图。",
+      "kind": "fact",
+      "doc_id": "D08",
+      "source_ref": "sop/复用素材与拍摄通用要求.md · 复用素材 表 第 3 行",
+      "authority": "canonical",
+      "version_or_date": "内部制作 SOP updated 2026-09-10",
+      "evidence_excerpt": "| bg-loop | 背景循环 | 循环 | 章节卡、要点卡底图 |",
+      "usable_for": [
+        "shot"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C39",
+      "claim": "涉及机器操作的镜头，操作者必须佩戴护目镜入镜。",
+      "kind": "fact",
+      "doc_id": "D08",
+      "source_ref": "sop/复用素材与拍摄通用要求.md · 拍摄通用要求 第 5 条",
+      "authority": "canonical",
+      "version_or_date": "内部制作 SOP updated 2026-09-10",
+      "evidence_excerpt": "涉及机器操作的镜头，操作者必须佩戴护目镜入镜。",
+      "usable_for": [
+        "shot",
+        "safety_note"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C40",
+      "claim": "同类教学视频常用正俯拍交代放料位置，对焦动作用手部特写，参数输入用录屏并叠参数字幕。",
+      "kind": "style_reference",
+      "doc_id": "D09",
+      "source_ref": "https://example.com/laser-plywood-cutting-tutorial-reference · 示例占位",
+      "authority": "inspiration_only",
+      "version_or_date": "2026-09-22（登记日，占位）",
+      "evidence_excerpt": "示例占位摘录：00:35 正俯拍交代材料放置位置；00:50 对焦尺特写；01:20 录屏输入参数并叠字幕。",
+      "usable_for": [
+        "style_reference"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    }
+  ],
+  "gaps": [
+    {
+      "topic": "machine_model",
+      "question": "LM-Demo 当前固件版本与 Studio-Demo 2.3.x 的对应关系未在任何文档中给出（排障手册仅写「适用固件：v1.4 及以上」）。实拍与录屏应以哪个固件 / 软件版本组合为准？",
+      "blocks": [
+        "script"
+      ],
+      "owner": "产品经理 / Studio-Demo 软件组",
+      "status": "open"
+    },
+    {
+      "topic": "risks",
+      "question": "快速上手指南 §5 安全注意事项没有写「佩戴护目镜」，护目镜要求只见于排障手册前置条件（C35）和拍摄 SOP（C39）。全片安全提示里的护目镜一句是否需要按用户手册口径补充依据？",
+      "blocks": [
+        "none"
+      ],
+      "owner": "文档组 / 安全负责人",
+      "status": "open"
+    },
+    {
+      "topic": "material",
+      "question": "参数表未说明测试时是否使用空气辅助；包装清单写明标准版不含空气辅助套件。按 C05 参数在无空气辅助的标准版上是否能复现「单遍切透」？",
+      "blocks": [
+        "none"
+      ],
+      "owner": "示例工艺组",
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "machine_model": "covered",
+    "material": "covered",
+    "steps": "covered",
+    "risks": "covered"
+  }
+}

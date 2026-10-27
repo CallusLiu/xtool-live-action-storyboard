@@ -1,0 +1,135 @@
+# 内容类型配置。SKILL.md 按 content_type 读取对应 profile。
+version: 1
+
+# 确认关卡。默认这三个阶段写完后停下等人确认；Research 不设关卡。
+# 用户说「这次一路做完」时，checkpoint.py 记录 approval_policy=all_at_once，关卡不再阻断。
+gates: [proposal, script, scene_plan]
+
+defaults:
+  aspect_ratio: "16:9"
+  platform: youtube
+  # 成片对外输出英文；中文是给内部审阅的对照。口播与屏幕文字都写 zh / en 两份。
+  output_language: en-US
+  internal_language: zh-CN
+
+# 机型 / 软件 / 平台别名表。只用于检索召回，不是事实来源。
+# 名称之间的对应关系（例如 XCS 是否即 xTool Studio 的旧称）也属于产品事实，
+# 未在知识库中确认前，脚本里不要写「原名 / 现名」这类说法。
+glossary:
+  - canonical: xTool Studio
+    kind: software
+    aliases: [Studio, XCS, xTool Creative Space]
+    note: 别名待确认，请按实际补充或删除
+  - canonical: Atomm
+    kind: platform
+    aliases: [Atomm 平台]
+    note: 别名待补充
+
+profiles:
+  machine_training:
+    label: 机器案例 / 功能 / 操作教学
+    default_duration_s: 240
+    duration_range_s: [90, 480]
+    audience_default: 已有该机器、第一次做这道工艺的用户
+    narrative_structure: 目标预告 → 准备 → 分步操作 → 收尾检视 → 核心要点
+    tone: 清晰、准确、可照做
+    required_confirmations:
+      - key: machine_model
+        label: 机型、配件、软件版本
+        blocks: [proposal]
+      - key: material
+        label: 材料与加工参数
+        blocks: [script]
+      - key: steps
+        label: 完整操作步骤与每步预期结果
+        blocks: [script]
+      - key: risks
+        label: 风险点、常见失败原因、停止条件
+        blocks: [script]
+    safety_note_required: true
+    material_mix_hint: {shoot: 0.6, screen_recording: 0.2, reuse: 0.1, composite: 0.1}
+    reference: references/machine_training.md
+
+  product_unboxing:
+    label: 产品开箱 / 配件介绍 / 卖点演示
+    default_duration_s: 180
+    duration_range_s: [60, 360]
+    audience_default: 刚收到货或考虑购买的用户
+    narrative_structure: 开箱 → 逐件清点 → 核心卖点演示 → 首次开机提示
+    tone: 直接、有条理、不夸大
+    required_confirmations:
+      - key: packing_list
+        label: 包装清单（每件物品名称与数量）
+        blocks: [proposal]
+      - key: selling_points
+        label: 核心卖点及其依据
+        blocks: [script]
+      - key: not_claimable
+        label: 不可声称事项（合规 / 营销红线）
+        blocks: [script]
+    safety_note_required: false
+    material_mix_hint: {shoot: 0.8, screen_recording: 0.0, reuse: 0.1, composite: 0.1}
+    reference: references/product_unboxing.md
+
+  service_troubleshooting:
+    label: 售后排障 / 异常诊断 / 维护教程
+    default_duration_s: 180
+    duration_range_s: [60, 420]
+    audience_default: 遇到该症状的用户或一线售后
+    narrative_structure: 症状确认 → 前置检查 → 逐项诊断 → 处理 → 何时停止并联系售后
+    tone: 冷静、逐条、先排除再动手
+    required_confirmations:
+      - key: symptom
+        label: 症状描述与适用机型 / 版本
+        blocks: [proposal]
+      - key: preconditions
+        label: 诊断前置条件（断电、冷却、工具）
+        blocks: [script]
+      - key: diagnosis_steps
+        label: 诊断步骤顺序与每步判断依据
+        blocks: [script]
+      - key: stop_conditions
+        label: 停止条件与转售后的判据
+        blocks: [script]
+    safety_note_required: true
+    material_mix_hint: {shoot: 0.6, screen_recording: 0.1, reuse: 0.1, composite: 0.2}
+    reference: references/service_troubleshooting.md
+
+  software_tutorial:
+    label: 软件功能教学 / 工作流演示 / 设置教程
+    default_duration_s: 150
+    duration_range_s: [45, 360]
+    audience_default: 已安装软件、第一次用该功能的用户
+    narrative_structure: 目标结果预告 → 入口 → 分步操作 → 结果核对 → 常见误操作
+    tone: 简短、只说意图和结果、不念光标
+    required_confirmations:
+      - key: software_version
+        label: 软件名称、版本号、操作系统
+        blocks: [proposal]
+      - key: ui_path
+        label: 关键 UI 路径（菜单 / 面板 / 按钮名称）
+        blocks: [script]
+      - key: expected_result
+        label: 每步预期界面结果
+        blocks: [script]
+    safety_note_required: false
+    material_mix_hint: {shoot: 0.1, screen_recording: 0.7, reuse: 0.1, composite: 0.1}
+    reference: references/software_tutorial.md
+
+  product_promo:
+    label: 产品宣传 / 功能介绍 / 活动素材
+    default_duration_s: 60
+    duration_range_s: [15, 120]
+    audience_default: 潜在购买者
+    narrative_structure: 痛点或场景 → 产品出场 → 三个功能点 → 行动号召
+    tone: 简洁、有节奏、每句可证
+    required_confirmations:
+      - key: product_facts
+        label: 出现在画面或口播中的每条规格 / 功能
+        blocks: [script]
+      - key: not_claimable
+        label: 不可声称事项
+        blocks: [script]
+    safety_note_required: false
+    material_mix_hint: {shoot: 0.6, screen_recording: 0.1, reuse: 0.2, composite: 0.1}
+    reference: references/product_promo.md

@@ -1,0 +1,724 @@
+{
+  "version": "1.0",
+  "run_id": "service_troubleshooting_example",
+  "content_type": "service_troubleshooting",
+  "topic": "LM-Demo 作业中不出光自查",
+  "generated_at": "2026-09-22T12:00:58+08:00",
+  "keywords": [
+    "LM-Demo",
+    "上盖",
+    "不出光",
+    "保护贴",
+    "功率",
+    "复用素材",
+    "录屏通用要求",
+    "拍摄通用要求",
+    "排障",
+    "镜片"
+  ],
+  "documents": [
+    {
+      "doc_id": "D01",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "service/LM-Demo_排障_作业中不出光.md",
+      "title": "LM-Demo 排障手册 · 作业中不出光",
+      "version_or_date": "2026-09-22T11:44:53+08:00",
+      "retrieved_at": "2026-09-22T12:00:58+08:00",
+      "snapshot_path": "sources/snapshots/D01.txt",
+      "content_hash": "8e3a82d94c51",
+      "note": "本示例的主 SOP。文档 frontmatter updated: 2026-08-25。"
+    },
+    {
+      "doc_id": "D02",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "machines/LM-Demo_快速上手指南.md",
+      "title": "LM-Demo 快速上手指南",
+      "version_or_date": "2026-09-22T11:44:07+08:00",
+      "retrieved_at": "2026-09-22T12:00:58+08:00",
+      "snapshot_path": "sources/snapshots/D02.txt",
+      "content_hash": "57598357b1b6",
+      "note": "只取电源键位置与「上盖未关闭时机器不会出光」两条辅助事实。文档 frontmatter updated: 2026-08-14。"
+    },
+    {
+      "doc_id": "D03",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "machines/LM-Demo_材料参数表_胶合板.md",
+      "title": "LM-Demo 材料参数表 · 3 mm 椴木胶合板",
+      "version_or_date": "2026-09-22T11:44:19+08:00",
+      "retrieved_at": "2026-09-22T12:00:58+08:00",
+      "snapshot_path": "sources/snapshots/D03.txt",
+      "content_hash": "04a5eef78dae",
+      "note": "只用于步骤 4 录屏时填入一个有来源的功率示例值。文档 frontmatter updated: 2026-07-30。"
+    },
+    {
+      "doc_id": "D04",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "unboxing/LM-Demo_包装清单.md",
+      "title": "LM-Demo 标准版包装清单",
+      "version_or_date": "2026-09-22T11:44:27+08:00",
+      "retrieved_at": "2026-09-22T12:00:58+08:00",
+      "snapshot_path": "sources/snapshots/D04.txt",
+      "content_hash": "ae43dee82f34",
+      "note": "关键词命中但本示例未引用。"
+    },
+    {
+      "doc_id": "D05",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "unboxing/LM-Demo_卖点与不可声称事项.md",
+      "title": "LM-Demo 核心卖点与不可声称事项（对外口径）",
+      "version_or_date": "2026-09-22T11:44:38+08:00",
+      "retrieved_at": "2026-09-22T12:00:58+08:00",
+      "snapshot_path": "sources/snapshots/D05.txt",
+      "content_hash": "e44af7120b3f",
+      "note": "关键词命中但本示例未引用（排障视频不涉及卖点表述）。"
+    },
+    {
+      "doc_id": "D06",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "README.md",
+      "title": "示例知识库（fixture）",
+      "version_or_date": "2026-09-22T11:43:52+08:00",
+      "retrieved_at": "2026-09-22T12:00:58+08:00",
+      "snapshot_path": "sources/snapshots/D06.txt",
+      "content_hash": "a936a86e64e6",
+      "note": "知识库目录说明文件，因关键词命中被登记；不含产品事实，未引用。"
+    },
+    {
+      "doc_id": "D07",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md",
+      "title": "Studio-Demo v2.3 · 导入图片与设置图层（Windows）",
+      "version_or_date": "2026-09-22T11:45:06+08:00",
+      "retrieved_at": "2026-09-22T12:00:58+08:00",
+      "snapshot_path": "sources/snapshots/D07.txt",
+      "content_hash": "b9b06e02ea9b",
+      "note": "用于步骤 4 软件侧检查的 UI 路径与预期界面。文档 frontmatter updated: 2026-09-02，适用 Studio-Demo 2.3.x，Windows 10 / 11。"
+    },
+    {
+      "doc_id": "D08",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "sop/复用素材与拍摄通用要求.md",
+      "title": "视频复用素材与拍摄通用要求",
+      "version_or_date": "2026-09-22T11:45:14+08:00",
+      "retrieved_at": "2026-09-22T12:01:17+08:00",
+      "snapshot_path": "sources/snapshots/D08.txt",
+      "content_hash": "14670cf436a5",
+      "note": "第二轮用关键词「复用素材 拍摄通用要求 录屏通用要求」补检得到。用于片头片尾复用资产与 scene_plan.global_notes。文档 frontmatter updated: 2026-09-10。"
+    },
+    {
+      "doc_id": "D09",
+      "source_id": "external-reference",
+      "authority": "inspiration_only",
+      "ref": "https://example.com/troubleshooting-video-checklist-reference",
+      "title": "排障类视频形式参考（示例占位）",
+      "version_or_date": "示例占位，无版本",
+      "retrieved_at": "2026-09-22T12:05:00+08:00",
+      "note": "示例占位 URL，并非真实页面；手工登记，仅作形式参考，不含任何产品事实。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "「作业中不出光」的症状定义：机器已连接、任务已开始、激光模组在运动，但材料上没有任何加工痕迹，或痕迹极浅。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §症状定义",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "机器已连接、任务已开始、激光模组在运动，但材料上没有任何加工痕迹，或痕迹极浅。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "symptom"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C02",
+      "claim": "本视频不适用于机器不运动、连接失败、软件报错等其他症状。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §症状定义",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "不适用于：机器不运动、连接失败、软件报错等其他症状。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "symptom"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C03",
+      "claim": "本排障 SOP 适用于固件 v1.4 及以上；低于 v1.4 须先升级固件再排查。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §症状定义",
+      "authority": "canonical",
+      "version_or_date": "固件 v1.4；文档 updated 2026-08-25",
+      "evidence_excerpt": "适用固件：v1.4 及以上。低于 v1.4 请先升级固件再排查。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "symptom"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C04",
+      "claim": "前置条件 1：停止当前任务，关闭机器电源。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §前置条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "1. 停止当前任务，关闭机器电源。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "preconditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C05",
+      "claim": "前置条件 2：关机后等待至少 5 分钟让模组冷却。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §前置条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "2. 等待至少 5 分钟让模组冷却。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "preconditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C06",
+      "claim": "前置条件 3：佩戴护目镜；上盖开启期间不要给机器上电出光。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §前置条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "3. 佩戴护目镜；上盖开启期间不要给机器上电出光。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "preconditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C07",
+      "claim": "诊断步骤必须按顺序进行，每步确认后再进行下一步。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §诊断步骤",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "## 诊断步骤（按顺序，每步确认后再进行下一步）",
+      "usable_for": [
+        "script"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C08",
+      "claim": "步骤 1：检查上盖是否完全闭合、上盖磁吸传感器位置是否有异物；判断依据是上盖没有到位时机器只运动不出光；处理为清理传感器位置并重新关盖。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §诊断步骤 表格第 1 行",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "| 1 | 上盖是否完全闭合，上盖磁吸传感器位置是否有异物 | 上盖没有到位时机器只运动不出光 | 清理传感器位置，重新关盖 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C09",
+      "claim": "步骤 2：检查模组镜片下方是否有保护贴未撕；这是新机首次使用最常见的原因；处理为撕掉保护贴。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §诊断步骤 表格第 2 行",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "| 2 | 模组镜片下方是否有保护贴未撕 | 新机首次使用最常见 | 撕掉保护贴 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C10",
+      "claim": "步骤 3：检查镜片是否有烟垢或水雾；判断依据是镜片发雾会使能量大幅下降；处理为用无尘布蘸无水酒精单向轻擦。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §诊断步骤 表格第 3 行",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "| 3 | 镜片是否有烟垢或水雾 | 镜片发雾会使能量大幅下降 | 用无尘布蘸无水酒精单向轻擦 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C11",
+      "claim": "步骤 4：在 Studio-Demo 中检查该图层功率是否为 0，或图层是否被设为「仅显示」；判断依据是参数面板功率显示 0%；处理为设置正确功率。SOP 未注明 Studio-Demo 版本。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §诊断步骤 表格第 4 行",
+      "authority": "canonical",
+      "version_or_date": "文档未注明软件版本；文档 updated 2026-08-25",
+      "evidence_excerpt": "| 4 | Studio-Demo 中该图层功率是否为 0，或图层被设为「仅显示」 | 参数面板功率显示 0% | 设置正确功率 |",
+      "usable_for": [
+        "script",
+        "shot",
+        "screen_recording"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C12",
+      "claim": "步骤 5：检查模组排线是否插到底、有无松脱；判断依据是插头两侧卡扣未扣紧；处理为断电后重新插到底。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §诊断步骤 表格第 5 行",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "| 5 | 模组排线是否插到底、有无松脱 | 插头两侧卡扣未扣紧 | 断电后重新插到底 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C13",
+      "claim": "出现任一停止条件时，应停止自查并联系售后。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §停止条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "## 停止条件（出现以下任一情况，停止自查，联系售后）",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "stop_conditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C14",
+      "claim": "停止条件 1：镜片有裂痕或烧蚀点。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §停止条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "- 镜片有裂痕或烧蚀点。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "stop_conditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C15",
+      "claim": "停止条件 2：模组有烧焦气味或外壳变色。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §停止条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "- 模组有烧焦气味或外壳变色。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "stop_conditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C16",
+      "claim": "停止条件 3：排线插头针脚变黑。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §停止条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "- 排线插头针脚变黑。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "stop_conditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C17",
+      "claim": "停止条件 4：以上 5 步全部检查后仍不出光。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §停止条件",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "- 以上 5 步全部检查后仍不出光。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "stop_conditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C18",
+      "claim": "禁止事项 1：不得拆开激光模组外壳。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §禁止事项",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "- 不得拆开激光模组外壳。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "stop_conditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C19",
+      "claim": "禁止事项 2：不得在上盖开启状态下强制出光测试。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §禁止事项",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-25",
+      "evidence_excerpt": "- 不得在上盖开启状态下强制出光测试。",
+      "usable_for": [
+        "script",
+        "shot",
+        "safety_note"
+      ],
+      "covers": [
+        "stop_conditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C20",
+      "claim": "LM-Demo 上盖未关闭时机器不会出光（快速上手指南对步骤 1 判断依据的佐证）。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §3 放置材料与对焦",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14",
+      "evidence_excerpt": "3. 关闭上盖。上盖未关闭时机器不会出光。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C21",
+      "claim": "LM-Demo 电源键位于机身右前方（前置条件「关闭机器电源」镜头的动作依据）。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §2 开机",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14",
+      "evidence_excerpt": "按下机身右前方的电源键，指示灯从白色呼吸变为常亮蓝色即表示就绪。",
+      "usable_for": [
+        "shot"
+      ],
+      "covers": [
+        "preconditions"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C22",
+      "claim": "Studio-Demo 2.3.x（Windows 10 / 11）：在「图层」面板点击图层后，下方「加工参数」面板出现「雕刻」「切割」「仅显示」三个选项。",
+      "kind": "fact",
+      "doc_id": "D07",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11；文档 updated 2026-09-02",
+      "evidence_excerpt": "在「图层」面板点击该图层，下方「加工参数」面板出现三个选项：「雕刻」「切割」「仅显示」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C23",
+      "claim": "Studio-Demo 2.3.x（Windows 10 / 11）：选择「切割」后出现功率、速度、遍数三个输入框；选择「雕刻」后额外出现「线间距」。",
+      "kind": "fact",
+      "doc_id": "D07",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11；文档 updated 2026-09-02",
+      "evidence_excerpt": "选择「切割」后出现功率、速度、遍数三个输入框；选择「雕刻」后额外出现「线间距」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C24",
+      "claim": "Studio-Demo 2.3.x（Windows 10 / 11）：图层行右侧出现加工方式图标（雕刻为网格、切割为剪刀）；「仅显示」的图层在预览与加工时被忽略。",
+      "kind": "fact",
+      "doc_id": "D07",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11；文档 updated 2026-09-02",
+      "evidence_excerpt": "预期结果：图层行右侧出现加工方式图标（雕刻为网格、切割为剪刀）。「仅显示」的图层在预览与加工时被忽略。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C25",
+      "claim": "Studio-Demo 2.3.x（Windows 10 / 11）：点击「预览」后预览窗口底部显示「预计时长 mm:ss」；若有图层功率为 0，预览窗口顶部出现黄色提示条「存在功率为 0 的图层」。",
+      "kind": "fact",
+      "doc_id": "D07",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §4 预览",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · Windows 10 / 11；文档 updated 2026-09-02",
+      "evidence_excerpt": "预期结果：预览窗口底部显示「预计时长 mm:ss」。若有图层功率为 0，预览窗口顶部出现黄色提示条「存在功率为 0 的图层」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C26",
+      "claim": "3 mm 椴木胶合板切割参数为功率 100%、速度 6 mm/s、1 遍（步骤 4 录屏中「设置正确功率」的示例值）。",
+      "kind": "fact",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md 参数表「切割」行",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-07-30",
+      "evidence_excerpt": "| 切割 | 100% | 6 mm/s | 1 | — | 单遍切透，背面轻微焦边 |",
+      "usable_for": [
+        "screen_recording"
+      ],
+      "covers": [
+        "diagnosis_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C27",
+      "claim": "复用资产 intro（通用片头）时长 5 s，用于所有对外视频开头。",
+      "kind": "fact",
+      "doc_id": "D08",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §复用素材",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-09-10",
+      "evidence_excerpt": "| intro | 通用片头 | 5 s | 所有对外视频开头 |",
+      "usable_for": [
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C28",
+      "claim": "复用资产 outro（通用片尾）时长 3 s，用于所有对外视频结尾。",
+      "kind": "fact",
+      "doc_id": "D08",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §复用素材",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-09-10",
+      "evidence_excerpt": "| outro | 通用片尾 | 3 s | 所有对外视频结尾 |",
+      "usable_for": [
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C29",
+      "claim": "复用资产 bg-loop（背景循环）用作章节卡、要点卡底图。",
+      "kind": "fact",
+      "doc_id": "D08",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §复用素材",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-09-10",
+      "evidence_excerpt": "| bg-loop | 背景循环 | 循环 | 章节卡、要点卡底图 |",
+      "usable_for": [
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C30",
+      "claim": "观众在开始排查前需要确认 LM-Demo 当前固件版本是否为 v1.4 及以上，但「在哪里查看当前固件版本、如何升级」文档未说明。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "service/LM-Demo_排障_作业中不出光.md §症状定义",
+      "authority": "canonical",
+      "version_or_date": "固件 v1.4；文档 updated 2026-08-25",
+      "evidence_excerpt": "适用固件：v1.4 及以上。低于 v1.4 请先升级固件再排查。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "symptom"
+      ],
+      "status": "pending",
+      "pending_reason": "D01 只给出固件门槛 v1.4，没有写查看固件版本的入口；D02 快速上手指南与 D07 Studio-Demo 教程也都没有相关内容。需固件 / 售后负责人补充「查看当前固件版本」与「升级固件」的 UI 路径，脚本才能告诉观众怎么确认自己是否适用。"
+    },
+    {
+      "id": "C31",
+      "claim": "形式参考：排障类视频常用「逐条打勾的清单卡」收尾，把已排查的步骤逐项勾掉，最后停在「联系售后」一行。",
+      "kind": "style_reference",
+      "doc_id": "D09",
+      "source_ref": "https://example.com/troubleshooting-video-checklist-reference",
+      "authority": "inspiration_only",
+      "version_or_date": "示例占位，无版本",
+      "evidence_excerpt": "示例占位：外部排障视频片尾以清单卡逐条打勾收尾（仅形式参考，不含产品事实）。",
+      "usable_for": [
+        "style_reference"
+      ],
+      "status": "confirmed"
+    }
+  ],
+  "gaps": [
+    {
+      "topic": "after_sales_contact",
+      "question": "片中两次「停止自查，联系售后」应给出什么联系入口（客服电话 / App 内工单 / 官网页面 / 邮箱）？D01 排障手册及其余文档均未给出售后联系方式或入口。",
+      "blocks": [
+        "script"
+      ],
+      "owner": "售后团队",
+      "status": "open"
+    },
+    {
+      "topic": "symptom",
+      "question": "观众如何查看 LM-Demo 当前固件版本、如何升级到 v1.4？SOP 要求 v1.4 及以上才适用，但 D01 / D02 / D07 都没有给出查看或升级入口（对应 pending claim C30）。",
+      "blocks": [
+        "script"
+      ],
+      "owner": "固件 / 售后负责人",
+      "status": "open"
+    },
+    {
+      "topic": "sensor_location",
+      "question": "步骤 1 的「上盖磁吸传感器」在机身 / 上盖上的具体位置，D01 与 D02 都未标注。分镜里的箭头标注镜头（一次只标一个部位）需要知道指向哪里才能执行。",
+      "blocks": [
+        "shoot"
+      ],
+      "owner": "售后 / 结构工程",
+      "status": "open"
+    },
+    {
+      "topic": "diagnosis_steps",
+      "question": "SOP 表格只写「按顺序，每步确认后再进行下一步」，没有写明每步处理之后是否需要立即重新上电试运行一次，还是 5 步全部检查完再试。脚本按「处理后关好上盖重新试一次，仍不出光进入下一步」写，请售后确认表述是否准确。",
+      "blocks": [
+        "none"
+      ],
+      "owner": "售后团队",
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "symptom": "covered",
+    "preconditions": "covered",
+    "diagnosis_steps": "covered",
+    "stop_conditions": "covered"
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "version": "1.0",
+  "run_id": "software_tutorial_example",
+  "content_type": "software_tutorial",
+  "topic": "Studio-Demo v2.3 导入图片并设置图层加工方式",
+  "generated_at": "2026-09-22T12:00:09+08:00",
+  "keywords": [
+    "Studio-Demo",
+    "图层",
+    "导入",
+    "录屏",
+    "预览"
+  ],
+  "documents": [
+    {
+      "doc_id": "D01",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md",
+      "title": "Studio-Demo v2.3 · 导入图片与设置图层（Windows）",
+      "version_or_date": "2026-09-22T11:45:06+08:00",
+      "retrieved_at": "2026-09-22T12:00:09+08:00",
+      "snapshot_path": "sources/snapshots/D01.txt",
+      "content_hash": "b9b06e02ea9b",
+      "note": "frontmatter 标注 updated: 2026-09-02；version_or_date 为脚本记录的文件修改时间。"
+    },
+    {
+      "doc_id": "D02",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "README.md",
+      "title": "示例知识库（fixture）",
+      "version_or_date": "2026-09-22T11:43:52+08:00",
+      "retrieved_at": "2026-09-22T12:00:09+08:00",
+      "snapshot_path": "sources/snapshots/D02.txt",
+      "content_hash": "a936a86e64e6",
+      "note": "示例知识库说明页，关键词命中但不含产品事实，未采用。"
+    },
+    {
+      "doc_id": "D03",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "machines/LM-Demo_快速上手指南.md",
+      "title": "LM-Demo 快速上手指南",
+      "version_or_date": "2026-09-22T11:44:07+08:00",
+      "retrieved_at": "2026-09-22T12:00:09+08:00",
+      "snapshot_path": "sources/snapshots/D03.txt",
+      "content_hash": "57598357b1b6",
+      "note": "机器上手文档，仅在「开始加工」处提到 Studio-Demo，与本主题（导入与图层设置）无关，未采用。"
+    },
+    {
+      "doc_id": "D04",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "service/LM-Demo_排障_作业中不出光.md",
+      "title": "LM-Demo 排障手册 · 作业中不出光",
+      "version_or_date": "2026-09-22T11:44:53+08:00",
+      "retrieved_at": "2026-09-22T12:00:09+08:00",
+      "snapshot_path": "sources/snapshots/D04.txt",
+      "content_hash": "8e3a82d94c51",
+      "note": "排障文档，第 4 步提到图层功率为 0 / 「仅显示」，但未注明 Studio-Demo 版本，本教程不引用。"
+    },
+    {
+      "doc_id": "D05",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "sop/复用素材与拍摄通用要求.md",
+      "title": "视频复用素材与拍摄通用要求",
+      "version_or_date": "2026-09-22T11:45:14+08:00",
+      "retrieved_at": "2026-09-22T12:00:09+08:00",
+      "snapshot_path": "sources/snapshots/D05.txt",
+      "content_hash": "14670cf436a5",
+      "note": "frontmatter 标注 updated: 2026-09-10；version_or_date 为脚本记录的文件修改时间。"
+    },
+    {
+      "doc_id": "D06",
+      "source_id": "external-reference",
+      "authority": "inspiration_only",
+      "ref": "https://example.com/software-tutorial-style-reference",
+      "title": "外部软件教程视频形式参考（示例占位）",
+      "version_or_date": "抓取于 2026-09-22",
+      "retrieved_at": "2026-09-22T12:05:00+08:00",
+      "note": "示例占位 URL，不是真实页面。仅用于演示：外部参考只能借形式（节奏、标注方式），不能借任何产品事实。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "本教程适用软件为 Studio-Demo 2.3.x，操作系统为 Windows 10 / 11。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §适用版本",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "适用版本：Studio-Demo 2.3.x，Windows 10 / 11。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "software_version"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C02",
+      "claim": "Studio-Demo 2.3.x（Windows）导入图片的入口是顶部菜单「文件」→「导入」，快捷键 Ctrl+I。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §1 导入图片",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "路径：顶部菜单「文件」→「导入」，或快捷键 Ctrl+I。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "ui_path"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C03",
+      "claim": "Studio-Demo 2.3.x 导入支持的图片格式为 PNG、JPG、SVG、DXF。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §1 导入图片",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "支持格式：PNG、JPG、SVG、DXF。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C04",
+      "claim": "导入后图片出现在画布中央，四周有蓝色选择框和 8 个缩放手柄；右侧「图层」面板新增一行，颜色自动分配。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §1 导入图片",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "预期结果：图片出现在画布中央，四周有蓝色选择框和 8 个缩放手柄；右侧「图层」面板新增一行，颜色为自动分配。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "expected_result"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C05",
+      "claim": "在「图层」面板点击图层后，下方「加工参数」面板出现「雕刻」「切割」「仅显示」三个选项。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "在「图层」面板点击该图层，下方「加工参数」面板出现三个选项：「雕刻」「切割」「仅显示」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "ui_path",
+        "expected_result"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C06",
+      "claim": "选择「切割」后出现功率、速度、遍数三个输入框；选择「雕刻」后额外出现「线间距」。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "选择「切割」后出现功率、速度、遍数三个输入框；选择「雕刻」后额外出现「线间距」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "expected_result"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C07",
+      "claim": "设置加工方式后，图层行右侧出现加工方式图标（雕刻为网格、切割为剪刀）；「仅显示」的图层在预览与加工时被忽略。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §3 设置图层加工方式",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "预期结果：图层行右侧出现加工方式图标（雕刻为网格、切割为剪刀）。「仅显示」的图层在预览与加工时被忽略。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "expected_result"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C08",
+      "claim": "点击顶部工具栏「预览」按钮会弹出预览窗口，显示加工路径和预计时长。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §4 预览",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "点击顶部工具栏「预览」按钮，弹出预览窗口，显示加工路径和预计时长。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "ui_path"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C09",
+      "claim": "预览窗口底部显示「预计时长 mm:ss」；若有图层功率为 0，预览窗口顶部出现黄色提示条「存在功率为 0 的图层」。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §4 预览",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "预期结果：预览窗口底部显示「预计时长 mm:ss」。若有图层功率为 0，预览窗口顶部出现黄色提示条「存在功率为 0 的图层」。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "expected_result"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C10",
+      "claim": "导入后看不到图片，通常是画布缩放过大，按 Ctrl+0 恢复画布视图。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §常见误操作",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "- 导入后看不到图片：通常是画布缩放过大，按 Ctrl+0 恢复画布视图。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "ui_path",
+        "expected_result"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C11",
+      "claim": "图层加工方式变灰不可选，是该图层被锁定；点击图层行左侧的锁图标解锁。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §常见误操作",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "- 图层加工方式变灰不可选：该图层被锁定，点击图层行左侧的锁图标解锁。",
+      "usable_for": [
+        "script",
+        "screen_recording"
+      ],
+      "covers": [
+        "ui_path",
+        "expected_result"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C12",
+      "claim": "macOS 版 Studio-Demo 菜单位置与 Windows 相同，快捷键把 Ctrl 换成 Cmd（导入即 Cmd+I）。",
+      "kind": "procedure",
+      "doc_id": "D01",
+      "source_ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md §适用版本",
+      "authority": "canonical",
+      "version_or_date": "Studio-Demo 2.3.x · 文档更新 2026-09-02",
+      "evidence_excerpt": "macOS 版本菜单位置相同，快捷键把 Ctrl 换成 Cmd。",
+      "usable_for": [
+        "script"
+      ],
+      "covers": [
+        "ui_path"
+      ],
+      "status": "pending",
+      "pending_reason": "文档只注明了 Windows 10 / 11 的适用版本，macOS 一句带过，未注明在哪个 macOS 版本、哪个 Studio-Demo 构建上测试过。找 Studio-Demo 产品 / 文档负责人确认后才能在脚本里写 Cmd+I；本片只讲 Windows，不阻碍执行。"
+    },
+    {
+      "id": "C13",
+      "claim": "通用片头资产 id 为 intro，时长 5 s，用于所有对外视频开头。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §复用素材",
+      "authority": "canonical",
+      "version_or_date": "文档更新 2026-09-10",
+      "evidence_excerpt": "| intro | 通用片头 | 5 s | 所有对外视频开头 |",
+      "usable_for": [
+        "shot"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C14",
+      "claim": "通用片尾资产 id 为 outro，时长 3 s，用于所有对外视频结尾。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §复用素材",
+      "authority": "canonical",
+      "version_or_date": "文档更新 2026-09-10",
+      "evidence_excerpt": "| outro | 通用片尾 | 3 s | 所有对外视频结尾 |",
+      "usable_for": [
+        "shot"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C15",
+      "claim": "录屏分辨率 1920 × 1080，系统缩放 100%，隐藏桌面图标与通知。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §录屏通用要求",
+      "authority": "canonical",
+      "version_or_date": "文档更新 2026-09-10",
+      "evidence_excerpt": "- 分辨率 1920 × 1080，缩放 100%，隐藏桌面图标与通知。",
+      "usable_for": [
+        "screen_recording"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C16",
+      "claim": "录屏时系统语言与软件语言一致，录制前关闭其他软件。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §录屏通用要求",
+      "authority": "canonical",
+      "version_or_date": "文档更新 2026-09-10",
+      "evidence_excerpt": "- 系统语言与软件语言一致，录制前关闭其他软件。",
+      "usable_for": [
+        "screen_recording"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C17",
+      "claim": "录屏每一步操作前停顿 1 秒，让观众看到起点。",
+      "kind": "procedure",
+      "doc_id": "D05",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §录屏通用要求",
+      "authority": "canonical",
+      "version_or_date": "文档更新 2026-09-10",
+      "evidence_excerpt": "- 每一步操作前停顿 1 秒，让观众看到起点。",
+      "usable_for": [
+        "screen_recording"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    },
+    {
+      "id": "C18",
+      "claim": "外部软件教程视频常见形式：每步开头叠一张 3–4 秒的步骤编号卡，点击位置用高亮框标出，动作完成即撤掉标注；本片借用这一节奏与标注方式。",
+      "kind": "style_reference",
+      "doc_id": "D06",
+      "source_ref": "https://example.com/software-tutorial-style-reference",
+      "authority": "inspiration_only",
+      "version_or_date": "抓取于 2026-09-22",
+      "evidence_excerpt": "（示例占位）步骤编号卡 + 点击位置高亮框，动作完成后撤掉标注。",
+      "usable_for": [
+        "style_reference"
+      ],
+      "covers": [],
+      "status": "confirmed"
+    }
+  ],
+  "gaps": [
+    {
+      "topic": "demo_asset",
+      "question": "示例图片的文件名、格式与像素尺寸未在文档中给出。录屏需要一张固定的示例图片（PNG / JPG / SVG / DXF 之一），否则不同录制批次画面不一致，导入后的画布效果也无法预先写进分镜。",
+      "blocks": [
+        "scene_plan",
+        "shoot"
+      ],
+      "owner": "视频制作负责人（准备素材）＋ Studio-Demo 产品负责人（确认可对外展示）",
+      "status": "open"
+    },
+    {
+      "topic": "process_parameters",
+      "question": "选择「切割」后功率、速度、遍数三个输入框要填什么数值，文档没有给出。知识库中的参数表是 LM-Demo 3 mm 椴木胶合板的机器参数，不属于本软件教程范围。录屏时需要一组不引起误解的演示数值。",
+      "blocks": [
+        "scene_plan",
+        "shoot"
+      ],
+      "owner": "Studio-Demo 产品负责人 / 示例工艺组",
+      "status": "open"
+    },
+    {
+      "topic": "software_version",
+      "question": "macOS 版本的菜单位置与快捷键（Cmd+I）文档只有一句「相同」，未注明测试的 macOS 版本与 Studio-Demo 构建。本片按 Windows 制作；若后续要出 macOS 版或在字幕里同时给出 Cmd+I，需先确认。",
+      "blocks": [
+        "none"
+      ],
+      "owner": "Studio-Demo 产品 / 文档负责人",
+      "status": "open"
+    },
+    {
+      "topic": "software_version",
+      "question": "文档适用 2.3.x，但当前对外发布的 Studio-Demo 版本号未在知识库中查到。录屏前需核对录制机器上安装的版本是否为 2.3.x，界面与文档是否一致。",
+      "blocks": [
+        "shoot"
+      ],
+      "owner": "录屏执行人（核对「关于」窗口版本号）",
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "software_version": "covered",
+    "ui_path": "covered",
+    "expected_result": "covered"
+  }
+}

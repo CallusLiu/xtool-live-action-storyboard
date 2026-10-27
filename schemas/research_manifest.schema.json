@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research_manifest",
+  "description": "Research 阶段产物：用到的资料（documents）、从资料得出的结论（claims）、尚未解决的缺口（gaps）。",
+  "type": "object",
+  "required": ["version", "run_id", "content_type", "topic", "generated_at", "documents", "claims", "gaps"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": "1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "content_type": {"enum": ["machine_training", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
+    "topic": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "description": "ISO 日期时间"},
+    "keywords": {"type": "array", "items": {"type": "string"}},
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "source_id", "authority", "ref", "title", "retrieved_at"],
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {"type": "string", "pattern": "^D[0-9]{2,3}$"},
+          "source_id": {"type": "string", "minLength": 1},
+          "authority": {"enum": ["canonical", "official", "inspiration_only"]},
+          "ref": {"type": "string", "minLength": 1, "description": "本地相对路径 / Wiki URL / 网页 URL"},
+          "title": {"type": "string"},
+          "version_or_date": {"type": "string", "description": "文档版本、更新时间或 revision_id；没有就写抓取时间"},
+          "retrieved_at": {"type": "string"},
+          "snapshot_path": {"type": "string", "description": "run 目录内的快照相对路径"},
+          "content_hash": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "kind", "doc_id", "source_ref", "authority", "evidence_excerpt", "usable_for", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^C[0-9]{2,3}$"},
+          "claim": {"type": "string", "minLength": 1, "description": "具体且可验证的结论"},
+          "kind": {
+            "enum": ["fact", "procedure", "safety", "style_reference"],
+            "description": "fact 规格/兼容/功能边界；procedure 操作或诊断步骤；safety 风险与停止条件；style_reference 仅形式与视觉参考"
+          },
+          "doc_id": {"type": "string", "pattern": "^D[0-9]{2,3}$"},
+          "source_ref": {"type": "string", "minLength": 1, "description": "文档路径或 URL，可带章节 / 页码"},
+          "authority": {"enum": ["canonical", "official", "inspiration_only"]},
+          "version_or_date": {"type": "string"},
+          "evidence_excerpt": {"type": "string", "minLength": 1, "description": "支持该结论的原文摘录，不得改写"},
+          "usable_for": {
+            "type": "array", "minItems": 1,
+            "items": {"enum": ["script", "shot", "screen_recording", "safety_note", "style_reference"]}
+          },
+          "covers": {"type": "array", "items": {"type": "string"}, "description": "对应 content_profiles 里 required_confirmations 的 key"},
+          "steps": {
+            "type": "array", "minItems": 1,
+            "description": "流程类结论拆步。资料本身分步写的，必须拆；分镜引用到步（如 C36.3），校验器检查每一步都有镜头",
+            "items": {
+              "type": "object",
+              "required": ["step", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "step": {"type": "string", "pattern": "^C[0-9]{2,3}\\.[0-9]{1,2}$", "description": "父结论 id 加序号，如 C36.3"},
+                "text": {"type": "string", "minLength": 1, "description": "这一步做什么，一句话"},
+                "excerpt": {"type": "string", "description": "资料里对应这一步的原句"},
+                "optional": {"type": "boolean", "description": "资料标为可选的步骤，漏步检查时允许跳过"}
+              }
+            }
+          },
+          "status": {"enum": ["confirmed", "pending"]},
+          "pending_reason": {"type": "string", "description": "status=pending 时必填：缺什么、找谁确认"},
+          "conflict_note": {"type": "string", "description": "多份资料说法不一时记录取舍"}
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "question", "blocks"],
+        "additionalProperties": false,
+        "properties": {
+          "topic": {"type": "string", "description": "对应 required_confirmations 的 key 或自定义"},
+          "question": {"type": "string", "minLength": 1},
+          "blocks": {"type": "array", "items": {"enum": ["proposal", "script", "scene_plan", "shoot", "none"]}},
+          "owner": {"type": "string"},
+          "status": {"enum": ["open", "resolved"]},
+          "resolution": {"type": "string"}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "description": "validate_research.py 写入：required_confirmations 每个 key 的覆盖状态",
+      "additionalProperties": {"enum": ["covered", "pending", "missing"]}
+    }
+  }
+}

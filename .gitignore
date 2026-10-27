@@ -1,0 +1,25 @@
+# 真实资料源配置含内部路径与 Wiki 节点，不入库
+config/source_registry.yaml
+
+# 每次运行的产物与资料快照含内部资料，不入库（examples/ 下的示例产物保留）
+runs/*
+!runs/.gitkeep
+
+__pycache__/
+*.pyc
+
+# 知识库 API 令牌等本地密钥，不入库
+config/secrets.env
+config/*.token
+
+# 本地环境文件和真实文档的临时导出
+.env
+.env.*
+!.env.example
+scripts/doc_ids.json
+
+# 本地工具缓存
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db

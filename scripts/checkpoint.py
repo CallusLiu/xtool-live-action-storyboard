@@ -1,0 +1,211 @@
+# -*- coding: utf-8 -*-
+"""阶段签收单。每个 run 目录一个 checkpoint.json，记录四个阶段走到哪、谁点了头。
+
+用法：
+  python checkpoint.py init   <run_dir> --content-type software_tutorial --topic "..." [--policy per_gate|all_at_once]
+  python checkpoint.py set    <run_dir> <stage> <status> [--notes "..."]
+  python checkpoint.py approve <run_dir> <stage> [--notes "..."]
+  python checkpoint.py revise <run_dir> <stage> --notes "用户要改什么"
+  python checkpoint.py policy <run_dir> all_at_once|per_gate
+  python checkpoint.py status <run_dir>
+  python checkpoint.py next   <run_dir>
+
+规则：
+  - gates 里的阶段（默认 proposal / script / scene_plan）在 per_gate 策略下，
+    `set <stage> completed` 会被改写成 awaiting_human，并提示结束本轮等用户回复。
+  - approve 把该阶段置为 completed + human_approved=true。
+  - revise 把该阶段置为 revising，version 加一，清掉 human_approved。
+  - all_at_once 策略下关卡不阻断，但 status 里仍会标出哪些阶段没有人工确认。
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from _common import (
+    STAGES,
+    CONTENT_TYPES,
+    dump_json,
+    load_json,
+    load_profiles,
+    now_iso,
+    run_paths,
+    validate_schema,
+    die,
+    info,
+)
+
+
+def _gates() -> list[str]:
+    return list(load_profiles().get("gates", ["proposal", "script", "scene_plan"]))
+
+
+def _load(run_dir: str) -> dict:
+    p = run_paths(run_dir)["checkpoint"]
+    if not p.exists():
+        die(f"没有 checkpoint.json：{p}。先运行 checkpoint.py init")
+    return load_json(p)
+
+
+def _save(run_dir: str, cp: dict) -> None:
+    errs = validate_schema(cp, "checkpoint")
+    if errs:
+        die("checkpoint 不合法：\n  " + "\n  ".join(errs))
+    dump_json(run_paths(run_dir)["checkpoint"], cp)
+
+
+def cmd_init(a) -> int:
+    p = run_paths(a.run_dir)
+    if p["checkpoint"].exists() and not a.force:
+        die(f"已存在 {p['checkpoint']}，加 --force 才会覆盖")
+    if a.content_type not in CONTENT_TYPES:
+        die(f"content_type 必须是 {CONTENT_TYPES} 之一")
+    gates = _gates()
+    cp = {
+        "run_id": Path(a.run_dir).name,
+        "content_type": a.content_type,
+        "topic": a.topic or "",
+        "created_at": now_iso(),
+        "approval_policy": a.policy,
+        "stages": {
+            s: {"status": "not_started", "gated": s in gates, "human_approved": False, "version": 1}
+            for s in STAGES
+        },
+    }
+    p["root"].mkdir(parents=True, exist_ok=True)
+    (p["snapshots"]).mkdir(parents=True, exist_ok=True)
+    _save(a.run_dir, cp)
+    info(f"已创建 {p['checkpoint']}（策略：{a.policy}，关卡：{', '.join(gates)}）")
+    return 0
+
+
+def cmd_set(a) -> int:
+    cp = _load(a.run_dir)
+    st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
+    status = a.status
+    gated = st.get("gated", False) and cp["approval_policy"] == "per_gate"
+    if status == "completed" and gated and not st.get("human_approved"):
+        status = "awaiting_human"
+    st["status"] = status
+    st["updated_at"] = now_iso()
+    if a.notes:
+        st["notes"] = a.notes
+    _save(a.run_dir, cp)
+    info(f"{a.stage} -> {status}")
+    if status == "awaiting_human":
+        info("【关卡】该阶段等待用户确认。把产物摘要和待确认项给用户看，然后结束本轮；"
+             "下一步只能由用户的回复触发。用户同意后运行 checkpoint.py approve。")
+    return 0
+
+
+def cmd_approve(a) -> int:
+    cp = _load(a.run_dir)
+    st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
+    st["status"] = "completed"
+    st["human_approved"] = True
+    st["updated_at"] = now_iso()
+    if a.notes:
+        st["notes"] = a.notes
+    _save(a.run_dir, cp)
+    info(f"{a.stage} 已由用户确认（v{st.get('version', 1)}）")
+    return 0
+
+
+def cmd_revise(a) -> int:
+    cp = _load(a.run_dir)
+    st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
+    st["status"] = "revising"
+    st["human_approved"] = False
+    st["version"] = int(st.get("version", 1)) + 1
+    st["updated_at"] = now_iso()
+    st["notes"] = a.notes
+    # 下游阶段一并退回：上游变了，下游的确认作废
+    passed = False
+    for s in STAGES:
+        if s == a.stage:
+            passed = True
+            continue
+        if passed and cp["stages"].get(s, {}).get("status") not in (None, "not_started"):
+            cp["stages"][s]["status"] = "not_started"
+            cp["stages"][s]["human_approved"] = False
+            cp["stages"][s]["notes"] = f"因 {a.stage} 返工而作废，需重做"
+    _save(a.run_dir, cp)
+    info(f"{a.stage} 进入返工 v{st['version']}：{a.notes}")
+    return 0
+
+
+def cmd_policy(a) -> int:
+    cp = _load(a.run_dir)
+    cp["approval_policy"] = a.policy
+    _save(a.run_dir, cp)
+    info(f"确认策略 -> {a.policy}")
+    return 0
+
+
+def _next_stage(cp: dict) -> tuple[str | None, str]:
+    for s in STAGES:
+        st = cp["stages"].get(s, {"status": "not_started"})
+        if st["status"] == "awaiting_human":
+            return s, f"阻塞：{s} 等待用户确认"
+        if st["status"] in ("not_started", "in_progress", "revising"):
+            return s, f"下一步：{s}（{st['status']}）"
+    return None, "四个阶段都已完成"
+
+
+def cmd_status(a) -> int:
+    cp = _load(a.run_dir)
+    info(f"run: {cp['run_id']}  类型: {cp['content_type']}  策略: {cp['approval_policy']}")
+    if cp.get("topic"):
+        info(f"主题: {cp['topic']}")
+    info("")
+    info(f"{'阶段':<12}{'状态':<16}{'关卡':<6}{'已确认':<8}{'版本':<6}备注")
+    for s in STAGES:
+        st = cp["stages"].get(s, {"status": "not_started"})
+        approved = ("是" if st.get("human_approved") else "否") if st.get("gated") else "—"
+        info(f"{s:<12}{st['status']:<16}{('是' if st.get('gated') else '否'):<6}"
+             f"{approved:<8}v{st.get('version', 1):<5}{st.get('notes', '')}")
+    info("")
+    _, msg = _next_stage(cp)
+    info(msg)
+    return 0
+
+
+def cmd_next(a) -> int:
+    cp = _load(a.run_dir)
+    s, msg = _next_stage(cp)
+    info(msg)
+    return 1 if (s and cp["stages"][s]["status"] == "awaiting_human") else 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("init"); p.add_argument("run_dir")
+    p.add_argument("--content-type", required=True); p.add_argument("--topic", default="")
+    p.add_argument("--policy", default="per_gate", choices=["per_gate", "all_at_once"])
+    p.add_argument("--force", action="store_true"); p.set_defaults(fn=cmd_init)
+
+    p = sub.add_parser("set"); p.add_argument("run_dir"); p.add_argument("stage", choices=STAGES)
+    p.add_argument("status", choices=["not_started", "in_progress", "awaiting_human", "completed", "revising"])
+    p.add_argument("--notes", default=""); p.set_defaults(fn=cmd_set)
+
+    p = sub.add_parser("approve"); p.add_argument("run_dir"); p.add_argument("stage", choices=STAGES)
+    p.add_argument("--notes", default=""); p.set_defaults(fn=cmd_approve)
+
+    p = sub.add_parser("revise"); p.add_argument("run_dir"); p.add_argument("stage", choices=STAGES)
+    p.add_argument("--notes", required=True); p.set_defaults(fn=cmd_revise)
+
+    p = sub.add_parser("policy"); p.add_argument("run_dir")
+    p.add_argument("policy", choices=["per_gate", "all_at_once"]); p.set_defaults(fn=cmd_policy)
+
+    p = sub.add_parser("status"); p.add_argument("run_dir"); p.set_defaults(fn=cmd_status)
+    p = sub.add_parser("next"); p.add_argument("run_dir"); p.set_defaults(fn=cmd_next)
+
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

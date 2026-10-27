@@ -1,0 +1,30 @@
+# 示例专用资料源注册表：只指向 examples/_fixture_kb，用于离线运行四个示例。
+# 相对路径相对 skill 根目录。真实使用请复制 config/source_registry.example.yaml 填写。
+sources:
+  - id: internal-kb
+    type: local_directory
+    authority: canonical
+    label: 示例知识库（虚构）
+    path: examples/_fixture_kb
+    include: ["*.md"]
+    exclude_dirs: []
+    exclude_files: ["README.md"]
+    always_include: ["sop/*"]
+
+  - id: external-reference
+    type: web_search
+    authority: inspiration_only
+    label: 外部视觉与形式参考
+
+reuse_assets:
+  - id: intro
+    label: 通用片头
+    path: ../../_srckeep/片头.mp4
+    duration_s: 5
+  - id: outro
+    label: 通用片尾
+    path: ../../_srckeep/片尾.mp4
+    duration_s: 3
+  - id: bg-loop
+    label: 背景循环
+    path: ../../_srckeep/背景.mp4

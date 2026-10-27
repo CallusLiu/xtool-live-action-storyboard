@@ -1,0 +1,753 @@
+{
+  "version": "1.0",
+  "run_id": "product_unboxing_example",
+  "content_type": "product_unboxing",
+  "topic": "LM-Demo 标准版开箱与配件介绍",
+  "generated_at": "2026-09-22T12:01:13+08:00",
+  "keywords": [
+    "LM-Demo",
+    "不可声称",
+    "保护贴",
+    "包装清单",
+    "卖点",
+    "复用素材",
+    "对焦尺",
+    "拍摄通用要求",
+    "排烟管"
+  ],
+  "documents": [
+    {
+      "doc_id": "D01",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "unboxing/LM-Demo_卖点与不可声称事项.md",
+      "title": "LM-Demo 核心卖点与不可声称事项（对外口径）",
+      "version_or_date": "2026-09-22T11:44:38+08:00",
+      "retrieved_at": "2026-09-22T12:01:13+08:00",
+      "snapshot_path": "sources/snapshots/D01.txt",
+      "content_hash": "e44af7120b3f"
+    },
+    {
+      "doc_id": "D02",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "unboxing/LM-Demo_包装清单.md",
+      "title": "LM-Demo 标准版包装清单",
+      "version_or_date": "2026-09-22T11:44:27+08:00",
+      "retrieved_at": "2026-09-22T12:01:13+08:00",
+      "snapshot_path": "sources/snapshots/D02.txt",
+      "content_hash": "ae43dee82f34"
+    },
+    {
+      "doc_id": "D03",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "machines/LM-Demo_快速上手指南.md",
+      "title": "LM-Demo 快速上手指南",
+      "version_or_date": "2026-09-22T11:44:07+08:00",
+      "retrieved_at": "2026-09-22T12:01:13+08:00",
+      "snapshot_path": "sources/snapshots/D03.txt",
+      "content_hash": "57598357b1b6"
+    },
+    {
+      "doc_id": "D04",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "service/LM-Demo_排障_作业中不出光.md",
+      "title": "LM-Demo 排障手册 · 作业中不出光",
+      "version_or_date": "2026-09-22T11:44:53+08:00",
+      "retrieved_at": "2026-09-22T12:01:13+08:00",
+      "snapshot_path": "sources/snapshots/D04.txt",
+      "content_hash": "8e3a82d94c51"
+    },
+    {
+      "doc_id": "D05",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "machines/LM-Demo_材料参数表_胶合板.md",
+      "title": "LM-Demo 材料参数表 · 3 mm 椴木胶合板",
+      "version_or_date": "2026-09-22T11:44:19+08:00",
+      "retrieved_at": "2026-09-22T12:01:13+08:00",
+      "snapshot_path": "sources/snapshots/D05.txt",
+      "content_hash": "04a5eef78dae"
+    },
+    {
+      "doc_id": "D06",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "README.md",
+      "title": "示例知识库（fixture）",
+      "version_or_date": "2026-09-22T11:43:52+08:00",
+      "retrieved_at": "2026-09-22T12:01:13+08:00",
+      "snapshot_path": "sources/snapshots/D06.txt",
+      "content_hash": "a936a86e64e6"
+    },
+    {
+      "doc_id": "D07",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "ref": "sop/复用素材与拍摄通用要求.md",
+      "title": "视频复用素材与拍摄通用要求",
+      "version_or_date": "2026-09-22T11:45:14+08:00",
+      "retrieved_at": "2026-09-22T12:01:29+08:00",
+      "snapshot_path": "sources/snapshots/D07.txt",
+      "content_hash": "14670cf436a5"
+    },
+    {
+      "doc_id": "D08",
+      "source_id": "external-reference",
+      "authority": "inspiration_only",
+      "ref": "https://example.com/unboxing-topdown-grid-reference",
+      "title": "开箱视频形式参考（示例占位）",
+      "version_or_date": "2026-09-22（登记时间）",
+      "retrieved_at": "2026-09-22T12:05:00+08:00",
+      "note": "示例占位 URL，非真实页面。只借镜头形式，不借任何产品事实。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "LM-Demo 主机 1 台，含 10 W 激光模组且出厂已安装，位于主箱中层。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行1",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 1 | LM-Demo 主机（含 10 W 激光模组，出厂已安装） | 1 | 主箱中层 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C02",
+      "claim": "电源适配器（含电源线）1 个，位于主箱上层左格。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行2",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 2 | 电源适配器（含电源线） | 1 | 主箱上层左格 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C03",
+      "claim": "USB-C 数据线 1.5 m 1 根，位于主箱上层左格。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行3",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 3 | USB-C 数据线 1.5 m | 1 | 主箱上层左格 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C04",
+      "claim": "对焦尺 1 个，位于主箱上层右格。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行4",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 4 | 对焦尺 | 1 | 主箱上层右格 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C05",
+      "claim": "排烟管 1.5 m 1 根，位于主箱上层右格。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行5",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 5 | 排烟管 1.5 m | 1 | 主箱上层右格 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C06",
+      "claim": "蜂窝板 1 块，位于主箱底层。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行6",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 6 | 蜂窝板 | 1 | 主箱底层 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C07",
+      "claim": "3 mm 椴木胶合板样品 3 片，位于主箱底层。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行7",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 7 | 3 mm 椴木胶合板样品 | 3 | 主箱底层 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C08",
+      "claim": "护目镜 1 副，位于配件盒。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行8",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 8 | 护目镜 | 1 | 配件盒 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C09",
+      "claim": "快速上手卡 1 张，位于配件盒。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §包装清单表 行9",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "| 9 | 快速上手卡 | 1 | 配件盒 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C10",
+      "claim": "本包装清单对应生产版本 PL-2026-08。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md frontmatter doc_type",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "doc_type: 包装清单（生产版本 PL-2026-08）",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "pending",
+      "covers": [
+        "packing_list"
+      ],
+      "pending_reason": "清单文档标注生产版本 PL-2026-08，但当前出货批次是否仍为该版本、清单是否一致，文档未说明。需生产 / 包装负责人核对实物后确认；不一致则清点段落的物品名与数量字幕要改。"
+    },
+    {
+      "id": "C11",
+      "claim": "标准版不含空气辅助套件与旋转附件，这两项为选购配件，不在箱内。",
+      "kind": "fact",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §注意",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "- 标准版不含空气辅助套件与旋转附件，这两项为选购配件。",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C12",
+      "claim": "取出主机时须两人抬起，不要拉扯排烟口；主机与蜂窝板之间有一层泡棉保护。",
+      "kind": "safety",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §注意",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "- 主机与蜂窝板之间有一层泡棉保护，取出主机时请两人抬起，不要拉扯排烟口。",
+      "usable_for": [
+        "shot",
+        "script",
+        "safety_note"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C13",
+      "claim": "激光模组出厂已安装，模组镜片上有一张保护贴，首次使用前必须撕掉。",
+      "kind": "procedure",
+      "doc_id": "D02",
+      "source_ref": "unboxing/LM-Demo_包装清单.md §注意",
+      "authority": "canonical",
+      "version_or_date": "生产版本 PL-2026-08（文档 updated 2026-08-01）",
+      "evidence_excerpt": "- 激光模组出厂已安装，模组镜片上有一张保护贴，首次使用前必须撕掉。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "packing_list"
+      ]
+    },
+    {
+      "id": "C14",
+      "claim": "卖点「10 W 光学输出激光模组」的对外表述为「10 W 激光模组」，依据模组规格书 LM-10-SPEC。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §可对外表述的卖点",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "| 10 W 光学输出激光模组 | 模组规格书 LM-10-SPEC | 「10 W 激光模组」 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "selling_points"
+      ]
+    },
+    {
+      "id": "C15",
+      "claim": "卖点「400 × 400 mm 加工范围」的对外表述为「400 × 400 mm 工作区」，依据结构图纸。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §可对外表述的卖点",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "| 400 × 400 mm 加工范围 | 结构图纸 | 「400 × 400 mm 工作区」 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "selling_points"
+      ]
+    },
+    {
+      "id": "C16",
+      "claim": "卖点「全封闭上盖，开盖自动停光」的对外表述为「开盖即停」，依据安全测试报告 ST-2026-05。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §可对外表述的卖点",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "| 全封闭上盖，开盖自动停光 | 安全测试报告 ST-2026-05 | 「开盖即停」 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "selling_points"
+      ]
+    },
+    {
+      "id": "C17",
+      "claim": "卖点「对焦尺一步对焦」的对外表述为「一步对焦」，依据用户手册 §3。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §可对外表述的卖点",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "| 对焦尺一步对焦 | 用户手册 §3 | 「一步对焦」 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "selling_points"
+      ]
+    },
+    {
+      "id": "C18",
+      "claim": "卖点「3 mm 胶合板单遍切透」的对外表述为「3 mm 椴木胶合板一遍切透」，依据材料参数表。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §可对外表述的卖点",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "| 3 mm 胶合板单遍切透 | 材料参数表 | 「3 mm 椴木胶合板一遍切透」 |",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "selling_points"
+      ]
+    },
+    {
+      "id": "C19",
+      "claim": "不得声称可切割任何金属。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §不可声称事项 1",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "1. 不得声称可切割任何金属。",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "not_claimable"
+      ]
+    },
+    {
+      "id": "C20",
+      "claim": "不得声称「儿童可独立使用」或「无需看管」。",
+      "kind": "safety",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §不可声称事项 2",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "2. 不得声称「儿童可独立使用」或「无需看管」。",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "not_claimable"
+      ]
+    },
+    {
+      "id": "C21",
+      "claim": "不得声称任何未在已验证参数表中出现的材料厚度或材料种类。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §不可声称事项 3",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "3. 不得声称任何未在已验证参数表中出现的材料厚度或材料种类。",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "not_claimable"
+      ]
+    },
+    {
+      "id": "C22",
+      "claim": "不得使用「无烟」「零气味」等表述，只能说「配合排烟使用」。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §不可声称事项 4",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "4. 不得使用「无烟」「零气味」等表述，只能说「配合排烟使用」。",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "not_claimable"
+      ]
+    },
+    {
+      "id": "C23",
+      "claim": "「10 W」指光学输出，不得表述为电功率，也不得与其他厂商的电功率数字对比。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §不可声称事项 5",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "5. 「10 W」指光学输出，不得表述为电功率或与其他厂商的电功率数字对比。",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "not_claimable"
+      ]
+    },
+    {
+      "id": "C24",
+      "claim": "加工速度数字只能引用参数表中的值，不得引用最高空走速度作为加工速度。",
+      "kind": "fact",
+      "doc_id": "D01",
+      "source_ref": "unboxing/LM-Demo_卖点与不可声称事项.md §不可声称事项 6",
+      "authority": "canonical",
+      "version_or_date": "市场口径文件 v3（文档 updated 2026-08-20）",
+      "evidence_excerpt": "6. 加工速度数字只能引用参数表中的值，不得引用最高空走速度作为加工速度。",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed",
+      "covers": [
+        "not_claimable"
+      ]
+    },
+    {
+      "id": "C25",
+      "claim": "排烟管一端接到机身后部的排烟口，另一端引至窗外或过滤器。",
+      "kind": "procedure",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §1 放置与连接",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "3. 将排烟管一端接到机身后部的排烟口，另一端引至窗外或过滤器。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C26",
+      "claim": "对焦方法：把对焦尺立在材料表面，下调激光模组直到模组底部刚好触到对焦尺顶端，锁紧模组两侧的旋钮。",
+      "kind": "procedure",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §3 放置材料与对焦",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "2. 使用随机附带的对焦尺：把对焦尺立在材料表面，下调激光模组直到模组底部刚好触到对焦尺顶端，锁紧模组两侧的旋钮。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C27",
+      "claim": "上盖未关闭时机器不会出光。",
+      "kind": "fact",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §3 放置材料与对焦",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "3. 关闭上盖。上盖未关闭时机器不会出光。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C28",
+      "claim": "电源键在机身右前方；按下后指示灯从白色呼吸变为常亮蓝色即表示就绪。",
+      "kind": "procedure",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §2 开机",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "按下机身右前方的电源键，指示灯从白色呼吸变为常亮蓝色即表示就绪。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C29",
+      "claim": "加工木材、皮革等材料必须接排烟管并开启排烟。",
+      "kind": "safety",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §5 安全注意事项",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "- 加工木材、皮革等材料必须接排烟管并开启排烟。",
+      "usable_for": [
+        "script",
+        "safety_note"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C30",
+      "claim": "机器应放在平整、耐热的桌面上，四周留出至少 20 cm 空间。",
+      "kind": "procedure",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §1 放置与连接",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "1. 将机器放在平整、耐热的桌面上，四周留出至少 20 cm 空间。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C31",
+      "claim": "3 mm 椴木胶合板切割参数为 100% / 6 mm/s / 1 遍，单遍切透，背面轻微焦边（10 W 模组测试值）。",
+      "kind": "fact",
+      "doc_id": "D05",
+      "source_ref": "machines/LM-Demo_材料参数表_胶合板.md §参数表 切割行",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-07-30（10 W 模组测试值）",
+      "evidence_excerpt": "| 切割 | 100% | 6 mm/s | 1 | — | 单遍切透，背面轻微焦边 |",
+      "usable_for": [
+        "script"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C32",
+      "claim": "通用片头（复用资产 intro）时长 5 s，用于所有对外视频开头。",
+      "kind": "fact",
+      "doc_id": "D07",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §复用素材",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-09-10",
+      "evidence_excerpt": "| intro | 通用片头 | 5 s | 所有对外视频开头 |",
+      "usable_for": [
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C33",
+      "claim": "通用片尾（复用资产 outro）时长 3 s，用于所有对外视频结尾。",
+      "kind": "fact",
+      "doc_id": "D07",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §复用素材",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-09-10",
+      "evidence_excerpt": "| outro | 通用片尾 | 3 s | 所有对外视频结尾 |",
+      "usable_for": [
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C34",
+      "claim": "涉及机器操作的镜头，操作者必须佩戴护目镜入镜。",
+      "kind": "safety",
+      "doc_id": "D07",
+      "source_ref": "sop/复用素材与拍摄通用要求.md §拍摄通用要求",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-09-10",
+      "evidence_excerpt": "- 涉及机器操作的镜头，操作者必须佩戴护目镜入镜。",
+      "usable_for": [
+        "shot",
+        "safety_note"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C35",
+      "claim": "开箱视频常用正俯拍机位，配件逐件从箱中取出后在桌面摆放成网格，最后给一个全景。",
+      "kind": "style_reference",
+      "doc_id": "D08",
+      "source_ref": "https://example.com/unboxing-topdown-grid-reference 示例占位 URL",
+      "authority": "inspiration_only",
+      "version_or_date": "2026-09-22（登记时间）",
+      "evidence_excerpt": "（示例占位摘录）开箱镜头采用正俯拍，配件逐件取出后在桌面排成网格，结尾给全景。",
+      "usable_for": [
+        "style_reference"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C36",
+      "claim": "上盖开启时不要用手触碰模组下方。",
+      "kind": "safety",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §5 安全注意事项",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "- 上盖开启时不要用手触碰模组下方。",
+      "usable_for": [
+        "safety_note",
+        "shot"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "C37",
+      "claim": "电源键旁的红色按钮为急停键，任何情况下按下即刻停止出光和运动。",
+      "kind": "fact",
+      "doc_id": "D03",
+      "source_ref": "machines/LM-Demo_快速上手指南.md §2 开机",
+      "authority": "canonical",
+      "version_or_date": "文档 updated 2026-08-14（文档未注明版本）",
+      "evidence_excerpt": "电源键旁的红色按钮为急停键，任何情况下按下即刻停止出光和运动。",
+      "usable_for": [
+        "script",
+        "shot"
+      ],
+      "status": "confirmed"
+    }
+  ],
+  "gaps": [
+    {
+      "topic": "not_claimable",
+      "question": "选配的「空气辅助套件」与「旋转附件」的名称是否可以在开箱视频中提及（哪怕只是说「标准版不含」）？口径文件未列出选配件的对外表述。",
+      "blocks": [
+        "script"
+      ],
+      "owner": "市场口径负责人",
+      "status": "open"
+    },
+    {
+      "topic": "packing_list",
+      "question": "包装清单标注生产版本 PL-2026-08；当前出货批次的清单是否与之一致（物品名、数量、位置）？不一致则清点段落的字幕与摆放顺序需按实物修改。",
+      "blocks": [
+        "script",
+        "shoot"
+      ],
+      "owner": "生产 / 包装负责人",
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "packing_list": "covered",
+    "selling_points": "covered",
+    "not_claimable": "covered"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "checkpoint",
+  "type": "object",
+  "required": ["run_id", "content_type", "approval_policy", "stages"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {"type": "string"},
+    "content_type": {"type": "string"},
+    "topic": {"type": "string"},
+    "created_at": {"type": "string"},
+    "approval_policy": {"enum": ["per_gate", "all_at_once"], "description": "per_gate 每个关卡停；all_at_once 一路做完最后一起看"},
+    "stages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "additionalProperties": false,
+        "properties": {
+          "status": {"enum": ["not_started", "in_progress", "awaiting_human", "completed", "revising"]},
+          "gated": {"type": "boolean"},
+          "human_approved": {"type": "boolean"},
+          "version": {"type": "integer", "minimum": 1},
+          "updated_at": {"type": "string"},
+          "notes": {"type": "string", "description": "用户批注 / 修改要求"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "version": "1.0",
+  "run_id": "machine_training_example",
+  "content_type": "machine_training",
+  "title": "LM-Demo 切割 3 mm 椴木胶合板（示例）",
+  "target_duration_s": 240,
+  "language": "zh-CN",
+  "global_safety_note": "全片：加工过程中人不得离开机器（C29）；操作机器时佩戴护目镜（C35、C39）；加工木材必须接排烟管并开启排烟，只说「配合排烟使用」（C31、C11）；若出现持续明火，立即按急停键并关闭上盖，不要打开上盖吹气（C32、C14）；上盖开启时不要用手触碰模组下方（C30）。",
+  "sections": [
+    {
+      "id": "S01",
+      "title": "片头",
+      "start_s": 0,
+      "end_s": 5,
+      "narration": {
+        "zh": "",
+        "en": ""
+      },
+      "on_screen_text": {
+        "zh": "（通用片头 intro）",
+        "en": "(Standard intro)"
+      },
+      "action": "复用通用片头。",
+      "expected_result": "片头结束，切入成品画面。",
+      "source_refs": [],
+      "fact_free": true
+    },
+    {
+      "id": "S02",
+      "title": "目标预告",
+      "start_s": 5,
+      "end_s": 15,
+      "narration": {
+        "zh": "这块 3 mm 椴木胶合板，用 LM-Demo 一遍就能切透。这条视频带你从放料到取件，完整做一次。",
+        "en": "This 3 mm basswood plywood cuts through in a single pass on the LM-Demo. In this video, we'll go through the whole job, from loading the sheet to taking the part out."
+      },
+      "on_screen_text": {
+        "zh": "LM-Demo 切割 3 mm 椴木胶合板　｜　100% · 6 mm/s · 1 遍",
+        "en": "LM-Demo · Cutting 3 mm Basswood Plywood | 100% · 6 mm/s · 1 pass"
+      },
+      "action": "把已切好的切件从蜂窝板上取起，翻到背面展示轻微焦边，再放回。",
+      "expected_result": "观众看到成品：切件与板材完全分离，背面只有轻微焦边；知道本片要做出这个结果。",
+      "source_refs": [
+        "C05",
+        "C10"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "准备：材料与工具",
+      "start_s": 15,
+      "end_s": 30,
+      "narration": {
+        "zh": "准备五样东西：3 mm 椴木胶合板、蜂窝板、对焦尺、护目镜、排烟管，标准版都随机附带。板材一定放在蜂窝板上；开封后的板材要密封保存，受潮会切不好。",
+        "en": "You'll need five things: 3 mm basswood plywood, the honeycomb panel, the focus gauge, safety goggles, and the exhaust hose. All of them come with the standard kit. Always put the sheet on the honeycomb panel. Once opened, keep the plywood sealed. Damp plywood cuts poorly."
+      },
+      "on_screen_text": {
+        "zh": "3 mm 椴木胶合板 · 蜂窝板 · 对焦尺 · 护目镜 · 排烟管",
+        "en": "3 mm basswood plywood · Honeycomb panel · Focus gauge · Safety goggles · Exhaust hose"
+      },
+      "action": "正俯拍桌面：五样物品按口播顺序依次入画摆好；操作者戴上护目镜。",
+      "expected_result": "观众能对照画面清点自己手边的五样东西，知道板材必须垫蜂窝板。",
+      "source_refs": [
+        "C04",
+        "C08",
+        "C09",
+        "C35"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "准备：排烟与开机",
+      "start_s": 30,
+      "end_s": 45,
+      "narration": {
+        "zh": "切木材必须排烟：排烟管一端接机身后部的排烟口，另一端引到窗外或过滤器。按下右前方电源键，指示灯从白色呼吸变成常亮蓝色，机器就绪。旁边这颗红色按钮是急停键，任何时候按下，立刻停光停动。",
+        "en": "Cutting wood needs exhaust. Connect one end of the exhaust hose to the exhaust port on the back of the machine, and run the other end out a window or into a filter. Press the power button on the front right. When the light goes from breathing white to solid blue, the machine is ready. The red button next to it is the emergency stop. Press it at any time and the laser and motion stop immediately."
+      },
+      "on_screen_text": {
+        "zh": "接排烟 → 开机 → 常亮蓝色 = 就绪　｜　红色按钮 = 急停",
+        "en": "Connect exhaust → Power on → Solid blue = ready | Red button = Emergency stop"
+      },
+      "action": "把排烟管接到机身后部排烟口并引出窗外；按电源键；指示灯从白色呼吸变为常亮蓝色；手指指向急停键但不按。",
+      "expected_result": "观众看到排烟管接好、指示灯常亮蓝色，并认得急停键的位置。",
+      "source_refs": [
+        "C12",
+        "C31",
+        "C13",
+        "C14",
+        "C11"
+      ],
+      "risk_note": "加工木材必须接排烟管并开启排烟（C31）。口播只说「配合排烟使用」，不得出现「无烟」「零气味」（C11）。"
+    },
+    {
+      "id": "S05",
+      "title": "步骤 1：放料",
+      "start_s": 45,
+      "end_s": 65,
+      "narration": {
+        "zh": "打开上盖，把板材平放在蜂窝板上。注意四周这圈定位边，板材不要压到它。上盖打开的时候，手不要伸到模组下面。",
+        "en": "Open the lid and lay the sheet flat on the honeycomb panel. Watch the positioning edge around the sides. Don't let the sheet sit on it. While the lid is open, keep your hands out from under the laser module."
+      },
+      "on_screen_text": {
+        "zh": "平放在蜂窝板上 · 不压四周定位边",
+        "en": "Flat on the honeycomb panel · Clear of the positioning edge"
+      },
+      "action": "正俯拍：打开上盖，双手把板材平放到蜂窝板中央，调整到与定位边留出间隙；随后叠箭头标出四周定位边。",
+      "expected_result": "观众看到板材平贴蜂窝板、四边都没压到定位边；知道开盖时手不进模组下方。",
+      "source_refs": [
+        "C15",
+        "C08",
+        "C30"
+      ],
+      "risk_note": "上盖开启时不要用手触碰模组下方（C30）。板材直接放底板会在背面产生大面积回烟焦痕（C08）。"
+    },
+    {
+      "id": "S06",
+      "title": "步骤 2：对焦",
+      "start_s": 65,
+      "end_s": 90,
+      "narration": {
+        "zh": "对焦决定切不切透。把对焦尺立在板材表面，往下调激光模组，模组底部刚好碰到对焦尺顶端就停，锁紧两侧旋钮。参数表是按这个标准对焦测的，偏差超过 1 毫米就可能切不透。然后关上上盖——上盖不关，机器不会出光。",
+        "en": "Focus decides whether you cut through. Stand the focus gauge on the sheet and lower the laser module until the bottom just touches the top of the gauge. Then lock the knobs on both sides. The parameter table was tested at this standard focus. If you're off by more than 1 mm, the cut may not go through. Then close the lid. The laser won't fire with the lid open."
+      },
+      "on_screen_text": {
+        "zh": "模组底部刚触到对焦尺顶端 → 锁紧两侧旋钮　｜　偏差 > 1 mm 可能不穿透",
+        "en": "Module bottom just touches the gauge → Lock both knobs | Off by > 1 mm may not cut through"
+      },
+      "action": "特写：对焦尺立在板材表面；模组缓慢下调至底部触到尺顶；依次锁紧左右旋钮；取走对焦尺。中景：关闭上盖。",
+      "expected_result": "观众看到模组底部与对焦尺顶端刚好接触、两侧旋钮锁紧、上盖关闭；知道对焦偏差会导致不穿透。",
+      "source_refs": [
+        "C16",
+        "C07",
+        "C17",
+        "C33"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "步骤 3：软件设参",
+      "start_s": 90,
+      "end_s": 140,
+      "narration": {
+        "zh": "打开 Studio-Demo 2.3，Windows 版。文件、导入，选切割图形，它会出现在画布中央，右边图层面板多出一行。点这个图层，下方加工参数里选「切割」，出现功率、速度、遍数三个框，按参数表填：100、6、1。图层行右侧出现剪刀图标，说明加工方式设对了。最后点预览：底部有预计时长，顶部没有黄色提示条，就可以进入下一步。",
+        "en": "Open Studio-Demo 2.3 on Windows. Go to File, Import, and pick your cutting design. It lands in the center of the canvas, and a new row appears in the Layers panel on the right. Click that layer. Under Processing Parameters below, choose Cut. Three fields appear: Power, Speed, and Passes. Enter the values from the parameter table: 100, 6, 1. A scissors icon appears on the right of the layer row. That means the processing mode is set correctly. Finally, click Preview. If you see an estimated time at the bottom and no yellow warning bar at the top, you're ready for the next step."
+      },
+      "on_screen_text": {
+        "zh": "文件 → 导入（Ctrl+I）　｜　图层 → 加工参数 → 切割　｜　功率 100% · 速度 6 mm/s · 遍数 1　｜　预览：无黄色提示条",
+        "en": "File → Import (Ctrl+I) | Layer → Processing Parameters → Cut | Power 100% · Speed 6 mm/s · Passes 1 | Preview: no yellow warning bar"
+      },
+      "action": "录屏：导入 SVG 切割图形 → 在「图层」面板点该图层 → 「加工参数」选「切割」→ 依次填 100 / 6 / 1 → 图层行出现剪刀图标 → 点「预览」，预览窗口显示路径与「预计时长 mm:ss」。叠参数字幕卡。",
+      "expected_result": "观众看到：图形在画布中央且图层面板新增一行；加工方式为「切割」且图层行右侧是剪刀图标；三个框里是 100 / 6 / 1；预览窗口底部有预计时长、顶部没有「存在功率为 0 的图层」的黄色提示条。",
+      "source_refs": [
+        "C03",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C05",
+        "C28",
+        "C26",
+        "C27",
+        "C36"
+      ],
+      "risk_note": "若预览顶部出现黄色提示条「存在功率为 0 的图层」，说明功率没填或图层被设为「仅显示」，机器会只运动不出光（C27、C36），回到加工参数重填。",
+      "pending_items": [
+        "C28 待确认：功率、速度输入框的单位是否为 % 与 mm/s，与参数表一致。录屏当天对照界面核对；若单位不同，口播「100、6、1」与字幕卡需改写。",
+        "gap · machine_model：LM-Demo 固件版本与 Studio-Demo 2.3.x 的对应关系无文档依据。口播只报软件版本「Studio-Demo 2.3，Windows 版」，不报固件；录屏前由软件组确认演示用版本组合。"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "步骤 4：开始加工",
+      "start_s": 140,
+      "end_s": 180,
+      "narration": {
+        "zh": "点右上角「开始」，机器先走一遍边框，让你确认位置。位置没问题，按下正在闪烁的电源键，开始切割。整个过程人不要离开机器。看到持续明火，马上按急停、保持上盖关闭，不要开盖吹气。",
+        "en": "Click Start in the top right. The machine first traces the outline so you can check the position. If it looks right, press the flashing power button to start cutting. Stay with the machine the whole time. If you see a sustained flame, hit the emergency stop right away, keep the lid closed, and don't open it to blow on the fire."
+      },
+      "on_screen_text": {
+        "zh": "开始 → 边框预览 → 按闪烁电源键　｜　人不离机　｜　持续明火：按急停 · 保持关盖 · 不要吹气",
+        "en": "Start → Frame preview → Press flashing power button | Stay with the machine | Sustained flame: E-stop · Keep lid closed · Don't blow on it"
+      },
+      "action": "录屏：点击右上角「开始」。实拍：机头沿边框空走一圈；电源键闪烁；操作者按下电源键；激光开始切割，首末几秒实时，中段压缩；操作者始终在机旁。叠安全字幕。",
+      "expected_result": "观众看到边框预览、闪烁的电源键、切割路径逐步完成；知道加工时不能离开，也知道明火时该做什么。",
+      "source_refs": [
+        "C18",
+        "C29",
+        "C32",
+        "C14",
+        "C17"
+      ],
+      "risk_note": "加工过程中人不得离开机器（C29）。若出现持续明火，立即按急停键并关闭上盖，不要打开上盖吹气（C32）。急停键按下即刻停止出光和运动（C14）。"
+    },
+    {
+      "id": "S09",
+      "title": "收尾检视",
+      "start_s": 180,
+      "end_s": 215,
+      "narration": {
+        "zh": "两声提示音，说明切完了。先等 10 秒让烟排干净，再开盖取件。合格的切件能直接取下，背面只有轻微焦边。如果局部没切透，多半是板材不平或对焦偏了，压平、重新对焦再来。如果边缘发黑严重，是速度太低或排烟不够——也可以改用 90%、4 毫米每秒、两遍的低焦边参数。",
+        "en": "Two beeps mean the job is done. Wait 10 seconds for the smoke to clear, then open the lid and take out the part. A good cut lifts straight out, with only light scorching on the back. If some spots didn't cut through, the sheet was probably not flat or the focus was off. Flatten it, refocus, and run it again. If the edges are badly blackened, the speed was too low or the exhaust wasn't enough. You can also switch to the low-char setting: 90%, 4 mm/s, 2 passes."
+      },
+      "on_screen_text": {
+        "zh": "两声提示音 → 等 10 秒 → 开盖取件　｜　局部没切透：压平 · 重新对焦　｜　边缘发黑：提高速度或分两遍 · 检查排烟",
+        "en": "Two beeps → Wait 10 s → Open lid, take out part | Spots not cut through: Flatten · Refocus | Blackened edges: Raise speed or use 2 passes · Check exhaust"
+      },
+      "action": "中景：提示音后操作者等待（叠 10 秒倒计时字幕）→ 开盖 → 取下切件。特写：正面、背面。同机位对比：合格切件 vs 局部没切透的切件；合格切件 vs 边缘发黑的切件。",
+      "expected_result": "观众能判断自己的切件是否合格，并能把两种常见失败对应到原因和处理。",
+      "source_refs": [
+        "C19",
+        "C05",
+        "C33",
+        "C34",
+        "C06"
+      ],
+      "risk_note": "加工结束后等待 10 秒排烟再打开上盖（C19）。"
+    },
+    {
+      "id": "S10",
+      "title": "核心要点",
+      "start_s": 215,
+      "end_s": 237,
+      "narration": {
+        "zh": "记住四点：板材一定垫蜂窝板；对焦尺标准对焦，偏差别超过 1 毫米；切木材必须排烟；人不离机，持续明火按急停、不开盖。",
+        "en": "Four things to remember. Always put the sheet on the honeycomb panel. Focus with the gauge, and stay within 1 mm. Wood needs exhaust. Stay with the machine, and if there's a sustained flame, hit the emergency stop and keep the lid closed."
+      },
+      "on_screen_text": {
+        "zh": "1 板材垫蜂窝板　2 对焦偏差 ≤ 1 mm　3 必须排烟　4 人不离机 · 明火按急停不开盖",
+        "en": "1 Sheet on honeycomb panel  2 Focus within 1 mm  3 Exhaust required  4 Stay with the machine · Flame: E-stop, lid closed"
+      },
+      "action": "要点卡（bg-loop 底图），四条要点随口播依次出现。",
+      "expected_result": "观众带走四条可执行的检查项。",
+      "source_refs": [
+        "C08",
+        "C07",
+        "C31",
+        "C29",
+        "C32"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "片尾",
+      "start_s": 237,
+      "end_s": 240,
+      "narration": {
+        "zh": "",
+        "en": ""
+      },
+      "on_screen_text": {
+        "zh": "（通用片尾 outro）",
+        "en": "(Standard outro)"
+      },
+      "action": "复用通用片尾。",
+      "expected_result": "视频结束。",
+      "source_refs": [],
+      "fact_free": true
+    }
+  ]
+}

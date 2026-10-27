@@ -1,0 +1,278 @@
+# -*- coding: utf-8 -*-
+"""把 scene_plan.json 导出为人可读的 scene_plan.md 分镜表和 scene_plan.csv。
+
+用法：python export_scene_plan.py <run_dir> [--no-csv]
+
+CSV 用 utf-8-sig 编码，Excel 直接打开不乱码。
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import sys
+from collections import defaultdict
+
+from _common import ds, fmt_s, fmt_tc, load_json, run_paths, write_text, info
+
+MODE_LABEL = {
+    "shoot": "shoot 实拍",
+    "screen_recording": "screen_recording 录屏",
+    "reuse": "reuse 复用",
+    "composite": "composite 合成",
+}
+
+# Markdown 表：口播与音效合一栏，屏幕文字独立一栏
+COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作", "拍摄方式",
+           "口播 / 声音 / 字幕", "屏幕文字", "material_mode", "素材需求", "资料依据", "待确认项"]
+
+# CSV：把双语、建议、拍摄方式拆成独立列，方便表格软件筛选
+CSV_COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作",
+               "相机位置", "画框", "焦点", "运镜与起落",
+               "口播_EN", "口播_中文", "字幕_EN", "字幕_中文", "音效", "屏幕文字_EN", "屏幕文字_中文", "屏幕文字建议",
+               "material_mode", "素材需求", "资料依据", "待确认项"]
+
+
+def shooting_cell(sh: dict) -> str:
+    st = sh.get("shooting")
+    if st:
+        return "\n".join([f"相机位置：{st.get('position', '')}", f"画框：{st.get('frame', '')}",
+                          f"焦点：{st.get('focus', '')}", f"运镜与起落：{st.get('movement', '')}"])
+    return sh.get("camera", "")
+
+
+def cell(text: str) -> str:
+    return (text or "").replace("|", "\\|").replace("\r", "").replace("\n", "<br>").strip()
+
+
+def voice_cell(sh: dict) -> str:
+    vo = sh.get("voiceover") or {}
+    parts = []
+    if vo.get("en"):
+        parts.append(f"EN: {vo['en']}")
+    if vo.get("zh"):
+        parts.append(f"中: {vo['zh']}")
+    sub = sh.get("subtitle") or {}
+    if sub.get("en"):
+        parts.append(f"字幕 EN: {sub['en']}")
+    if sub.get("zh"):
+        parts.append(f"字幕 中: {sub['zh']}")
+    if sh.get("sfx"):
+        parts.append(f"音效: {sh['sfx']}")
+    return "\n".join(parts)
+
+
+def text_suggestion(ost: dict) -> str:
+    items = [("类型: " + ost["kind"]) if ost.get("kind") else None, ost.get("color"), ost.get("position"), ost.get("size"), ost.get("effect")]
+    return " · ".join(x for x in items if x)
+
+
+def screen_text_cell(sh: dict) -> str:
+    ost = sh.get("on_screen_text") or {}
+    parts = []
+    if ost.get("en"):
+        parts.append(f"EN: {ost['en']}")
+    if ost.get("zh"):
+        parts.append(f"中: {ost['zh']}")
+    sug = text_suggestion(ost)
+    if sug and (ost.get("en") or ost.get("zh")):
+        parts.append(f"建议: {sug}")
+    return "\n".join(parts)
+
+
+def material_cell(sh: dict) -> str:
+    parts = [sh.get("material_needs", "")]
+    sr = sh.get("screen_recording")
+    if sr:
+        parts.append(f"软件：{sr.get('software', '')}")
+        parts.append("步骤：" + "；".join(f"{i + 1}. {s}" for i, s in enumerate(sr.get("steps", []))))
+        parts.append(f"预期界面：{sr.get('expected_ui_result', '')}")
+        if sr.get("speed"):
+            parts.append(f"速度：{sr['speed']}")
+        if sr.get("callouts"):
+            parts.append("标注：" + "、".join(sr["callouts"]))
+    if sh.get("reuse_asset_id"):
+        parts.append(f"复用资产：{sh['reuse_asset_id']}")
+    return "\n".join(x for x in parts if x)
+
+
+def find_step(ref: str, claims: dict):
+    """C36.3 -> (claim, step)；C36 -> (claim, None)"""
+    c = claims.get(ref.split(".")[0])
+    if not c:
+        return None, None
+    if "." in ref:
+        for st in c.get("steps") or []:
+            if st["step"] == ref:
+                return c, st
+        return c, {"step": ref, "text": "（结论里没有这一步）"}
+    return c, None
+
+
+def evidence_cell(sh: dict, claims: dict) -> str:
+    refs = sh.get("evidence_refs", [])
+    if not refs:
+        return f"（无产品事实）{sh.get('evidence_note', '')}".strip()
+    out = []
+    for r in refs:
+        c, st = find_step(r, claims)
+        if not c:
+            out.append(f"{r}（manifest 中不存在）")
+            continue
+        tag = "" if c["status"] == "confirmed" else "【待确认】"
+        if st:
+            out.append(f"{r}{tag} {st['text']}")
+        else:
+            out.append(f"{r}{tag} {c['claim'][:40]}{'…' if len(c['claim']) > 40 else ''}")
+    return "\n".join(out)
+
+
+def build_rows(scene: dict, claims: dict) -> list[dict]:
+    rows = []
+    for sh in sorted(scene["shots"], key=lambda s: ds(s["start_s"])):
+        dur = (ds(sh["end_s"]) - ds(sh["start_s"])) / 10
+        rows.append({
+            "镜号": sh["shot_id"],
+            "成片时间码": f"{fmt_tc(sh['start_s'])}–{fmt_tc(sh['end_s'])} ({dur:g}s)",
+            "镜头目的": sh["purpose"],
+            "画面与动作": sh["visual_action"],
+            "拍摄方式": shooting_cell(sh),
+            "相机位置": (sh.get("shooting") or {}).get("position", sh.get("camera", "")),
+            "画框": (sh.get("shooting") or {}).get("frame", ""),
+            "焦点": (sh.get("shooting") or {}).get("focus", ""),
+            "运镜与起落": (sh.get("shooting") or {}).get("movement", ""),
+            "口播 / 声音 / 字幕": voice_cell(sh),
+            "屏幕文字": screen_text_cell(sh),
+            "口播_EN": (sh.get("voiceover") or {}).get("en", ""),
+            "口播_中文": (sh.get("voiceover") or {}).get("zh", ""),
+            "字幕_EN": (sh.get("subtitle") or {}).get("en", ""),
+            "字幕_中文": (sh.get("subtitle") or {}).get("zh", ""),
+            "音效": sh.get("sfx", ""),
+            "屏幕文字_EN": (sh.get("on_screen_text") or {}).get("en", ""),
+            "屏幕文字_中文": (sh.get("on_screen_text") or {}).get("zh", ""),
+            "屏幕文字建议": text_suggestion(sh.get("on_screen_text") or {}),
+            "material_mode": sh["material_mode"],
+            "素材需求": material_cell(sh),
+            "资料依据": evidence_cell(sh, claims),
+            "待确认项": "\n".join(sh.get("pending_items", [])),
+            "_section": sh["section_id"],
+        })
+    return rows
+
+
+def render_md(scene: dict, rows: list[dict], claims: dict) -> str:
+    total = scene["target_duration_s"]
+    lines = [f"# {scene['title']} · 分镜与素材需求表", ""]
+    lines.append(f"内容类型：{scene['content_type']} ｜ 成片时长：{fmt_s(total)}s ｜ 镜头数：{len(rows)} ｜ run：{scene['run_id']}")
+    lines.append("")
+    if scene.get("global_notes"):
+        lines.append("## 全片通用要求")
+        lines.append("")
+        for n in scene["global_notes"]:
+            lines.append(f"- {n}")
+        lines.append("")
+    lines.append("## 分镜表")
+    lines.append("")
+    lines.append("| " + " | ".join(COLUMNS) + " |")
+    lines.append("|" + "|".join("---" for _ in COLUMNS) + "|")
+    for r in rows:
+        lines.append("| " + " | ".join(cell(str(r[c])) for c in COLUMNS) + " |")
+    lines.append("")
+
+    mode_seconds: dict[str, int] = defaultdict(int)
+    for sh in scene["shots"]:
+        mode_seconds[sh["material_mode"]] += ds(sh["end_s"]) - ds(sh["start_s"])
+    # 口播全文（英文成片稿 + 中文对照），方便配音与审阅
+    lines.append("## 口播全文")
+    lines.append("")
+    lines.append("| 镜号 | EN | 中文 |")
+    lines.append("|---|---|---|")
+    for sh in sorted(scene["shots"], key=lambda s: ds(s["start_s"])):
+        vo = sh.get("voiceover") or {}
+        if vo.get("en") or vo.get("zh"):
+            lines.append(f"| {sh['shot_id']} | {cell(vo.get('en', ''))} | {cell(vo.get('zh', ''))} |")
+    lines.append("")
+    lines.append("## 素材需求汇总")
+    lines.append("")
+    lines.append("| material_mode | 镜头数 | 时长 | 占比 |")
+    lines.append("|---|---|---|---|")
+    for m in ("shoot", "screen_recording", "reuse", "composite"):
+        n = sum(1 for sh in scene["shots"] if sh["material_mode"] == m)
+        sec = mode_seconds.get(m, 0)
+        lines.append(f"| {MODE_LABEL[m]} | {n} | {sec / 10:g}s | {sec / ds(total):.0%} |")
+    lines.append("")
+
+    pend = [(r["镜号"], r["待确认项"]) for r in rows if r["待确认项"]]
+    lines.append("## 待确认项（阻碍执行的未知项）")
+    lines.append("")
+    if pend:
+        for sid, items in pend:
+            for it in items.split("\n"):
+                lines.append(f"- 镜 {sid}：{it}")
+    else:
+        lines.append("无。")
+    lines.append("")
+    if scene.get("skipped_steps"):
+        lines.append("## 明确不拍的步骤")
+        lines.append("")
+        for s in scene["skipped_steps"]:
+            c, st = find_step(s["step"], claims)
+            lines.append(f"- {s['step']} {st['text'] if st else ''}：{s['reason']}")
+        lines.append("")
+
+    lines.append("## 资料依据索引")
+    lines.append("")
+    used_refs = {r for sh in scene["shots"] for r in sh.get("evidence_refs", [])}
+    parents = sorted({r.split(".")[0] for r in used_refs}, key=lambda x: int(x[1:]))
+    if parents:
+        lines.append("| claim | 结论 / 步骤 | 来源 | 权威 | 状态 | 引用镜头 |")
+        lines.append("|---|---|---|---|---|---|")
+        shots_by_ref: dict[str, list[str]] = {}
+        for sh in scene["shots"]:
+            for r in sh.get("evidence_refs", []):
+                shots_by_ref.setdefault(r, []).append(sh["shot_id"])
+        for pid in parents:
+            c = claims.get(pid)
+            if not c:
+                lines.append(f"| {pid} | （manifest 中不存在） | | | | |")
+                continue
+            direct = ", ".join(shots_by_ref.get(pid, []))
+            lines.append(f"| **{pid}** | {cell(c['claim'])} | {cell(c['source_ref'])} | {c['authority']} | {c['status']} | {direct} |")
+            for st in c.get("steps") or []:
+                sid = st["step"]
+                if sid in used_refs or sid in {s["step"] for s in scene.get("skipped_steps", [])}:
+                    where = ", ".join(shots_by_ref.get(sid, [])) or "（跳过）"
+                    lines.append(f"| {sid} | {cell(st['text'])}{'<br><sub>' + cell(st['excerpt']) + '</sub>' if st.get('excerpt') else ''} | | | | {where} |")
+    else:
+        lines.append("无。")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("run_dir")
+    ap.add_argument("--no-csv", action="store_true")
+    a = ap.parse_args(argv)
+    p = run_paths(a.run_dir)
+    if not p["scene_json"].exists():
+        info(f"[错误] 找不到 {p['scene_json']}")
+        return 2
+    scene = load_json(p["scene_json"])
+    claims = {}
+    if p["manifest"].exists():
+        claims = {c["id"]: c for c in load_json(p["manifest"]).get("claims", [])}
+    rows = build_rows(scene, claims)
+    write_text(p["scene_md"], render_md(scene, rows, claims))
+    info(f"已导出 {p['scene_md']}")
+    if not a.no_csv:
+        with open(p["scene_csv"], "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+            w.writeheader()
+            for r in rows:
+                w.writerow(r)
+        info(f"已导出 {p['scene_csv']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

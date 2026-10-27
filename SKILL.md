@@ -1,0 +1,220 @@
+---
+name: xtool-live-action-storyboard
+description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指导实拍与录屏的视频脚本和分镜表。用于：「做一条 XX 机器的教学 / 开箱 / 排障 / 软件教程视频，先出方案和分镜」「给这个功能写拍摄脚本」「这条排障视频要拍哪些镜头」。产出 research_packet、proposal、script、scene_plan 四份文件，每条产品事实可追溯到内部或官方来源。不做：视频生成、图生视频、剪辑、渲染、通告单、人员器材排期。渲染成片请转交 xtool-training-video。"
+---
+
+# xTool 实拍视频分镜规划
+
+## 1. 这个 skill 做什么
+
+输入一句需求（「做一条 LM-Demo 排障视频，症状是作业中不出光」），输出四份可直接派活的文件：
+
+| 阶段 | 产物 | 给谁看 |
+|---|---|---|
+| Research | `research_manifest.json` + `research_packet.md` | 你自己和审核人：每条结论来自哪份文档 |
+| Proposal | `proposal.json` + `proposal.md` | 决策人：结构、时长、边界 |
+| Script | `script.json` → `script.md` | 口播与后期：分段、旁白、屏幕文字、预期结果 |
+| Scene Plan | `scene_plan.json` → `scene_plan.md` + `.csv` | 摄影与录屏：每个镜头拍什么、录什么、复用什么；配音与后期：英文口播、音效、屏幕文字与显示建议 |
+
+**底线：每条产品事实必须能指回内部知识库或官方来源。** 外部网页只能借形式，不能借事实。规则见 `references/source_authority_rules.md`，本文不重复。
+
+**不做**：生成视频、AI 视频提示词、剪辑、渲染、通告单、服化道、A/B 机位、排期。这些属于制片与后期，或属于 `xtool-training-video`。
+
+## 2. 五种内容类型
+
+| content_type | 用于 | 规则文件 |
+|---|---|---|
+| `machine_training` | 机器案例 / 功能 / 操作教学 | `references/machine_training.md` |
+| `product_unboxing` | 开箱、配件介绍、卖点演示 | `references/product_unboxing.md` |
+| `service_troubleshooting` | 售后排障、异常诊断、维护 | `references/service_troubleshooting.md` |
+| `software_tutorial` | 软件功能、工作流、设置教程 | `references/software_tutorial.md` |
+| `product_promo` | 宣传、功能介绍、活动素材 | `references/product_promo.md` |
+
+每种类型的必确认项、默认时长、素材比例在 `config/content_profiles.yaml`。开工前读对应规则文件。
+
+## 3. 前置条件
+
+- Python 3.10+，PyYAML。`jsonschema` 可选，没有就用内置校验。
+- 资料源配置：`config/source_registry.yaml`（复制 `.example.yaml` 填写）。没有真实配置时脚本会退回 example 并提示，此时只能跑 `examples/`。
+- 飞书：本机 `lark-cli` 已登录。**Microsoft Store 版 Python 的子进程读不到 lark-cli 令牌**，此时用 raw 方式（见 §4.2）。
+- 所有脚本在 `scripts/` 目录下运行，或用绝对路径。
+
+## 4. 工作流程
+
+### 4.0 开工：问清三件事，建 run
+
+从需求里确定 `content_type`；不确定就问。再问：
+
+1. **对象**：机型 / 产品 / 软件名与版本。这是检索关键词的来源。
+2. **观众**：没接触过 / 会基础操作没做过这件事 / 一线人员。拿不准按第一档。
+3. **时长与平台**：不说就用 profile 默认值，在 Proposal 里让用户改。
+
+用 AskUserQuestion 一次问完。然后：
+
+```bash
+python scripts/checkpoint.py init runs/<slug>_<YYYYMMDD> --content-type <type> --topic "<一句话>"
+```
+
+用户若说「这次一路做完不用逐步确认」，加 `--policy all_at_once`，或事后 `checkpoint.py policy <run> all_at_once`。
+
+### 4.1 Research：检索、读快照、写结论
+
+```bash
+python scripts/checkpoint.py set runs/<run> research in_progress
+python scripts/collect_sources.py --run-dir runs/<run> --keywords <机型> <功能> <症状> ...
+```
+
+脚本把命中的文档登记到 `research_manifest.json` 的 `documents`，正文快照存到 `sources/snapshots/`。**然后由你阅读快照**，把结论写进 `claims`，缺口写进 `gaps`。写法见 `source_authority_rules.md` §3–§4。资料里分步写的操作流程，结论必须拆成 `steps`，每步抄原句；这是后面分镜漏步检查的基础。
+
+- 关键词给机型、软件名、功能名、症状词。别名表会自动扩展。
+- 配了 `xtool_kb_api` 时，再加 `--query`，每个必确认项问一句完整问题，例如 `--query "LM-Demo 切 3 mm 胶合板用什么参数" "LM-Demo 怎么对焦"`。接口做语义检索，问法比关键词重要；备注里出现「降级」就换问法再查一次。令牌由用户放进环境变量或 `config/secrets.env`，你不要问、不要写、不要在对话里复述。
+- 拍摄 / 录屏通用要求、复用素材清单这类制作 SOP 不含机型词，靠注册表的 `always_include` 始终登记。注册表没配这项时，再跑一轮 `--keywords 拍摄 录屏 复用素材 片头` 把它们补进来，否则 `global_notes` 和 `reuse` 镜头没有依据。
+- 命中太多就加关键词缩小；命中为零先检查关键词拼写和注册表路径，再考虑是不是真的没资料。
+- 文档标题像目录、索引、README 的不要引用，它们没有产品事实。注册表 `exclude_files` 可以直接排除。
+- 外部形式参考：用 WebSearch 找，手工登记为 `authority: inspiration_only` 的 document，claim 只能是 `style_reference`。
+- 官网页面：把 URL 传给 `--urls`，域名必须在白名单里。support.xtool.com 的文章页可直接抓，但站内搜索不可用：先用 WebSearch 查 `site:support.xtool.com <机型> <主题>` 找到文章地址，再把地址传给 `--urls`。搜索结果页本身不是来源，抓下来的文章才是。产品页（如 `/product/70`）可作种子，脚本会自动跟一层文章链接。
+
+写完跑校验：
+
+```bash
+python scripts/validate_research.py runs/<run>
+```
+
+按 `templates/research_packet.md` 写 `research_packet.md`。**Research 不设关卡**：把「几篇资料、几条结论、几个待确认」用一段话告诉用户，然后直接进 Proposal。例外：覆盖度里有 `missing` 且该项 `blocks` 含 `proposal`（比如机型都没确认），停下来问，不要硬写。
+
+```bash
+python scripts/checkpoint.py set runs/<run> research completed
+```
+
+### 4.2 飞书 raw 方式（Store 版 Python 或脚本报 token_missing 时）
+
+```bash
+python scripts/collect_sources.py --run-dir runs/<run> --keywords ... --lark-plan
+```
+
+脚本打印一组 `lark-cli` 命令。**在 shell 里**逐条执行，输出存到 `runs/<run>/sources/lark_raw/`。遍历子目录时自行判断哪些节点值得拉正文（标题相关的优先，`max_nodes` 是上限不是目标）。存好后重新运行 `collect_sources.py`，它会改读 raw 目录。
+
+飞书文档搜索（`docs +search`）需要额外的 `search:docs:read` 权限；没有就靠节点遍历。
+
+### 4.3 Proposal：一个推荐方案，最多两个备选
+
+读 profile 的 `narrative_structure` 与规则文件。写 `proposal.json`（schema 见 `schemas/proposal.schema.json`）与 `proposal.md`（模板 `templates/proposal.md`）。
+
+- `information_boundary.confirmed` 只放 confirmed claim；`pending` 放阻碍 script 的 gap。
+- 教学、排障、软件类：清晰、准确、易执行优先。不做「电影感」，不给情绪化方向。
+- 备选方案的差异在结构或素材比例。
+- `decision_log` 记一条：为什么推荐这个而不是备选。
+
+自查 `references/review_checklist.md` 的 Proposal 段，然后：
+
+```bash
+python scripts/validate_timing.py runs/<run>
+python scripts/checkpoint.py set runs/<run> proposal completed
+```
+
+per_gate 策略下状态会变成 `awaiting_human`。**此时结束本轮**：给用户一段摘要、待确认清单、一个明确的问题（选哪个方案、待确认项谁去确认）。下一步只能由用户回复触发。用户同意后：
+
+```bash
+python scripts/checkpoint.py approve runs/<run> proposal --notes "<用户的话>"
+```
+
+用户要改：`checkpoint.py revise runs/<run> proposal --notes "<改什么>"`，改完重新 `set ... completed`。
+
+### 4.4 Script：按时间段写，每句事实带引用
+
+只写 `script.json`，`script.md` 由脚本渲染。字段见 `schemas/script.schema.json`。
+
+- 段落从 0 秒开始首尾相接，总和**严格等于**目标时长。
+- 每段：旁白、屏幕文字、演示动作、预期结果。事实性说法的段落 `source_refs` 指向 claim；纯片头 / 过渡段标 `fact_free: true`。
+- 旁白与屏幕文字都是 `{zh, en}` 两份。**成片对外输出英文**，中文给内部审阅；英文按口播习惯写短句，数字、单位、UI 名称两边一致。
+- 引用了 pending claim 的段落写 `pending_items`。
+- 机器与售后类 `global_safety_note` 必填，该段有风险就写 `risk_note`。
+- 不输出 AI 视频提示词。
+
+```bash
+python scripts/validate_timing.py runs/<run>
+python scripts/export_script.py runs/<run>
+python scripts/checkpoint.py set runs/<run> script completed
+```
+
+同样：`awaiting_human` 就结束本轮，等用户。
+
+### 4.5 Scene Plan：每镜头一个 material_mode
+
+读 `references/scene_plan_rules.md`。只写 `scene_plan.json`，md 与 csv 由脚本导出。
+
+- 镜头从 0 开始首尾相接，总和等于目标时长。允许一个标注为「节奏缓冲」的镜头补差。
+- 每镜头恰好一个 `material_mode`：`shoot` / `screen_recording` / `reuse` / `composite`。
+- 实拍镜头必填 `shooting` 四项：相机位置、画框、焦点、运镜与起落，每项一句摄影能照做的话；不写「中景 / 特写」这类抽象标签。写法与范例见 `scene_plan_rules.md`。
+- 录屏镜头必填 `screen_recording`：软件版本、步骤、预期界面结果。
+- 口播 `voiceover {zh, en}` 从脚本继承；音效 `sfx` 只在必要时写；屏幕文字 `on_screen_text` 内容写死，颜色 / 位置 / 大小 / 效果给一两个词的建议。
+- `evidence_refs` 指向 claim；流程结论要引用到步（`C36.3`）；为空必须写 `evidence_note`。校验器会做漏步检查：被引用的流程结论里没有镜头的步骤报错，确实不拍的写进 `skipped_steps`。
+- `pending_items` 只写阻碍执行的未知项。
+- `global_notes` 写拍摄 / 录屏通用要求。
+
+```bash
+python scripts/check_run.py runs/<run>
+python scripts/checkpoint.py set runs/<run> scene_plan completed
+```
+
+`awaiting_human` 就结束本轮。用户确认后 `approve`，交付 `runs/<run>/` 整个目录。
+
+交付时顺带问一句要不要清理资料快照，不要自己删：
+
+```bash
+python scripts/cleanup_run.py runs/<run>            # 预览：哪些被引用、哪些可删
+python scripts/cleanup_run.py runs/<run> --all --apply   # 用户同意后：四阶段都确认了才允许
+```
+
+快照按 run 隔离，删一个 run 不影响别的 run。`--all` 在有阶段未确认时会被拒绝；Research 之后可以先用 `--unreferenced --apply` 清掉没被任何结论引用的文档快照。manifest 里的结论与原文摘录永远保留。
+
+### 4.6 续做
+
+新对话里接着做，先看：
+
+```bash
+python scripts/checkpoint.py status runs/<run>
+```
+
+它告诉你哪一步在等确认、哪一步没做。上游返工过的，下游会被标为「需重做」。
+
+## 5. 原则
+
+- **观众能不能照做**是唯一判据。
+- **没有来源的数字不上画面。** 缺就标待确认，不编。
+- **一次只问真正要拍板的事。** 关卡是给用户拍板用的，不是让 AI 推卸判断。工艺怎么拆、镜头怎么排，先给出你的版本再让人改。
+- **产物是文件，对话里只给摘要。**
+- 与 `xtool-training-video` 的边界：本 skill 到 `scene_plan` 为止。要渲染成片、出补拍清单图、做调参台，交给那个 skill。
+
+## 6. 文件索引
+
+```
+SKILL.md                      本文
+README.md                     安装、配置、三种资料源、示例、验收
+config/
+  source_registry.example.yaml   资料源注册表模板（复制为 source_registry.yaml）
+  content_profiles.yaml          五种类型的必确认项、默认值、别名表、关卡
+schemas/                      五个 JSON Schema
+scripts/
+  checkpoint.py               阶段签收单：init / set / approve / revise / policy / status / next
+  collect_sources.py          检索三种资料源，登记文档，落快照；--lark-plan 打印飞书 raw 命令
+  validate_research.py        来源权威、覆盖度校验
+  validate_timing.py          时长、连续性、引用、material_mode 校验
+  export_script.py            script.json → script.md
+  export_scene_plan.py        scene_plan.json → scene_plan.md + .csv
+  check_run.py                一键跑完以上校验与导出
+references/
+  source_authority_rules.md   底线规则
+  scene_plan_rules.md         material_mode 语义与分镜字段
+  review_checklist.md         关卡前自查
+  machine_training.md / product_unboxing.md / service_troubleshooting.md /
+  software_tutorial.md / product_promo.md
+templates/
+  research_packet.md / proposal.md
+examples/
+  _fixture_kb/                虚构的示例知识库（LM-Demo、Studio-Demo）
+  source_registry.fixture.yaml
+  machine_training_example/ product_unboxing_example/
+  service_troubleshooting_example/ software_tutorial_example/
+runs/                         每次运行的产物（gitignore）
+```

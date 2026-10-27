@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-09-22T12:00:09+08:00",
+  "keywords": [
+    "Studio-Demo",
+    "导入",
+    "图层",
+    "预览",
+    "录屏"
+  ],
+  "hits": [
+    {
+      "doc_id": "D01",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "score": 52,
+      "title": "Studio-Demo v2.3 · 导入图片与设置图层（Windows）",
+      "ref": "software/Studio-Demo_导入图片与设置图层_v2.3.md",
+      "excerpts": [
+        "title: Studio-Demo v2.3 · 导入图片与设置图层（Windows）",
+        "> 示例资料。Studio-Demo 为虚构软件，界面路径仅用于演示。",
+        "# Studio-Demo v2.3 · 导入图片与设置图层",
+        "适用版本：Studio-Demo 2.3.x，Windows 10 / 11。macOS 版本菜单位置相同，快捷键把 Ctrl 换成 Cmd。",
+        "## 1. 导入图片"
+      ]
+    },
+    {
+      "doc_id": "D02",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "score": 4,
+      "title": "示例知识库（fixture）",
+      "ref": "README.md",
+      "excerpts": [
+        "> **本目录所有文档均为虚构的演示资料。** 机型「LM-Demo」、软件「Studio-Demo」及全部参数、步骤、清单都是为了演示 skill 流程编写的占位内容，不代表任何真实 xTool 产品。",
+        "| software/Studio-Demo_导入图片与设置图层_v2.3.md | software_tutorial、machine_training |"
+      ]
+    },
+    {
+      "doc_id": "D03",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "score": 3,
+      "title": "LM-Demo 快速上手指南",
+      "ref": "machines/LM-Demo_快速上手指南.md",
+      "excerpts": [
+        "2. 连接电源适配器，再用 USB-C 线连接电脑；或在 Studio-Demo 中通过 Wi-Fi 连接。",
+        "在 Studio-Demo 中点击右上角「开始」，机器会先走一遍边框预览；确认位置无误后，按下机身电源键（此时电源键闪烁）开始加工。"
+      ]
+    },
+    {
+      "doc_id": "D04",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "score": 3,
+      "title": "LM-Demo 排障手册 · 作业中不出光",
+      "ref": "service/LM-Demo_排障_作业中不出光.md",
+      "excerpts": [
+        "| 4 | Studio-Demo 中该图层功率是否为 0，或图层被设为「仅显示」 | 参数面板功率显示 0% | 设置正确功率 |"
+      ]
+    },
+    {
+      "doc_id": "D05",
+      "source_id": "internal-kb",
+      "authority": "canonical",
+      "score": 1,
+      "title": "视频复用素材与拍摄通用要求",
+      "ref": "sop/复用素材与拍摄通用要求.md",
+      "excerpts": [
+        "## 录屏通用要求"
+      ]
+    }
+  ],
+  "notes": [
+    "[external-reference] external-reference：外部参考由 Claude 手工登记，authority 固定为 inspiration_only"
+  ]
+}
