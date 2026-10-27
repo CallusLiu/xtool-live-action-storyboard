@@ -8,7 +8,7 @@
   "properties": {
     "version": {"const": "1.0"},
     "run_id": {"type": "string", "minLength": 1},
-    "content_type": {"enum": ["machine_training", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
+    "content_type": {"enum": ["machine_training", "case_tutorial", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
     "topic": {"type": "string", "minLength": 1},
     "generated_at": {"type": "string", "description": "ISO 日期时间"},
     "keywords": {"type": "array", "items": {"type": "string"}},
@@ -83,7 +83,7 @@
         "required": ["topic", "question", "blocks"],
         "additionalProperties": false,
         "properties": {
-          "topic": {"type": "string", "description": "对应 required_confirmations 的 key 或自定义"},
+          "topic": {"type": "string", "description": "对应 required_confirmations、已启用 optional_confirmations 的 key 或自定义"},
           "question": {"type": "string", "minLength": 1},
           "blocks": {"type": "array", "items": {"enum": ["proposal", "script", "scene_plan", "shoot", "none"]}},
           "owner": {"type": "string"},
@@ -94,7 +94,7 @@
     },
     "coverage": {
       "type": "object",
-      "description": "validate_research.py 写入：required_confirmations 每个 key 的覆盖状态",
+      "description": "validate_research.py 写入：必需及已启用的按需确认项的覆盖状态",
       "additionalProperties": {"enum": ["covered", "pending", "missing"]}
     }
   }

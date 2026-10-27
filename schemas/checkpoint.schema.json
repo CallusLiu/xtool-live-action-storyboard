@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "properties": {
     "run_id": {"type": "string"},
-    "content_type": {"type": "string"},
+    "content_type": {"type": "string", "enum": ["machine_training", "case_tutorial", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
     "topic": {"type": "string"},
     "created_at": {"type": "string"},
     "approval_policy": {"enum": ["per_gate", "all_at_once"], "description": "per_gate 每个关卡停；all_at_once 一路做完最后一起看"},

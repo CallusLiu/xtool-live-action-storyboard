@@ -1,6 +1,6 @@
 ---
 name: xtool-live-action-storyboard
-description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指导实拍与录屏的视频脚本和分镜表。用于：「做一条 XX 机器的教学 / 开箱 / 排障 / 软件教程视频，先出方案和分镜」「给这个功能写拍摄脚本」「这条排障视频要拍哪些镜头」。产出 research_packet、proposal、script、scene_plan 四份文件，每条产品事实可追溯到内部或官方来源。不做：视频生成、图生视频、剪辑、渲染、通告单、人员器材排期。渲染成片请转交 xtool-training-video。"
+description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指导实拍与录屏的视频脚本和分镜表。用于产品功能与机器操作教学、案例制作 Tutorial、开箱、排障、软件教程和产品宣传的方案与分镜规划。产出 research_packet、proposal、script、scene_plan，每条产品事实可追溯到内部或官方来源。不做视频生成、剪辑、渲染或制片排期；渲染成片请转交 xtool-training-video。"
 ---
 
 # xTool 实拍视频分镜规划
@@ -20,17 +20,20 @@ description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指
 
 **不做**：生成视频、AI 视频提示词、剪辑、渲染、通告单、服化道、A/B 机位、排期。这些属于制片与后期，或属于 `xtool-training-video`。
 
-## 2. 五种内容类型
+## 2. 六种内容类型
 
 | content_type | 用于 | 规则文件 |
 |---|---|---|
-| `machine_training` | 机器案例 / 功能 / 操作教学 | `references/machine_training.md` |
+| `machine_training` | 产品功能、机器操作与配件使用教学 | `references/machine_training.md` |
+| `case_tutorial` | 围绕具体作品或项目的制作教程 | `references/case_tutorial.md` |
 | `product_unboxing` | 开箱、配件介绍、卖点演示 | `references/product_unboxing.md` |
 | `service_troubleshooting` | 售后排障、异常诊断、维护 | `references/service_troubleshooting.md` |
 | `software_tutorial` | 软件功能、工作流、设置教程 | `references/software_tutorial.md` |
 | `product_promo` | 宣传、功能介绍、活动素材 | `references/product_promo.md` |
 
 每种类型的必确认项、默认时长、素材比例在 `config/content_profiles.yaml`。开工前读对应规则文件。
+
+**教学目标决定类型**：观众要学会一个功能或操作，选 `machine_training`；要做出一件作品，选 `case_tutorial`。例如「旋转附件如何安装和设置」与「用旋转附件制作定制杯」分别属于这两类。案例中即使有多个机器功能、录屏或试加工，也按作品制作主线组织。用户同时需要两类独立内容时分别建 run；仅说「机器教学」且无法判断目标时，再问是功能说明还是案例制作。
 
 ## 3. 前置条件
 
@@ -98,7 +101,7 @@ python scripts/collect_sources.py --run-dir runs/<run> --keywords ... --lark-pla
 
 ### 4.3 Proposal：一个推荐方案，最多两个备选
 
-读 profile 的 `narrative_structure` 与规则文件。写 `proposal.json`（schema 见 `schemas/proposal.schema.json`）与 `proposal.md`（模板 `templates/proposal.md`）。
+读 profile 的 `narrative_structure` 与规则文件；配置了 `outline_template` 时同时读取对应骨架。`machine_training` 使用 `templates/machine_training_outline.md`，`case_tutorial` 使用 `templates/case_tutorial_outline.md`。写 `proposal.json`（schema 见 `schemas/proposal.schema.json`）与 `proposal.md`（通用文档模板 `templates/proposal.md`）。叙事骨架可按已确认需求调整，不强制相同段数或时长。
 
 - `information_boundary.confirmed` 只放 confirmed claim；`pending` 放阻碍 script 的 gap。
 - 教学、排障、软件类：清晰、准确、易执行优先。不做「电影感」，不给情绪化方向。
@@ -128,7 +131,7 @@ python scripts/checkpoint.py approve runs/<run> proposal --notes "<用户的话>
 - 每段：旁白、屏幕文字、演示动作、预期结果。事实性说法的段落 `source_refs` 指向 claim；纯片头 / 过渡段标 `fact_free: true`。
 - 旁白与屏幕文字都是 `{zh, en}` 两份。**成片对外输出英文**，中文给内部审阅；英文按口播习惯写短句，数字、单位、UI 名称两边一致。
 - 引用了 pending claim 的段落写 `pending_items`。
-- 机器与售后类 `global_safety_note` 必填，该段有风险就写 `risk_note`。
+- 产品功能教学、案例制作与售后类 `global_safety_note` 必填，该段有风险就写 `risk_note`；提示依据本机型与本次操作的适用要求。
 - 不输出 AI 视频提示词。
 
 ```bash
@@ -193,7 +196,7 @@ SKILL.md                      本文
 README.md                     安装、配置、资料源、版本管理与验收
 config/
   source_registry.example.yaml   资料源注册表模板（复制为 source_registry.yaml）
-  content_profiles.yaml          五种类型的必确认项、默认值、别名表、关卡
+  content_profiles.yaml          六种类型的必确认项、默认值、别名表、关卡
 schemas/                      五个 JSON Schema
 scripts/
   checkpoint.py               阶段签收单：init / set / approve / revise / policy / status / next
@@ -207,10 +210,11 @@ references/
   source_authority_rules.md   底线规则
   scene_plan_rules.md         material_mode 语义与分镜字段
   review_checklist.md         关卡前自查
-  machine_training.md / product_unboxing.md / service_troubleshooting.md /
+  machine_training.md / case_tutorial.md / product_unboxing.md / service_troubleshooting.md /
   software_tutorial.md / product_promo.md
 templates/
   research_packet.md / proposal.md
+  machine_training_outline.md / case_tutorial_outline.md
 ```
 
 发布仓库不包含开发示例、测试运行目录或历史产物。`runs/` 在实际执行时创建；本机已有的 `examples/` 和 `runs/` 均不纳入版本管理。

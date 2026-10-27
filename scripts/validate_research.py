@@ -9,7 +9,7 @@
   3. kind 为 fact / procedure / safety 的 claim，authority 必须是 canonical 或 official。
      inspiration_only 的文档只能支撑 kind=style_reference 且 usable_for=[style_reference] 的 claim。
   4. status=pending 必须写 pending_reason。
-  5. 按 content_profiles 的 required_confirmations 计算覆盖度：
+  5. 按 content_profiles 的 required_confirmations 与已启用的 optional_confirmations 计算覆盖度：
      covered（有 confirmed claim）/ pending（只有 pending claim）/ missing（没有）。
      missing 的 key 必须出现在 gaps 里，否则报错。结果写回 manifest.coverage。
   6. 列出当前阻碍 proposal / script / scene_plan 的 open gaps。
@@ -41,7 +41,9 @@ def check(manifest: dict, profile: dict) -> tuple[list[str], list[str], dict]:
     docs = {d["doc_id"]: d for d in manifest["documents"]}
     if len(docs) != len(manifest["documents"]):
         errors.append("documents 里有重复的 doc_id")
-    valid_keys = {rc["key"] for rc in profile.get("required_confirmations", [])}
+    required = profile.get("required_confirmations", [])
+    optional = profile.get("optional_confirmations", [])
+    valid_keys = {rc["key"] for rc in required + optional}
 
     claim_ids = set()
     for c in manifest["claims"]:
@@ -73,7 +75,7 @@ def check(manifest: dict, profile: dict) -> tuple[list[str], list[str], dict]:
             warnings.append(f"{cid}: 文档 {d['doc_id']} 没有快照，摘录无法核对（手工登记的内部 / 官方文档请补 snapshot_path）")
         bad_keys = [k for k in (c.get("covers") or []) if k not in valid_keys]
         if bad_keys:
-            errors.append(f"{cid}: covers 里的 {bad_keys} 不是本类型的必确认项 key，可用：{sorted(valid_keys)}")
+            errors.append(f"{cid}: covers 里的 {bad_keys} 不是本类型的确认项 key，可用：{sorted(valid_keys)}")
         steps = c.get("steps") or []
         if steps:
             seen_steps = set()
@@ -92,7 +94,9 @@ def check(manifest: dict, profile: dict) -> tuple[list[str], list[str], dict]:
     # 覆盖度
     coverage: dict[str, str] = {}
     gap_topics = {g["topic"] for g in manifest["gaps"]}
-    for rc in profile.get("required_confirmations", []):
+    used_keys = gap_topics | {key for c in manifest["claims"] for key in (c.get("covers") or [])}
+    active = required + [rc for rc in optional if rc["key"] in used_keys]
+    for rc in active:
         key = rc["key"]
         related = [c for c in manifest["claims"] if key in (c.get("covers") or [])]
         if any(c["status"] == "confirmed" for c in related):
@@ -126,7 +130,7 @@ def main(argv=None) -> int:
     if coverage:
         info("")
         info("必确认项覆盖度：")
-        labels = {rc["key"]: rc["label"] for rc in profile.get("required_confirmations", [])}
+        labels = {rc["key"]: rc["label"] for rc in profile.get("required_confirmations", []) + profile.get("optional_confirmations", [])}
         for k, v in coverage.items():
             mark = {"covered": "✓", "pending": "△", "missing": "✗"}[v]
             info(f"  {mark} {labels.get(k, k)} [{k}] → {v}")

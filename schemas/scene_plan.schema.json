@@ -8,7 +8,7 @@
   "properties": {
     "version": {"const": "1.0"},
     "run_id": {"type": "string"},
-    "content_type": {"enum": ["machine_training", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
+    "content_type": {"enum": ["machine_training", "case_tutorial", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
     "title": {"type": "string"},
     "target_duration_s": {"type": "number", "minimum": 1},
     "global_notes": {"type": "array", "items": {"type": "string"}, "description": "全片通用的拍摄 / 录屏要求"},

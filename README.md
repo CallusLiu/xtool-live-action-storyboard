@@ -21,6 +21,21 @@
 
 开发示例 `examples/`、运行目录 `runs/`、真实资料源配置、密钥及 `scripts/doc_ids.json` 中的真实文档导出仅保存在本机。它们不进入后续版本；Git 回滚不会恢复这些被排除的本机文件。原始基线标签仍保留清理前的历史快照。
 
+## 教学类型与框架
+
+| 类型 | 教学目标 | 默认主线 |
+|---|---|---|
+| `machine_training` 产品功能 / 机器操作教学 | 学会一个功能、操作或配件的使用，并能判断成功 | 功能目标与适用范围 → 操作前准备 → 功能操作 → 结果验证 → 注意事项与要点 |
+| `case_tutorial` 案例制作 Tutorial | 按教程完成具体作品并检查质量 | 成品与项目目标 → 材料与文件准备 → 分步制作 → 后处理与组装（如适用） → 成品检视与制作要点 |
+
+两类分别读取 `templates/machine_training_outline.md` 和 `templates/case_tutorial_outline.md`，再展开为方案、脚本和分镜。框架支持按项目拆合章节；纯功能教学不要求成品展示或组装，案例制作也不扩写成机器全功能说明。
+
+功能教学必核对机型、功能范围、操作前提、步骤与风险；`material` 按演示需要启用，通过 claim 的 `covers` 或 gap 的 `topic` 登记后纳入覆盖度。案例制作始终核对作品目标、机型、材料与参数、文件 / 素材准备、制作流程和风险。新默认时长分别为 180 秒和 240 秒，按实际需求调整。
+
+### 已有 run 的续做
+
+旧版 `machine_training` 同时承载功能与案例。历史 run 不自动改写：继续旧版可使用基线；在新版续做时先按教学目标重新分类，在 run 副本中统一修改 checkpoint、research manifest、proposal、script 与 scene plan 的 `content_type`。功能教学补核 `feature_scope`、`preconditions`，案例制作补核 `project_goal`、`project_assets`；已有证据可复用，缺失内容登记 gap，不编造结论。重跑覆盖度和下游校验，并重新确认受影响的方案、脚本与分镜。
+
 ## 安装
 
 ```bash

@@ -27,28 +27,68 @@ glossary:
 
 profiles:
   machine_training:
-    label: 机器案例 / 功能 / 操作教学
-    default_duration_s: 240
-    duration_range_s: [90, 480]
-    audience_default: 已有该机器、第一次做这道工艺的用户
-    narrative_structure: 目标预告 → 准备 → 分步操作 → 收尾检视 → 核心要点
+    label: 产品功能 / 机器操作教学
+    default_duration_s: 180
+    duration_range_s: [60, 360]
+    audience_default: 已有该机器、第一次使用该功能或执行该操作的用户
+    narrative_structure: 功能目标与适用范围 → 操作前准备 → 功能操作 → 结果验证 → 注意事项与要点
     tone: 清晰、准确、可照做
     required_confirmations:
       - key: machine_model
         label: 机型、配件、软件版本
         blocks: [proposal]
-      - key: material
-        label: 材料与加工参数
+      - key: feature_scope
+        label: 本次功能或操作的目标、适用条件与边界
+        blocks: [proposal]
+      - key: preconditions
+        label: 操作前的机器状态、安装与连接条件、所需工具
         blocks: [script]
       - key: steps
         label: 完整操作步骤与每步预期结果
         blocks: [script]
       - key: risks
-        label: 风险点、常见失败原因、停止条件
+        label: 风险点、常见误操作、停止条件
+        blocks: [script]
+    # 只有本次功能涉及材料或实际加工时才启用；claim.covers 或 gap.topic 出现此 key 后纳入覆盖度。
+    optional_confirmations:
+      - key: material
+        label: 本次演示使用的材料、加工参数与参数来源（如涉及加工）
         blocks: [script]
     safety_note_required: true
     material_mix_hint: {shoot: 0.6, screen_recording: 0.2, reuse: 0.1, composite: 0.1}
     reference: references/machine_training.md
+    outline_template: templates/machine_training_outline.md
+
+  case_tutorial:
+    label: 案例制作 Tutorial
+    default_duration_s: 240
+    duration_range_s: [90, 480]
+    audience_default: 会机器基础操作、第一次制作该案例的用户
+    narrative_structure: 成品与项目目标 → 材料与文件准备 → 分步制作 → 后处理与组装（如适用） → 成品检视与制作要点
+    tone: 围绕作品讲清制作过程、关键选择与结果
+    required_confirmations:
+      - key: project_goal
+        label: 要制作的作品、用途与完成标准
+        blocks: [proposal]
+      - key: machine_model
+        label: 制作所需机型、配件、软件版本
+        blocks: [proposal]
+      - key: material
+        label: 材料规格与数量、加工参数及其来源
+        blocks: [script]
+      - key: project_assets
+        label: 设计文件或素材来源、尺寸与文件准备方式；不涉及文件时明确说明
+        blocks: [script]
+      - key: steps
+        label: 从准备到成品的制作步骤、先后依赖及各步预期结果
+        blocks: [script]
+      - key: risks
+        label: 制作风险、常见失败原因与停止条件
+        blocks: [script]
+    safety_note_required: true
+    material_mix_hint: {shoot: 0.6, screen_recording: 0.2, reuse: 0.1, composite: 0.1}
+    reference: references/case_tutorial.md
+    outline_template: templates/case_tutorial_outline.md
 
   product_unboxing:
     label: 产品开箱 / 配件介绍 / 卖点演示

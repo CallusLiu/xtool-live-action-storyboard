@@ -16,7 +16,7 @@
              reuse 应带 reuse_asset_id；
              evidence_refs 指向存在的 claim；为空必须写 evidence_note；
              引用 pending claim 的镜头必须写 pending_items。
-  三份文件的 target_duration_s 必须一致。
+  三份文件的 target_duration_s 必须一致；同一 run 的 content_type 必须一致。
 """
 from __future__ import annotations
 
@@ -104,6 +104,13 @@ def main(argv=None) -> int:
 
     content_type = (proposal or script or scene).get("content_type", "")
     profile = profiles.get(content_type, {})
+    typed_objects = {name: obj.get("content_type") for name, obj in (
+        ("research_manifest", manifest), ("proposal", proposal), ("script", script), ("scene_plan", scene)
+    ) if obj is not None}
+    if p["checkpoint"].exists():
+        typed_objects["checkpoint"] = load_json(p["checkpoint"]).get("content_type")
+    if len(set(typed_objects.values())) > 1:
+        errors.append("content_type 不一致：" + ", ".join(f"{name}={kind}" for name, kind in typed_objects.items()))
 
     # ---- proposal
     if proposal is not None:

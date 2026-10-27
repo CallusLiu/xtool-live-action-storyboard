@@ -27,6 +27,7 @@ python scripts/check_run.py runs/<run_id>
 ## Proposal
 
 - [ ] `core_goal` 一句话说清观众看完能做什么。
+- [ ] 目标是学功能还是做作品：`machine_training` 以功能操作成功为完成标准；`case_tutorial` 以案例成品完成为标准，读取了各自的框架模板。
 - [ ] 推荐方案的 outline 时长相加等于目标时长。
 - [ ] `information_boundary.confirmed` 只列 confirmed claim；`pending` 列了所有阻碍 script 的 gap。
 - [ ] 备选方案最多两个，差异在结构或素材比例，不在情绪。
@@ -39,7 +40,9 @@ python scripts/check_run.py runs/<run_id>
 - [ ] 每句含数字、参数、UI 名称、材料能力的话都有 `source_refs`。
 - [ ] 旁白讲意图和结果，不讲光标或手的移动。
 - [ ] 每段口播与屏幕文字都有 `en`，英文按口播习惯写短句，不是逐字翻译；数字、单位、UI 名称与中文一致。
-- [ ] 机器与售后类：`global_safety_note` 有；该有 `risk_note` 的段落有。
+- [ ] 产品功能教学、案例制作与售后类：`global_safety_note` 有，且适用于本次操作；该有 `risk_note` 的段落有。
+- [ ] 功能教学没有硬塞成品制作流程；涉及材料或试加工时已启用 `material` 的资料核对。
+- [ ] 案例制作的材料 / 文件 / 工序对应同一作品，组装等工序只在实际需要时出现，完成标准能在成品检视中核对。
 - [ ] 排障类：停止条件出现至少两次。
 - [ ] 开箱与宣传类：逐句对照 `not_claimable`。
 - [ ] 引用了 pending claim 的段落都有 `pending_items`。

@@ -49,6 +49,8 @@ jobs:
           assert set(profiles) == set(CONTENT_TYPES), 'Profile types differ from CLI types'
           for profile in profiles.values():
               assert root.joinpath(profile['reference']).is_file(), 'Missing content type reference'
+              if 'outline_template' in profile:
+                  assert root.joinpath(profile['outline_template']).is_file(), 'Missing outline template'
           for path in root.joinpath('schemas').glob('*.json'):
               content_type = json.loads(path.read_text(encoding='utf-8')).get('properties', {}).get('content_type', {})
               if 'enum' in content_type:

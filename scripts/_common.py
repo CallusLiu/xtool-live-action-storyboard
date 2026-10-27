@@ -31,6 +31,7 @@ CONFIG_DIR = SKILL_ROOT / "config"
 STAGES = ["research", "proposal", "script", "scene_plan"]
 CONTENT_TYPES = [
     "machine_training",
+    "case_tutorial",
     "product_unboxing",
     "service_troubleshooting",
     "software_tutorial",
