@@ -54,7 +54,7 @@ python scripts/check_run.py runs/<run_id>
 - [ ] 每个 `screen_recording` 镜头有 steps 与 expected_ui_result。
 - [ ] 漏步检查零错误：被引用的流程结论每一步都有镜头，或在 `skipped_steps` 里写了原因。
 - [ ] 口播 `en` 与脚本段落一致；`sfx` 只出现在真正需要的镜头；每条屏幕文字有显示建议。
-- [ ] 位置关系类镜头用正俯拍；对比镜头同机位。
+- [ ] 按对应内容类型检查位置关系与对比镜头。产品功能教学以能看清操作和判断状态为准，俯拍、试加工与状态对比按需安排。
 - [ ] 每个实拍镜头的 `shooting` 四项都能让没见过这台机器的摄影照着摆：相机在哪、框住什么、对准哪、起幅落幅。`visual_action` 里没有机位，`shooting` 里没有动作。
 - [ ] `pending_items` 只有阻碍执行的项。
 - [ ] `global_notes` 有拍摄 / 录屏通用要求。
