@@ -49,10 +49,13 @@ profiles:
       - key: risks
         label: 风险点、常见误操作、停止条件
         blocks: [script]
-    # 只有本次功能涉及材料或实际加工时才启用；claim.covers 或 gap.topic 出现此 key 后纳入覆盖度。
+    # 按教学需要启用；claim.covers 或 gap.topic 出现相应 key 后纳入覆盖度。
     optional_confirmations:
       - key: material
         label: 本次演示使用的材料、加工参数与参数来源（如涉及加工）
+        blocks: [script]
+      - key: firmware_version
+        label: 固件版本（可选；涉及升级、版本差异或明确兼容要求时核对）
         blocks: [script]
     safety_note_required: true
     material_mix_hint: {shoot: 0.6, screen_recording: 0.2, reuse: 0.1, composite: 0.1}
