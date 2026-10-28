@@ -124,6 +124,10 @@ python scripts/check_run.py runs/<run> --no-export
 
 Markdown 分镜表按全片是否有口播显示「口播 / 字幕」或「字幕」栏；同一镜头二者相同只显示一次，不同时分别标明。屏幕文字、特殊音效各有独立列，无口播的全片导出字幕全文，不再输出空配音稿。CSV 保留口播、字幕双语独立列以便后期使用，全片无口播时省去口播列；省略字幕或字幕双语均为空时，导出的字幕默认沿用口播。
 
+口播 / 字幕可选择严谨清晰、生动亲切或营销活泼，在方案的 `writing_style` 中记录 `preset` 与可选 `notes`，后续沿用。默认按内容类型推荐，用户可更换或附参考文案。具体规则见 `references/writing_style_and_density.md`，风格及文字负担参考值在 `config/writing_profiles.yaml`。
+
+`check_run.py` 会生成独立的 `writing_review.md`：按英文稿估算连续口播语速、字幕显示负担及屏幕文字长度，给出精简、分句或调整展示时长的建议。密度超量仅提示，不阻止导出、不自动改稿；参考值为内部可调起始值，仍需结合实际配音与画面判断。屏幕文字仅在必要画面用于高亮、指引或提示，其余留空，不要求每镜填写。分镜表不增加检查列。
+
 ## 产物
 
 每次运行一个目录 `runs/<slug>_<日期>/`：
@@ -135,6 +139,7 @@ research_packet.md        给人读的证据包
 proposal.json / .md       方案
 script.json → script.md   脚本（md 由脚本渲染）
 scene_plan.json → scene_plan.md / .csv   分镜与素材需求表
+writing_review.md         表达风格与英文文字负担检查、修改提示
 sources/index.json        检索命中记录
 sources/snapshots/        资料正文快照（只读、本机）
 sources/lark_raw/         飞书 raw 方式的原始输出

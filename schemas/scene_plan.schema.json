@@ -11,6 +11,14 @@
     "content_type": {"enum": ["machine_training", "case_tutorial", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
     "title": {"type": "string"},
     "target_duration_s": {"type": "number", "minimum": 1},
+    "writing_style": {
+      "type": "object", "required": ["preset"], "additionalProperties": false,
+      "description": "口播与字幕的表达风格，沿用方案；旧产物省略时继承方案或内容类型默认值",
+      "properties": {
+        "preset": {"enum": ["clear_precise", "friendly_lively", "marketing_energetic"]},
+        "notes": {"type": "string", "description": "可选自定义要求或参考文案，不改变已核实的事实"}
+      }
+    },
     "global_notes": {"type": "array", "items": {"type": "string"}, "description": "全片通用的拍摄 / 录屏要求"},
     "skipped_steps": {
       "type": "array",
@@ -69,7 +77,7 @@
           "sfx": {"type": "string", "description": "按需安排的特殊音效，如点击、提示、强调声；不含口播或 BGM。不需要就省略或留空"},
           "on_screen_text": {
             "type": "object",
-            "description": "独立于讲解字幕的标题、指引、标注、参数或重点提示；颜色 / 位置 / 大小 / 效果只是建议",
+            "description": "仅在必要画面独立提供标题、指引、标注、参数或重点提示；其余镜头 zh、en 留空。颜色 / 位置 / 大小 / 效果只是建议",
             "required": ["zh", "en"],
             "additionalProperties": false,
             "properties": {

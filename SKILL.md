@@ -33,6 +33,8 @@ description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指
 
 每种类型的必确认项、默认时长、素材比例在 `config/content_profiles.yaml`。开工前读对应规则文件。
 
+口播 / 字幕的表达风格与文字负担规则见 `references/writing_style_and_density.md`，配置在 `config/writing_profiles.yaml`。按类型推荐风格，用户可覆盖；屏幕文字只用于必要画面的高亮、指引或提示，其余留空。
+
 **教学目标决定类型**：观众要学会一个功能或操作，选 `machine_training`；要做出一件作品，选 `case_tutorial`。例如「旋转附件如何安装和设置」与「用旋转附件制作定制杯」分别属于这两类。案例中即使有多个机器功能、录屏或试加工，也按作品制作主线组织。用户同时需要两类独立内容时分别建 run；仅说「机器教学」且无法判断目标时，再问是功能说明还是案例制作。
 
 ## 3. 前置条件
@@ -107,6 +109,7 @@ python scripts/collect_sources.py --run-dir runs/<run> --keywords ... --lark-pla
 - 教学、排障、软件类：清晰、准确、易执行优先。不做「电影感」，不给情绪化方向。
 - 备选方案的差异在结构或素材比例。
 - `decision_log` 记一条：为什么推荐这个而不是备选。
+- 在 `writing_style` 记录选定的 `preset`（严谨清晰 / 生动亲切 / 营销活泼）及可选 `notes`，并在方案中显示。用户可在原有方案确认环节更换或补充参考文案，不额外增加问卷；后续脚本、分镜沿用。
 
 自查 `references/review_checklist.md` 的 Proposal 段，然后：
 
@@ -134,9 +137,11 @@ python scripts/checkpoint.py approve runs/<run> proposal --notes "<用户的话>
 - 引用了 pending claim 的段落写 `pending_items`。
 - 产品功能教学、案例制作与售后类 `global_safety_note` 必填，该段有风险就写 `risk_note`；提示依据本机型与本次操作的适用要求。
 - 不输出 AI 视频提示词。
+- 按已确认风格写作，结合段落时长控制句子长度和信息密度；关键操作、参数、限制与风险保持准确。屏幕文字只在确需提示时填写短标题、动作句或关键词，不重复长字幕，不要求每段都有。
 
 ```bash
 python scripts/validate_timing.py runs/<run>
+python scripts/validate_writing.py runs/<run>
 python scripts/export_script.py runs/<run>
 python scripts/checkpoint.py set runs/<run> script completed
 ```
@@ -155,6 +160,7 @@ python scripts/checkpoint.py set runs/<run> script completed
 - `evidence_refs` 指向 claim；流程结论要引用到步（`C36.3`）；为空必须写 `evidence_note`。校验器会做漏步检查：被引用的流程结论里没有镜头的步骤报错，确实不拍的写进 `skipped_steps`。
 - `pending_items` 只写阻碍执行的未知项。
 - `global_notes` 写拍摄 / 录屏通用要求。
+- 根据实际讲解与字幕显示时段检查文字负担，必要时精简、分句或延长展示并复核总时长。文字检查报告独立保存为 `writing_review.md`，密度提示不自动改稿，不增加分镜表常驻列。
 
 ```bash
 python scripts/check_run.py runs/<run>
@@ -198,12 +204,14 @@ README.md                     安装、配置、资料源、版本管理与验�
 config/
   source_registry.example.yaml   资料源注册表模板（复制为 source_registry.yaml）
   content_profiles.yaml          六种类型的必确认项、默认值、别名表、关卡
+  writing_profiles.yaml          三种表达风格、类型默认值、可调文字负担参考
 schemas/                      五个 JSON Schema
 scripts/
   checkpoint.py               阶段签收单：init / set / approve / revise / policy / status / next
   collect_sources.py          检索三种资料源，登记文档，落快照；--lark-plan 打印飞书 raw 命令
   validate_research.py        来源权威、覆盖度校验
   validate_timing.py          时长、连续性、引用、material_mode 校验
+  validate_writing.py         风格设置、英文口播/字幕负担与屏幕文字精简提示
   export_script.py            script.json → script.md
   export_scene_plan.py        scene_plan.json → scene_plan.md + .csv
   check_run.py                一键跑完以上校验与导出
@@ -211,6 +219,7 @@ references/
   source_authority_rules.md   底线规则
   scene_plan_rules.md         material_mode 语义与分镜字段
   review_checklist.md         关卡前自查
+  writing_style_and_density.md   风格选择、文字与时长匹配、按需屏幕文字
   machine_training.md / case_tutorial.md / product_unboxing.md / service_troubleshooting.md /
   software_tutorial.md / product_promo.md
 templates/

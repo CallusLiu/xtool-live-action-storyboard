@@ -8,12 +8,14 @@ from __future__ import annotations
 import argparse
 import sys
 
-from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, load_json, run_paths, write_text, info
+from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, writing_style_summary, load_json, run_paths, write_text, info
 
 
-def render(script: dict, claims: dict) -> str:
+def render(script: dict, claims: dict, style_context: dict | None = None) -> str:
     L = [f"# {script['title']} · 脚本", ""]
     L.append(f"内容类型：{script['content_type']} ｜ 目标时长：{fmt_s(script['target_duration_s'])}s ｜ 段落数：{len(script['sections'])} ｜ run：{script['run_id']}")
+    L.append("")
+    L.append("表达风格：" + writing_style_summary(script["content_type"], style_context or {}, script))
     L.append("")
     if script.get("global_safety_note"):
         L.append(f"> ⚠ **全片安全提示 / 停止条件**：{script['global_safety_note']}")
@@ -104,7 +106,8 @@ def main(argv=None) -> int:
     claims = {}
     if p["manifest"].exists():
         claims = {c["id"]: c for c in load_json(p["manifest"]).get("claims", [])}
-    write_text(p["script_md"], render(script, claims))
+    proposal = load_json(p["proposal_json"]) if p["proposal_json"].exists() else {}
+    write_text(p["script_md"], render(script, claims, proposal))
     info(f"已导出 {p['script_md']}")
     return 0
 

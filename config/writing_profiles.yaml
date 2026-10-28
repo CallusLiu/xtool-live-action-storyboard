@@ -1,0 +1,32 @@
+# 表达风格与可读性检查。数值是本 Skill 的可调内部起始值，并非实测或行业硬性标准。
+version: 1
+default_style: clear_precise
+default_by_content_type:
+  machine_training: clear_precise
+  service_troubleshooting: clear_precise
+  product_unboxing: clear_precise
+  software_tutorial: clear_precise
+  case_tutorial: friendly_lively
+  product_promo: marketing_energetic
+styles:
+  clear_precise:
+    label: 严谨清晰
+    guidance: 动作、条件与判断直接明确；短句准确，不堆修饰词。
+  friendly_lively:
+    label: 生动亲切
+    guidance: 自然引导，成品与成果表达有感染力并带适度营销感；关键操作仍讲清楚。
+  marketing_energetic:
+    label: 营销活泼
+    guidance: 用有节奏的短句突出场景、用途与已证实的收益；不增加未经证实的承诺。
+review_limits:
+  voiceover_wpm: 170
+  subtitle_cps: 17
+  screen_recording_factor: 0.85
+  numeric_detail_factor: 0.85
+  screen_text_max_words: 8
+  screen_text_max_chars: 52
+  screen_text_by_kind:
+    标注: {max_words: 4, max_chars: 28}
+    标题卡: {max_words: 6, max_chars: 40}
+    指引: {max_words: 8, max_chars: 52}
+    要点卡: {max_words: 8, max_chars: 52}

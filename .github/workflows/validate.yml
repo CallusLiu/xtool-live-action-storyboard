@@ -44,9 +44,12 @@ jobs:
           for path in root.joinpath('config').glob('*.yaml'):
               yaml.safe_load(path.read_text(encoding='utf-8'))
           sys.path.insert(0, str(root / 'scripts'))
-          from _common import CONTENT_TYPES, load_profiles
+          from _common import CONTENT_TYPES, load_profiles, load_writing_profiles
           profiles = load_profiles()['profiles']
           assert set(profiles) == set(CONTENT_TYPES), 'Profile types differ from CLI types'
+          writing = load_writing_profiles()
+          assert set(writing['default_by_content_type']) == set(CONTENT_TYPES), 'Missing writing style defaults'
+          assert set(writing['default_by_content_type'].values()) <= set(writing['styles']), 'Unknown default writing style'
           for profile in profiles.values():
               assert root.joinpath(profile['reference']).is_file(), 'Missing content type reference'
               if 'outline_template' in profile:
@@ -55,4 +58,7 @@ jobs:
               content_type = json.loads(path.read_text(encoding='utf-8')).get('properties', {}).get('content_type', {})
               if 'enum' in content_type:
                   assert set(content_type['enum']) == set(CONTENT_TYPES), f'{path.name}: inconsistent content types'
+              style = json.loads(path.read_text(encoding='utf-8')).get('properties', {}).get('writing_style')
+              if style:
+                  assert set(style['properties']['preset']['enum']) == set(writing['styles']), 'Inconsistent style presets'
           print('Release skill checks passed.')

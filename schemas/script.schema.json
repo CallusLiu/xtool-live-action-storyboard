@@ -11,6 +11,14 @@
     "content_type": {"enum": ["machine_training", "case_tutorial", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
     "title": {"type": "string"},
     "target_duration_s": {"type": "number", "minimum": 1},
+    "writing_style": {
+      "type": "object", "required": ["preset"], "additionalProperties": false,
+      "description": "口播与字幕的表达风格，沿用方案；旧产物省略时继承方案或内容类型默认值",
+      "properties": {
+        "preset": {"enum": ["clear_precise", "friendly_lively", "marketing_energetic"]},
+        "notes": {"type": "string", "description": "可选自定义要求或参考文案，不改变已核实的事实"}
+      }
+    },
     "language": {"type": "string"},
     "global_safety_note": {"type": "string", "description": "机器操作与售后类必填：贯穿全片的安全提示或停止条件"},
     "sections": {
@@ -43,7 +51,7 @@
           },
           "on_screen_text": {
             "type": "object",
-            "description": "屏幕文字内容。显示建议在分镜阶段写",
+            "description": "仅在必要画面填写的高亮、指引或提示文字；不需要时 zh、en 留空。显示建议在分镜阶段写",
             "required": ["zh", "en"],
             "additionalProperties": false,
             "properties": {

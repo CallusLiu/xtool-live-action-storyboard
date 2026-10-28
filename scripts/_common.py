@@ -77,6 +77,26 @@ def load_profiles() -> dict:
     return load_yaml(CONFIG_DIR / "content_profiles.yaml")
 
 
+def load_writing_profiles() -> dict:
+    return load_yaml(CONFIG_DIR / "writing_profiles.yaml")
+
+
+def resolve_writing_style(content_type: str, *objects: dict) -> dict:
+    """方案设置优先，已有产物无设置时使用内容类型默认值。"""
+    config = load_writing_profiles()
+    for obj in objects:
+        if obj.get("writing_style"):
+            return dict(obj["writing_style"])
+    return {"preset": config["default_by_content_type"].get(content_type, config["default_style"])}
+
+
+def writing_style_summary(content_type: str, *objects: dict) -> str:
+    style = resolve_writing_style(content_type, *objects)
+    preset = style["preset"]
+    label = load_writing_profiles()["styles"].get(preset, {}).get("label", preset)
+    return label + (f"；补充要求：{style['notes']}" if style.get("notes") else "")
+
+
 def load_registry(explicit: str | None = None) -> dict:
     """优先读真实的 source_registry.yaml，没有就退回 example 并提示。"""
     if explicit:
@@ -237,6 +257,7 @@ def run_paths(run_dir: Path | str) -> dict[str, Path]:
         "scene_json": r / "scene_plan.json",
         "scene_md": r / "scene_plan.md",
         "scene_csv": r / "scene_plan.csv",
+        "writing_review": r / "writing_review.md",
         "sources": r / "sources",
         "snapshots": r / "sources" / "snapshots",
         "index": r / "sources" / "index.json",

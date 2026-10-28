@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""一键检查一个 run 目录：research 校验 → 时长与引用校验 → 导出 md/csv → 打印签收单状态。
+"""一键检查一个 run：资料 → 时长与引用 → 风格与文字负担 → 导出 md/csv → 签收单。
 
 用法：python check_run.py <run_dir> [--no-export]
 任一校验失败返回非零。用于验收示例，也用于每个关卡前的自查。
@@ -14,6 +14,7 @@ import export_scene_plan
 import export_script
 import validate_research
 import validate_timing
+import validate_writing
 from _common import run_paths, info
 
 
@@ -44,6 +45,9 @@ def main(argv=None) -> int:
         section("validate_timing")
         if validate_timing.main([a.run_dir]) != 0:
             failed.append("validate_timing")
+        section("validate_writing")
+        if validate_writing.main([a.run_dir]) != 0:
+            failed.append("validate_writing")
 
     if not a.no_export:
         if p["script_json"].exists():

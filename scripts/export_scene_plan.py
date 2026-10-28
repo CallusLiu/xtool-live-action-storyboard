@@ -12,7 +12,7 @@ import csv
 import sys
 from collections import defaultdict
 
-from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, load_json, run_paths, write_text, info
+from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, writing_style_summary, load_json, run_paths, write_text, info
 
 MODE_LABEL = {
     "shoot": "shoot 实拍",
@@ -168,10 +168,12 @@ def build_rows(scene: dict, claims: dict) -> list[dict]:
     return rows
 
 
-def render_md(scene: dict, rows: list[dict], claims: dict) -> str:
+def render_md(scene: dict, rows: list[dict], claims: dict, style_context: dict | None = None) -> str:
     total = scene["target_duration_s"]
     lines = [f"# {scene['title']} · 分镜与素材需求表", ""]
     lines.append(f"内容类型：{scene['content_type']} ｜ 成片时长：{fmt_s(total)}s ｜ 镜头数：{len(rows)} ｜ run：{scene['run_id']}")
+    lines.append("")
+    lines.append("表达风格：" + writing_style_summary(scene["content_type"], style_context or {}, scene))
     lines.append("")
     if scene.get("global_notes"):
         lines.append("## 全片通用要求")
@@ -274,7 +276,8 @@ def main(argv=None) -> int:
     if p["manifest"].exists():
         claims = {c["id"]: c for c in load_json(p["manifest"]).get("claims", [])}
     rows = build_rows(scene, claims)
-    write_text(p["scene_md"], render_md(scene, rows, claims))
+    proposal = load_json(p["proposal_json"]) if p["proposal_json"].exists() else {}
+    write_text(p["scene_md"], render_md(scene, rows, claims, proposal))
     info(f"已导出 {p['scene_md']}")
     if not a.no_csv:
         with open(p["scene_csv"], "w", encoding="utf-8-sig", newline="") as f:

@@ -13,6 +13,14 @@
     "audience": {"type": "string", "minLength": 1},
     "platform": {"type": "string"},
     "target_duration_s": {"type": "number", "minimum": 1},
+    "writing_style": {
+      "type": "object", "required": ["preset"], "additionalProperties": false,
+      "description": "口播与字幕的表达风格，沿用方案；旧产物省略时继承方案或内容类型默认值",
+      "properties": {
+        "preset": {"enum": ["clear_precise", "friendly_lively", "marketing_energetic"]},
+        "notes": {"type": "string", "description": "可选自定义要求或参考文案，不改变已核实的事实"}
+      }
+    },
     "aspect_ratio": {"type": "string"},
     "language": {"type": "string"},
     "core_goal": {"type": "string", "minLength": 1, "description": "一句话：看完观众能做什么"},
