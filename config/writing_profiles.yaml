@@ -1,4 +1,4 @@
-# 表达风格与可读性检查。数值是本 Skill 的可调内部起始值，并非实测或行业硬性标准。
+# 表达风格与明显文字过载辅助检查。数值是可调内部起始值，并非实测或行业硬性标准。
 version: 1
 default_style: clear_precise
 default_by_content_type:
@@ -19,6 +19,7 @@ styles:
     label: 营销活泼
     guidance: 用有节奏的短句突出场景、用途与已证实的收益；不增加未经证实的承诺。
 review_limits:
+  overload_ratio: 1.25  # 留出容差，仅提醒明显超量，避免对临界长度反复改稿。
   voiceover_wpm: 170
   subtitle_cps: 17
   screen_recording_factor: 0.85

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""检查表达风格设置与英文文字负担，输出 writing_review.md。
+"""辅助定位明显英文文字过载，输出 writing_review.md 供 AI 调整后复查。
 
 用法：python validate_writing.py <run_dir>
-密度问题只给修改提示；格式、风格设置或配置错误返回非零。不自动改稿。
+密度问题只给提示，不评判文案风格或自动改稿；格式、设置或配置错误返回非零。
 """
 from __future__ import annotations
 
@@ -54,6 +54,7 @@ def subtitle_spans(shots: list[dict]) -> list[dict]:
 
 def review(script: dict | None, scene: dict | None, limits: dict) -> list[str]:
     notes: list[str] = []
+    overload_ratio = limits["overload_ratio"]
     shots = (scene or {}).get("shots", [])
     screen_sections = {s["section_id"] for s in shots if s["material_mode"] == "screen_recording"}
 
@@ -67,9 +68,9 @@ def review(script: dict | None, scene: dict | None, limits: dict) -> list[str]:
         count = word_count(text)
         limit = limits["voiceover_wpm"] * density_factor(text, screen_recording, limits)
         rate = count * 60 / seconds
-        if rate > limit:
+        if rate > limit * overload_ratio:
             notes.append(f"{label}：{count} 个英文词 / {fmt_s(seconds)} 秒，估算 {rate:.0f} 词/分钟，"
-                         f"高于当前参考 {limit:.0f}。精简措辞或调整分句；如信息需完整保留，"
+                         f"超过带容差的过载参考 {limit * overload_ratio:.0f}。请 AI 结合画面精简措辞或调整分句；如信息需完整保留，"
                          f"讲解可跨镜头延续，估算至少需 {count * 60 / limit:.1f} 秒，并复核总时长。")
 
     if script:
@@ -100,9 +101,9 @@ def review(script: dict | None, scene: dict | None, limits: dict) -> list[str]:
             continue
         limit = limits["subtitle_cps"] * density_factor(text, span["screen_recording"], limits)
         rate = len(text) / seconds
-        if rate > limit:
+        if rate > limit * overload_ratio:
             notes.append(f"{label}：{len(text)} 个英文字符 / {fmt_s(seconds)} 秒，估算 {rate:.1f} 字符/秒，"
-                         f"高于当前参考 {limit:.1f}。精简或拆分字幕并分配显示时段；"
+                         f"超过带容差的过载参考 {limit * overload_ratio:.1f}。请 AI 精简或拆分字幕并分配显示时段；"
                          f"保留全文估算至少需 {len(text) / limit:.1f} 秒。不要为缩短文字删掉关键步骤或条件。")
 
     items = shots if scene else (script or {}).get("sections", [])
@@ -115,10 +116,10 @@ def review(script: dict | None, scene: dict | None, limits: dict) -> list[str]:
                    if kind in limits["screen_text_by_kind"]]
         max_words = max((v["max_words"] for v in by_kind), default=limits["screen_text_max_words"])
         max_chars = max((v["max_chars"] for v in by_kind), default=limits["screen_text_max_chars"])
-        if word_count(text) > max_words or len(text) > max_chars:
+        if word_count(text) > max_words * overload_ratio or len(text) > max_chars * overload_ratio:
             label = item.get("shot_id", item.get("id", ""))
-            notes.append(f"屏幕文字 {label}：{word_count(text)} 词 / {len(text)} 字符，超过当前短提示参考"
-                         f"（{max_words} 词 / {max_chars} 字符）。确认该画面是否确需高亮信息点；"
+            notes.append(f"屏幕文字 {label}：{word_count(text)} 词 / {len(text)} 字符，明显超出当前短提示参考"
+                         f"（{max_words} 词 / {max_chars} 字符，已留容差）。请 AI 确认该画面是否确需高亮信息点；"
                          "需要时保留短标题、动作句或关键词，完整解释移至口播/字幕。"
                          "准确的界面名、参数与单位有保留需要时人工判断，不机械截字。")
     return notes
@@ -143,9 +144,11 @@ def main(argv=None) -> int:
     config = load_writing_profiles()
     limits = config["review_limits"]
     for key in ("voiceover_wpm", "subtitle_cps", "screen_recording_factor", "numeric_detail_factor",
-                "screen_text_max_words", "screen_text_max_chars"):
+                "screen_text_max_words", "screen_text_max_chars", "overload_ratio"):
         if not isinstance(limits[key], (int, float)) or limits[key] <= 0:
             errors.append(f"writing_profiles: {key} 必须为正数")
+    if isinstance(limits["overload_ratio"], (int, float)) and limits["overload_ratio"] < 1:
+        errors.append("writing_profiles: overload_ratio 不能小于 1")
     for name, obj in objects.items():
         style = obj.get("writing_style")
         if isinstance(style, dict) and style and style.get("preset") not in config["styles"]:
@@ -162,14 +165,16 @@ def main(argv=None) -> int:
     style = resolve_writing_style(first["content_type"], *objects.values())
     notes = review(objects.get("script"), objects.get("scene_plan"), limits)
     summary = writing_style_summary(first["content_type"], {"writing_style": style})
-    lines = ["# 表达风格与文字负担检查", "", f"表达风格：{summary}", "",
-             "按英文成片稿估算；参考值为可配置的内部起始值，不是实测或硬性验收标准。密度提示不阻止导出、不自动改稿。", "",
+    lines = ["# 明显文字过载辅助检查", "", f"表达风格：{summary}", "",
+             "按英文成片稿估算，参考值可调并带容差，仅定位明显过载。有提示时由 AI 结合画面调整后复查；脚本不评判文案风格、不自动改稿，也不因密度提示阻止导出。", "",
              "## 修改提示", ""]
-    lines += [f"- {note}" for note in notes] if notes else ["未发现超出当前参考范围的文字负担。仍需结合实际配音、术语和操作复杂度审阅。"]
+    lines += [f"- {note}" for note in notes] if notes else ["未发现明显文字过载；仍需结合实际配音与画面审阅。"]
     write_text(paths["writing_review"], "\n".join(lines) + "\n")
     info(f"表达风格：{summary}")
     for note in notes:
         info(f"[提示] {note}")
+    if notes:
+        info("[需 AI 处理] 结合画面与语义调整后重跑检查；关键事实不可因压缩文字而丢失。")
     info(f"文字检查完成：{len(notes)} 条提示；报告 {paths['writing_review']}")
     return 0
 
