@@ -88,6 +88,10 @@ profiles:
       - key: risks
         label: 制作风险、常见失败原因与停止条件
         blocks: [script]
+    optional_confirmations:
+      - key: firmware_version
+        label: 固件版本（可选；涉及升级、版本差异或明确兼容要求时核对）
+        blocks: [script]
     safety_note_required: true
     material_mix_hint: {shoot: 0.6, screen_recording: 0.2, reuse: 0.1, composite: 0.1}
     reference: references/case_tutorial.md
