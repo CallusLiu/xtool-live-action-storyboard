@@ -150,6 +150,9 @@ def main(argv=None) -> int:
                 nar = s.get("narration") or {}
                 if nar.get("zh", "").strip() and not nar.get("en", "").strip():
                     errors.append(f"script {s['id']}: 有中文口播但没有英文口播，成片输出是英文")
+                sub = s.get("subtitle") or {}
+                if sub.get("zh", "").strip() and not sub.get("en", "").strip():
+                    errors.append(f"script {s['id']}: 有中文字幕但没有英文字幕，成片输出是英文")
                 ost = s.get("on_screen_text") or {}
                 if ost.get("zh", "").strip() and not ost.get("en", "").strip():
                     errors.append(f"script {s['id']}: 有中文屏幕文字但没有英文版本")
@@ -204,16 +207,16 @@ def main(argv=None) -> int:
                     warnings.append(f"镜 {sh['shot_id']}: 屏幕文字没有任何显示建议（颜色 / 位置 / 大小 / 效果）")
                 sub = sh.get("subtitle") or {}
                 if sub.get("zh", "").strip() and not sub.get("en", "").strip():
-                    errors.append(f"镜 {sh['shot_id']}: 有中文说明字幕但没有英文版本")
+                    errors.append(f"镜 {sh['shot_id']}: 有中文字幕但没有英文字幕")
                 if not vo.get("en", "").strip() and not sub.get("en", "").strip() and sh["material_mode"] in ("shoot", "screen_recording"):
-                    warnings.append(f"镜 {sh['shot_id']}: 无口播也无说明字幕，观众只能看画面")
+                    warnings.append(f"镜 {sh['shot_id']}: 无口播也无字幕，观众只能看画面")
                 if (ost.get("zh") or ost.get("en")) and not ost.get("kind"):
                     warnings.append(f"镜 {sh['shot_id']}: 屏幕文字没有标类型（标题卡 / 指引 / 标注 / 要点卡）")
                 card_words = ("文字卡", "标题卡", "要点卡", "章节卡", "步骤卡", "回顾卡", "核对卡", "提示卡",
-                              "清单卡", "对比卡", "参数卡", "卡片", "步骤标签", "字幕", "标题")
+                              "清单卡", "对比卡", "参数卡", "卡片", "步骤标签", "标题")
                 if sh["material_mode"] == "composite" and not (ost.get("en") or ost.get("zh")) \
                         and any(w in (sh.get("visual_action", "") + sh.get("material_needs", "")) for w in card_words):
-                    errors.append(f"镜 {sh['shot_id']}: 合成的文字卡 / 标题 / 字幕镜头，卡片上的字必须写进 on_screen_text（zh + en），否则英文成片没有落点")
+                    errors.append(f"镜 {sh['shot_id']}: 合成的文字卡 / 标题镜头，卡片上的字必须写进 on_screen_text（zh + en）；讲解字幕写入 subtitle")
                 refs = sh.get("evidence_refs", [])
                 for r in refs:
                     if manifest is None:

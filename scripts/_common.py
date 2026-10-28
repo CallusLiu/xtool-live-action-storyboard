@@ -106,6 +106,18 @@ def die(msg: str, code: int = 2) -> None:
     sys.exit(code)
 
 
+# ---- 口播与字幕 -------------------------------------------------------------
+def has_voiceover(item: dict, voice_key: str = "voiceover") -> bool:
+    return any((item.get(voice_key) or {}).get(lang, "").strip() for lang in ("zh", "en"))
+
+
+def subtitle_text(item: dict, voice_key: str = "voiceover") -> dict[str, str]:
+    """明确填写的字幕优先；省略或双语均为空时，默认沿用口播。不修改原始 JSON。"""
+    sub = item.get("subtitle") or {}
+    source = sub if any(sub.get(lang, "").strip() for lang in ("zh", "en")) else item.get(voice_key) or {}
+    return {lang: source.get(lang, "") for lang in ("zh", "en")}
+
+
 # ---- 时长：统一换成十分之一秒的整数再比较 -----------------------------------
 def ds(seconds: float | int) -> int:
     """秒 -> 十分之一秒整数。0.1 秒以下的差异视为相等。"""

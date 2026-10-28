@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from _common import ds, fmt_s, fmt_tc, load_json, run_paths, write_text, info
+from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, load_json, run_paths, write_text, info
 
 
 def render(script: dict, claims: dict) -> str:
@@ -37,12 +37,16 @@ def render(script: dict, claims: dict) -> str:
         L.append("|---|---|")
         nar = s.get("narration") or {}
         ost = s.get("on_screen_text") or {}
-        L.append(f"| **口播 EN** | {_c(nar.get('en', '')) or '（无）'} |")
-        L.append(f"| **口播 中文** | {_c(nar.get('zh', '')) or '（无）'} |")
-        sub = s.get("subtitle") or {}
-        if sub.get("en") or sub.get("zh"):
-            L.append(f"| **说明字幕 EN** | {_c(sub.get('en', ''))} |")
-            L.append(f"| **说明字幕 中文** | {_c(sub.get('zh', ''))} |")
+        sub = subtitle_text(s, "narration")
+        voiced = has_voiceover(s, "narration")
+        same = voiced and all(nar.get(lang, "").strip() == sub[lang].strip() for lang in ("zh", "en"))
+        fields = [("口播 / 字幕", sub)] if same else (
+            [("口播", nar), ("字幕", sub)] if voiced else [("字幕", sub)]
+        )
+        for label, content in fields:
+            for lang, name in (("en", "EN"), ("zh", "中文")):
+                if content.get(lang):
+                    L.append(f"| **{label} {name}** | {_c(content[lang])} |")
         L.append(f"| **屏幕文字 EN** | {_c(ost.get('en', '')) or '（无）'} |")
         L.append(f"| **屏幕文字 中文** | {_c(ost.get('zh', '')) or '（无）'} |")
         L.append(f"| **演示动作** | {_c(s['action'])} |")
@@ -68,13 +72,16 @@ def render(script: dict, claims: dict) -> str:
         if s.get("pending_items"):
             L.append(f"| **待确认** | {_c(chr(10).join(s['pending_items']))} |")
         L.append("")
-    L.append("## 英文口播全文（配音稿）")
-    L.append("")
-    for s in sorted(script["sections"], key=lambda x: ds(x["start_s"])):
-        en = (s.get("narration") or {}).get("en", "")
-        if en:
-            L.append(f"**{s['id']}** `{fmt_tc(s['start_s'])}` {en}")
-            L.append("")
+    voiced = any(has_voiceover(s, "narration") for s in script["sections"])
+    transcript = [(s, (s.get("narration") or {}) if voiced else subtitle_text(s, "narration"))
+                  for s in sorted(script["sections"], key=lambda x: ds(x["start_s"]))]
+    if any(text.get("en") for _, text in transcript):
+        L.append("## 英文口播全文（配音稿）" if voiced else "## 英文字幕全文")
+        L.append("")
+        for s, text in transcript:
+            if text.get("en"):
+                L.append(f"**{s['id']}** `{fmt_tc(s['start_s'])}` {text['en']}")
+                L.append("")
     total = sum(ds(s["end_s"]) - ds(s["start_s"]) for s in script["sections"]) / 10
     L.append(f"合计 {total:g}s ／ 目标 {fmt_s(script['target_duration_s'])}s")
     L.append("")

@@ -12,7 +12,7 @@ import csv
 import sys
 from collections import defaultdict
 
-from _common import ds, fmt_s, fmt_tc, load_json, run_paths, write_text, info
+from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, load_json, run_paths, write_text, info
 
 MODE_LABEL = {
     "shoot": "shoot 实拍",
@@ -21,14 +21,14 @@ MODE_LABEL = {
     "composite": "composite 合成",
 }
 
-# Markdown 表：口播与音效合一栏，屏幕文字独立一栏
+# Markdown：口播与相同字幕合并展示，特殊音效和屏幕文字各自独立。
 COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作", "拍摄方式",
-           "口播 / 声音 / 字幕", "屏幕文字", "material_mode", "素材需求", "资料依据", "待确认项"]
+           "口播 / 字幕", "屏幕文字", "特殊音效", "material_mode", "素材需求", "资料依据", "待确认项"]
 
 # CSV：把双语、建议、拍摄方式拆成独立列，方便表格软件筛选
 CSV_COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作",
                "相机位置", "画框", "焦点", "运镜与起落",
-               "口播_EN", "口播_中文", "字幕_EN", "字幕_中文", "音效", "屏幕文字_EN", "屏幕文字_中文", "屏幕文字建议",
+               "口播_EN", "口播_中文", "字幕_EN", "字幕_中文", "特殊音效", "屏幕文字_EN", "屏幕文字_中文", "屏幕文字建议",
                "material_mode", "素材需求", "资料依据", "待确认项"]
 
 
@@ -46,19 +46,27 @@ def cell(text: str) -> str:
 
 def voice_cell(sh: dict) -> str:
     vo = sh.get("voiceover") or {}
+    sub = subtitle_text(sh)
     parts = []
-    if vo.get("en"):
-        parts.append(f"EN: {vo['en']}")
-    if vo.get("zh"):
-        parts.append(f"中: {vo['zh']}")
-    sub = sh.get("subtitle") or {}
-    if sub.get("en"):
-        parts.append(f"字幕 EN: {sub['en']}")
-    if sub.get("zh"):
-        parts.append(f"字幕 中: {sub['zh']}")
-    if sh.get("sfx"):
-        parts.append(f"音效: {sh['sfx']}")
+    same = has_voiceover(sh) and all(vo.get(lang, "").strip() == sub[lang].strip() for lang in ("zh", "en"))
+    fields = [("口播 / 字幕", sub)] if same else (
+        [("口播", vo), ("字幕", sub)] if has_voiceover(sh) else [("字幕", sub)]
+    )
+    for label, content in fields:
+        for lang, name in (("en", "EN"), ("zh", "中")):
+            if content.get(lang):
+                parts.append(f"{label} {name}: {content[lang]}")
     return "\n".join(parts)
+
+
+def markdown_columns(scene: dict) -> list[str]:
+    voiced = any(has_voiceover(sh) for sh in scene["shots"])
+    return ["字幕" if c == "口播 / 字幕" and not voiced else c for c in COLUMNS]
+
+
+def csv_columns(scene: dict) -> list[str]:
+    voiced = any(has_voiceover(sh) for sh in scene["shots"])
+    return [c for c in CSV_COLUMNS if voiced or c not in ("口播_EN", "口播_中文")]
 
 
 def text_suggestion(ost: dict) -> str:
@@ -140,13 +148,14 @@ def build_rows(scene: dict, claims: dict) -> list[dict]:
             "画框": (sh.get("shooting") or {}).get("frame", ""),
             "焦点": (sh.get("shooting") or {}).get("focus", ""),
             "运镜与起落": (sh.get("shooting") or {}).get("movement", ""),
-            "口播 / 声音 / 字幕": voice_cell(sh),
+            "口播 / 字幕": voice_cell(sh),
+            "字幕": voice_cell(sh),
             "屏幕文字": screen_text_cell(sh),
             "口播_EN": (sh.get("voiceover") or {}).get("en", ""),
             "口播_中文": (sh.get("voiceover") or {}).get("zh", ""),
-            "字幕_EN": (sh.get("subtitle") or {}).get("en", ""),
-            "字幕_中文": (sh.get("subtitle") or {}).get("zh", ""),
-            "音效": sh.get("sfx", ""),
+            "字幕_EN": subtitle_text(sh)["en"],
+            "字幕_中文": subtitle_text(sh)["zh"],
+            "特殊音效": sh.get("sfx", ""),
             "屏幕文字_EN": (sh.get("on_screen_text") or {}).get("en", ""),
             "屏幕文字_中文": (sh.get("on_screen_text") or {}).get("zh", ""),
             "屏幕文字建议": text_suggestion(sh.get("on_screen_text") or {}),
@@ -172,25 +181,28 @@ def render_md(scene: dict, rows: list[dict], claims: dict) -> str:
         lines.append("")
     lines.append("## 分镜表")
     lines.append("")
-    lines.append("| " + " | ".join(COLUMNS) + " |")
-    lines.append("|" + "|".join("---" for _ in COLUMNS) + "|")
+    columns = markdown_columns(scene)
+    lines.append("| " + " | ".join(columns) + " |")
+    lines.append("|" + "|".join("---" for _ in columns) + "|")
     for r in rows:
-        lines.append("| " + " | ".join(cell(str(r[c])) for c in COLUMNS) + " |")
+        lines.append("| " + " | ".join(cell(str(r[c])) for c in columns) + " |")
     lines.append("")
 
     mode_seconds: dict[str, int] = defaultdict(int)
     for sh in scene["shots"]:
         mode_seconds[sh["material_mode"]] += ds(sh["end_s"]) - ds(sh["start_s"])
-    # 口播全文（英文成片稿 + 中文对照），方便配音与审阅
-    lines.append("## 口播全文")
-    lines.append("")
-    lines.append("| 镜号 | EN | 中文 |")
-    lines.append("|---|---|---|")
-    for sh in sorted(scene["shots"], key=lambda s: ds(s["start_s"])):
-        vo = sh.get("voiceover") or {}
-        if vo.get("en") or vo.get("zh"):
-            lines.append(f"| {sh['shot_id']} | {cell(vo.get('en', ''))} | {cell(vo.get('zh', ''))} |")
-    lines.append("")
+    voiced = any(has_voiceover(sh) for sh in scene["shots"])
+    transcript = [(sh, (sh.get("voiceover") or {}) if voiced else subtitle_text(sh))
+                  for sh in sorted(scene["shots"], key=lambda s: ds(s["start_s"]))]
+    if any(t.get("en") or t.get("zh") for _, t in transcript):
+        lines.append("## 口播全文（配音稿）" if voiced else "## 字幕全文")
+        lines.append("")
+        lines.append("| 镜号 | EN | 中文 |")
+        lines.append("|---|---|---|")
+        for sh, text in transcript:
+            if text.get("en") or text.get("zh"):
+                lines.append(f"| {sh['shot_id']} | {cell(text.get('en', ''))} | {cell(text.get('zh', ''))} |")
+        lines.append("")
     lines.append("## 素材需求汇总")
     lines.append("")
     lines.append("| material_mode | 镜头数 | 时长 | 占比 |")
@@ -266,7 +278,7 @@ def main(argv=None) -> int:
     info(f"已导出 {p['scene_md']}")
     if not a.no_csv:
         with open(p["scene_csv"], "w", encoding="utf-8-sig", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+            w = csv.DictWriter(f, fieldnames=csv_columns(scene), extrasaction="ignore")
             w.writeheader()
             for r in rows:
                 w.writerow(r)

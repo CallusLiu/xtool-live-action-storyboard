@@ -36,7 +36,7 @@
           },
           "subtitle": {
             "type": "object",
-            "description": "说明字幕：无口播时替代口播的完整句子，固定底部居中。成片输出英文，中文对照。有口播的片子可省略",
+            "description": "讲解字幕（zh / en）：有口播时默认与口播相同，可省略或双语均留空；明确填写的字幕优先。无口播时独立填写讲解文字，标题与指引另写 on_screen_text",
             "required": ["zh", "en"],
             "additionalProperties": false,
             "properties": {"zh": {"type": "string"}, "en": {"type": "string"}}

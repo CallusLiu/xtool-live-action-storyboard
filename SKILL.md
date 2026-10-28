@@ -130,6 +130,7 @@ python scripts/checkpoint.py approve runs/<run> proposal --notes "<用户的话>
 - 段落从 0 秒开始首尾相接，总和**严格等于**目标时长。
 - 每段：旁白、屏幕文字、演示动作、预期结果。事实性说法的段落 `source_refs` 指向 claim；纯片头 / 过渡段标 `fact_free: true`。
 - 旁白与屏幕文字都是 `{zh, en}` 两份。**成片对外输出英文**，中文给内部审阅；英文按口播习惯写短句，数字、单位、UI 名称两边一致。
+- `narration` 写实际口播；字幕 `subtitle` 默认沿用口播，无口播时独立写讲解字幕。明确填写了不同字幕时保留差异。屏幕上的标题、指引和高亮标注另写 `on_screen_text`。
 - 引用了 pending claim 的段落写 `pending_items`。
 - 产品功能教学、案例制作与售后类 `global_safety_note` 必填，该段有风险就写 `risk_note`；提示依据本机型与本次操作的适用要求。
 - 不输出 AI 视频提示词。
@@ -150,7 +151,7 @@ python scripts/checkpoint.py set runs/<run> script completed
 - 每镜头恰好一个 `material_mode`：`shoot` / `screen_recording` / `reuse` / `composite`。
 - 实拍镜头必填 `shooting` 四项：相机位置、画框、焦点、运镜与起落，每项一句摄影能照做的话；不写「中景 / 特写」这类抽象标签。写法与范例见 `scene_plan_rules.md`。
 - 录屏镜头必填 `screen_recording`：软件版本、步骤、预期界面结果。
-- 口播 `voiceover {zh, en}` 从脚本继承；音效 `sfx` 只在必要时写；屏幕文字 `on_screen_text` 内容写死，颜色 / 位置 / 大小 / 效果给一两个词的建议。
+- 口播 `voiceover {zh, en}` 与字幕 `subtitle {zh, en}` 从脚本按镜头内容切分；有口播时字幕默认沿用口播，无口播时只写字幕、口播留空。特殊音效 `sfx` 按需填写，BGM 不纳入分镜；屏幕文字 `on_screen_text` 独立记录标题、指引、标注等，并给简短显示建议。
 - `evidence_refs` 指向 claim；流程结论要引用到步（`C36.3`）；为空必须写 `evidence_note`。校验器会做漏步检查：被引用的流程结论里没有镜头的步骤报错，确实不拍的写进 `skipped_steps`。
 - `pending_items` 只写阻碍执行的未知项。
 - `global_notes` 写拍摄 / 录屏通用要求。

@@ -61,21 +61,21 @@
           },
           "subtitle": {
             "type": "object",
-            "description": "说明字幕：无口播时替代口播的完整句子，固定底部居中。成片输出英文，中文对照。有口播的片子可省略",
+            "description": "讲解字幕（zh / en）：有口播时默认与口播相同，可省略或双语均留空；明确填写的字幕优先。无口播时独立填写讲解文字，标题与指引另写 on_screen_text",
             "required": ["zh", "en"],
             "additionalProperties": false,
             "properties": {"zh": {"type": "string"}, "en": {"type": "string"}}
           },
-          "sfx": {"type": "string", "description": "必要时的点击声、提示音、特效音。不需要就省略或留空"},
+          "sfx": {"type": "string", "description": "按需安排的特殊音效，如点击、提示、强调声；不含口播或 BGM。不需要就省略或留空"},
           "on_screen_text": {
             "type": "object",
-            "description": "屏幕文字。内容写死，颜色 / 位置 / 大小 / 效果只是建议",
+            "description": "独立于讲解字幕的标题、指引、标注、参数或重点提示；颜色 / 位置 / 大小 / 效果只是建议",
             "required": ["zh", "en"],
             "additionalProperties": false,
             "properties": {
               "zh": {"type": "string", "description": "中文内容，内部对照"},
               "en": {"type": "string", "description": "英文内容，成片实际显示"},
-              "kind": {"type": "string", "description": "文字类型：标题卡 / 指引 / 标注 / 要点卡，多种用「+」连接，如「指引 + 标注」。说明字幕另走 subtitle 字段。有内容时必填"},
+              "kind": {"type": "string", "description": "文字类型：标题卡 / 指引 / 标注 / 要点卡，多种用「+」连接，如「指引 + 标注」。讲解字幕另走 subtitle 字段。有内容时必填"},
               "color": {"type": "string", "description": "建议颜色，如「白字黑底」「品牌蓝」"},
               "position": {"type": "string", "description": "建议位置，如「底部居中」「右上角」"},
               "size": {"type": "string", "description": "建议大小，如「大标题」「中号字幕」「小号标注」"},
