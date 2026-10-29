@@ -29,6 +29,7 @@ from _common import (
     ds,
     fmt_s,
     fmt_tc,
+    has_voiceover,
     load_json,
     load_profiles,
     run_paths,
@@ -73,6 +74,17 @@ def check_sequence(items: list[dict], target: float, label: str, id_key: str) ->
     if ds(items[-1]["end_s"]) != ds(target):
         errs.append(f"{label}: 最后一项结束于 {fmt_s(items[-1]['end_s'])}，应为 {target:g}")
     return errs
+
+
+def check_presentation_mode(proposal: dict | None, items: list[dict], voice_key: str, label: str) -> list[str]:
+    """只检查明确选择与实际口播是否矛盾；旧方案未选形式时保持兼容。"""
+    mode = (proposal or {}).get("presentation_mode")
+    spoken = [item.get("id", item.get("shot_id", "")) for item in items if has_voiceover(item, voice_key)]
+    if mode == "subtitles_only" and spoken:
+        return [f"{label}: 方案选择无口播、仅字幕，但 {', '.join(spoken)} 填写了口播；请清空口播并独立填写 subtitle"]
+    if mode == "voiceover" and not spoken:
+        return [f"{label}: 方案选择有口播，但全片口播为空；请核对用户选择与稿件"]
+    return []
 
 
 def main(argv=None) -> int:
@@ -159,12 +171,14 @@ def main(argv=None) -> int:
                     errors.append(f"script {s['id']}: 有中文屏幕文字但没有英文版本")
             if profile.get("safety_note_required") and not (script.get("global_safety_note") or "").strip():
                 errors.append(f"script: {content_type} 类型必须填写 global_safety_note（安全提示 / 停止条件）")
+            errors.extend(check_presentation_mode(proposal, script["sections"], "narration", "script"))
 
     # ---- scene_plan
     if scene is not None:
         sc_errs = validate_schema(scene, "scene_plan")
         errors.extend(f"scene_plan: {e}" for e in sc_errs)
         if not sc_errs:
+            errors.extend(check_presentation_mode(proposal, scene["shots"], "voiceover", "scene_plan"))
             errors.extend(check_sequence(scene["shots"], scene["target_duration_s"], "scene_plan", "shot_id"))
             ids = [s["shot_id"] for s in scene["shots"]]
             if len(ids) != len(set(ids)):

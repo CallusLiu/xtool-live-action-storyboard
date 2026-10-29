@@ -23,6 +23,10 @@
     },
     "aspect_ratio": {"type": "string"},
     "language": {"type": "string"},
+    "presentation_mode": {
+      "enum": ["voiceover", "subtitles_only"],
+      "description": "用户确认的表达形式：有口播并配字幕 / 无口播仅讲解字幕。新方案填写；旧产物省略时不推断用户已选择口播。"
+    },
     "core_goal": {"type": "string", "minLength": 1, "description": "一句话：看完观众能做什么"},
     "narrative_structure": {"type": "string", "minLength": 1},
     "recommended": {

@@ -62,7 +62,7 @@ jobs:
               if style:
                   assert set(style['properties']['preset']['enum']) == set(writing['styles']), 'Inconsistent style presets'
           print('Release skill checks passed.')
-      - name: Check confirmation gates and reference exports
+      - name: Check confirmation gates, presentation modes and reference exports
         shell: python {0}
         run: |
           import base64
@@ -135,6 +135,40 @@ jobs:
               assert '![参考画面 1](visual_references/one%20frame.png)' in (run / 'scene_plan.md').read_text(encoding='utf-8')
               with (run / 'scene_plan.csv').open(encoding='utf-8-sig', newline='') as f:
                   assert next(csv.DictReader(f))['参考画面路径'] == ref['path']
+
+              proposal = {'version': '1.0', 'run_id': 'reference', 'content_type': 'product_promo', 'title': 'Preview', 'audience': 'Makers', 'platform': 'YouTube', 'target_duration_s': 4, 'aspect_ratio': '16:9', 'presentation_mode': 'subtitles_only', 'core_goal': 'See the work', 'narrative_structure': 'Result', 'recommended': {'name': 'Result', 'outline': [{'section': 'Result', 'duration_s': 4, 'content': 'Show the work'}], 'why': 'One result'}, 'material_mix': {'shoot': 0, 'screen_recording': 0, 'reuse': 0, 'composite': 1}, 'information_boundary': {'confirmed': [], 'pending': []}, 'source_summary': []}
+              section = {'id': 'S01', 'title': 'Result', 'start_s': 0, 'end_s': 4, 'narration': {'zh': '', 'en': ''}, 'subtitle': {'zh': '看看完成的作品。', 'en': 'See the finished piece.'}, 'on_screen_text': {'zh': '', 'en': ''}, 'action': 'Show the work', 'expected_result': 'The work is visible', 'source_refs': [], 'fact_free': True}
+              script = {'version': '1.0', 'run_id': 'reference', 'content_type': 'product_promo', 'title': 'Preview', 'target_duration_s': 4, 'sections': [section]}
+              shot['subtitle'] = section['subtitle']
+              def save(name, obj):
+                  (run / name).write_text(json.dumps(obj), encoding='utf-8')
+              save('proposal.json', proposal)
+              save('script.json', script)
+              save('scene_plan.json', scene)
+              assert quiet(validate_timing.main, run) == 0
+              assert quiet(export_scene_plan.main, run) == 0
+              rendered = (run / 'scene_plan.md').read_text(encoding='utf-8')
+              assert '| 字幕 |' in rendered and '| 口播 / 字幕 |' not in rendered
+              assert 'See the finished piece.' in rendered
+              section['narration'] = {'zh': '看看作品。', 'en': 'Look at the work.'}
+              save('script.json', script)
+              assert quiet(validate_timing.main, run) == 1
+              section['narration'] = {'zh': '', 'en': ''}
+              save('script.json', script)
+              shot['voiceover'] = {'zh': '看看作品。', 'en': 'Look at the work.'}
+              save('scene_plan.json', scene)
+              assert quiet(validate_timing.main, run) == 1
+              shot['voiceover'] = {'zh': '', 'en': ''}
+              save('scene_plan.json', scene)
+              proposal['presentation_mode'] = 'voiceover'
+              save('proposal.json', proposal)
+              assert quiet(validate_timing.main, run) == 1
+              section['narration'] = shot['voiceover'] = {'zh': '看看作品。', 'en': 'Look at the work.'}
+              save('script.json', script)
+              save('scene_plan.json', scene)
+              assert quiet(validate_timing.main, run) == 0
+              assert quiet(export_scene_plan.main, run) == 0
+              assert '| 口播 / 字幕 |' in (run / 'scene_plan.md').read_text(encoding='utf-8')
               frame.unlink()
               assert quiet(validate_timing.main, run) == 1
-          print('Confirmation gate and reference export checks passed.')
+          print('Confirmation gate, presentation mode and reference export checks passed.')
