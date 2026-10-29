@@ -138,6 +138,21 @@ def subtitle_text(item: dict, voice_key: str = "voiceover") -> dict[str, str]:
     return {lang: source.get(lang, "") for lang in ("zh", "en")}
 
 
+def group_pending(items: list[dict], id_key: str) -> list[dict]:
+    """归并相同的待确认原文并保留适用范围；不推断相近措辞或删除原始记录。"""
+    groups: dict[str, dict] = {}
+    for item in sorted(items, key=lambda x: ds(x["start_s"])):
+        for text in item.get("pending_items", []):
+            text = text.strip()
+            if not text:
+                continue
+            if text not in groups:
+                groups[text] = {"id": f"P{len(groups) + 1:02}", "text": text, "item_ids": []}
+            if item[id_key] not in groups[text]["item_ids"]:
+                groups[text]["item_ids"].append(item[id_key])
+    return list(groups.values())
+
+
 # ---- 时长：统一换成十分之一秒的整数再比较 -----------------------------------
 def ds(seconds: float | int) -> int:
     """秒 -> 十分之一秒整数。0.1 秒以下的差异视为相等。"""

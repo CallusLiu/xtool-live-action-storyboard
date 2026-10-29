@@ -13,7 +13,7 @@ import sys
 from collections import defaultdict
 from urllib.parse import quote
 
-from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, writing_style_summary, load_json, run_paths, write_text, info
+from _common import ds, fmt_s, fmt_tc, group_pending, has_voiceover, subtitle_text, writing_style_summary, load_json, run_paths, write_text, info
 
 MODE_LABEL = {
     "shoot": "shoot 实拍",
@@ -187,11 +187,19 @@ def build_rows(scene: dict, claims: dict) -> list[dict]:
 
 def render_md(scene: dict, rows: list[dict], claims: dict, style_context: dict | None = None) -> str:
     total = scene["target_duration_s"]
+    pending = group_pending(scene["shots"], "shot_id")
+    pending_by_shot: dict[str, list[str]] = defaultdict(list)
+    for item in pending:
+        for sid in item["item_ids"]:
+            pending_by_shot[sid].append(item["id"])
     lines = [f"# {scene['title']} · 分镜与素材需求表", ""]
     lines.append(f"内容类型：{scene['content_type']} ｜ 成片时长：{fmt_s(total)}s ｜ 镜头数：{len(rows)} ｜ run：{scene['run_id']}")
     lines.append("")
     lines.append("表达风格：" + writing_style_summary(scene["content_type"], style_context or {}, scene))
     lines.append("")
+    if pending:
+        lines.append(f"执行准备：待确认稿，分镜列有 {len(pending)} 项未决事项（已归并，见表后汇总）；分镜确认不解除这些事项。")
+        lines.append("")
     if scene.get("global_notes"):
         lines.append("## 全片通用要求")
         lines.append("")
@@ -204,7 +212,7 @@ def render_md(scene: dict, rows: list[dict], claims: dict, style_context: dict |
     lines.append("| " + " | ".join(columns) + " |")
     lines.append("|" + "|".join("---" for _ in columns) + "|")
     for r in rows:
-        lines.append("| " + " | ".join(cell(str(r[c])) for c in columns) + " |")
+        lines.append("| " + " | ".join(cell("、".join(pending_by_shot[r["镜号"]])) if c == "待确认项" else cell(str(r[c])) for c in columns) + " |")
     lines.append("")
 
     mode_seconds: dict[str, int] = defaultdict(int)
@@ -232,13 +240,13 @@ def render_md(scene: dict, rows: list[dict], claims: dict, style_context: dict |
         lines.append(f"| {MODE_LABEL[m]} | {n} | {sec / 10:g}s | {sec / ds(total):.0%} |")
     lines.append("")
 
-    pend = [(r["镜号"], r["待确认项"]) for r in rows if r["待确认项"]]
     lines.append("## 待确认项（阻碍执行的未知项）")
     lines.append("")
-    if pend:
-        for sid, items in pend:
-            for it in items.split("\n"):
-                lines.append(f"- 镜 {sid}：{it}")
+    if pending:
+        lines += ["表内编号对应下列事项；仅适用于列出的镜头。CSV 保留逐镜原文，便于独立筛选。", "",
+                  "| 编号 | 适用镜号 | 待确认内容 |", "|---|---|---|"]
+        for item in pending:
+            lines.append(f"| {item['id']} | {', '.join(item['item_ids'])} | {cell(item['text'])} |")
     else:
         lines.append("无。")
     lines.append("")

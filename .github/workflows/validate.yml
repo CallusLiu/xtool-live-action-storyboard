@@ -77,7 +77,10 @@ jobs:
           import checkpoint
           import check_run
           import export_scene_plan
+          import export_script
           import validate_timing
+          from copy import deepcopy
+          from _common import group_pending, load_profiles
 
           def quiet(fn, *args):
               with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -169,6 +172,56 @@ jobs:
               assert quiet(validate_timing.main, run) == 0
               assert quiet(export_scene_plan.main, run) == 0
               assert '| 口播 / 字幕 |' in (run / 'scene_plan.md').read_text(encoding='utf-8')
+
+              shared = '选定颜料后核对干燥要求。'
+              local = '确认夹具避开图案。'
+              scene['shots'] = [deepcopy(shot), deepcopy(shot)]
+              script['sections'] = [deepcopy(section), deepcopy(section)]
+              for index, (sh, part) in enumerate(zip(scene['shots'], script['sections'])):
+                  sid = f'S{index + 1:02}'
+                  sh.update(shot_id=f'{index + 1:02}', section_id=sid, start_s=index * 2, end_s=(index + 1) * 2, pending_items=[shared, local] if index == 0 else [shared])
+                  part.update(id=sid, start_s=index * 2, end_s=(index + 1) * 2, pending_items=list(sh['pending_items']))
+              save('script.json', script)
+              save('scene_plan.json', scene)
+              groups = group_pending(scene['shots'], 'shot_id')
+              assert [(g['text'], g['item_ids']) for g in groups] == [(shared, ['01', '02']), (local, ['01'])]
+              assert quiet(export_scene_plan.main, run) == 0
+              assert quiet(export_script.main, run) == 0
+              for name in ('scene_plan.md', 'script.md'):
+                  rendered = (run / name).read_text(encoding='utf-8')
+                  assert rendered.count(shared) == 1 and rendered.count(local) == 1
+                  assert 'P01' in rendered and 'P02' in rendered and '执行准备：待确认稿' in rendered
+              with (run / 'scene_plan.csv').open(encoding='utf-8-sig', newline='') as f:
+                  records = list(csv.DictReader(f))
+                  assert records[0]['待确认项'] == shared + '\n' + local
+                  assert records[1]['待确认项'] == shared
+              assert json.loads((run / 'scene_plan.json').read_text(encoding='utf-8')) == scene
+
+              required = load_profiles()['profiles']['product_promo']['required_confirmations']
+              manifest = {'version': '1.0', 'run_id': 'reference', 'content_type': 'product_promo', 'topic': 'Preview', 'generated_at': '2026-10-29T00:00:00+08:00', 'documents': [], 'claims': [], 'gaps': [{'topic': r['key'], 'question': 'Await confirmation', 'blocks': ['none']} for r in required]}
+              manifest['gaps'].append({'topic': 'trial', 'question': '现场试作仍待完成。', 'blocks': ['shoot']})
+              save('research_manifest.json', manifest)
+              output = io.StringIO()
+              with contextlib.redirect_stdout(output):
+                  result = check_run.main([str(run), '--no-export'])
+              assert result == 0, output.getvalue()
+              report = output.getvalue()
+              assert '文件结构与引用检查通过' in report and '仍有未解决事项' in report
+              assert '全部通过' not in report
+              for g in manifest['gaps']:
+                  g['status'] = 'resolved'
+              save('research_manifest.json', manifest)
+              for sh in scene['shots']:
+                  sh['pending_items'] = []
+              for part in script['sections']:
+                  part['pending_items'] = []
+              save('scene_plan.json', scene)
+              save('script.json', script)
+              output = io.StringIO()
+              with contextlib.redirect_stdout(output):
+                  result = check_run.main([str(run), '--no-export'])
+              assert result == 0, output.getvalue()
+              assert '执行准备：未记录阻碍项' in output.getvalue()
               frame.unlink()
               assert quiet(validate_timing.main, run) == 1
           print('Confirmation gate, presentation mode and reference export checks passed.')

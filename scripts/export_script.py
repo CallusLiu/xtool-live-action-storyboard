@@ -8,15 +8,21 @@ from __future__ import annotations
 import argparse
 import sys
 
-from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, writing_style_summary, load_json, run_paths, write_text, info
+from _common import ds, fmt_s, fmt_tc, group_pending, has_voiceover, subtitle_text, writing_style_summary, load_json, run_paths, write_text, info
 
 
 def render(script: dict, claims: dict, style_context: dict | None = None) -> str:
+    pending = group_pending(script["sections"], "id")
+    pending_by_section = {s["id"]: [item["id"] for item in pending if s["id"] in item["item_ids"]]
+                          for s in script["sections"]}
     L = [f"# {script['title']} · 脚本", ""]
     L.append(f"内容类型：{script['content_type']} ｜ 目标时长：{fmt_s(script['target_duration_s'])}s ｜ 段落数：{len(script['sections'])} ｜ run：{script['run_id']}")
     L.append("")
     L.append("表达风格：" + writing_style_summary(script["content_type"], style_context or {}, script))
     L.append("")
+    if pending:
+        L.append(f"执行准备：待确认稿，脚本列有 {len(pending)} 项未决事项（已归并，见文末汇总）；内容确认不代表相关工艺已验证。")
+        L.append("")
     if script.get("global_safety_note"):
         L.append(f"> ⚠ **全片安全提示 / 停止条件**：{script['global_safety_note']}")
         L.append("")
@@ -72,7 +78,12 @@ def render(script: dict, claims: dict, style_context: dict | None = None) -> str
         else:
             L.append("| **资料依据** | 本段不含产品事实 |")
         if s.get("pending_items"):
-            L.append(f"| **待确认** | {_c(chr(10).join(s['pending_items']))} |")
+            L.append(f"| **待确认** | {'、'.join(pending_by_section[s['id']])}（见文末汇总） |")
+        L.append("")
+    if pending:
+        L += ["## 待确认项（阻碍执行的未知项）", "", "| 编号 | 适用段落 | 待确认内容 |", "|---|---|---|"]
+        for item in pending:
+            L.append(f"| {item['id']} | {', '.join(item['item_ids'])} | {_c(item['text'])} |")
         L.append("")
     voiced = any(has_voiceover(s, "narration") for s in script["sections"])
     transcript = [(s, (s.get("narration") or {}) if voiced else subtitle_text(s, "narration"))

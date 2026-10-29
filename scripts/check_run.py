@@ -2,7 +2,7 @@
 """一键检查一个 run：资料 → 时长与引用 → 风格与文字负担 → 导出 md/csv → 签收单。
 
 用法：python check_run.py <run_dir> [--no-export]
-任一校验失败返回非零。用于验收示例，也用于每个关卡前的自查。
+任一文件校验失败返回非零。返回零不代表内容审阅或执行条件已通过；另列开放缺口。
 """
 from __future__ import annotations
 
@@ -15,7 +15,23 @@ import export_script
 import validate_research
 import validate_timing
 import validate_writing
-from _common import run_paths, info
+from _common import group_pending, load_json, run_paths, info
+
+
+def report_execution_gaps(paths: dict) -> None:
+    """仅报告记录中的未决事项，不自动签收或判定工艺可执行。"""
+    manifest = load_json(paths["manifest"]) if paths["manifest"].exists() else {}
+    open_gaps = [g for g in manifest.get("gaps", []) if g.get("status", "open") == "open"]
+    blockers = [g for g in open_gaps if any(b != "none" for b in g.get("blocks", []))]
+    key = "scene_json" if paths["scene_json"].exists() else "script_json"
+    artifact = load_json(paths[key]) if paths[key].exists() else {}
+    items_key, id_key, label = ("shots", "shot_id", "分镜") if key == "scene_json" else ("sections", "id", "脚本")
+    pending = group_pending(artifact.get(items_key, []), id_key)
+    info(f"资料缺口：{len(open_gaps)} 项开放，其中 {len(blockers)} 项标记为阻碍后续阶段；{label}待确认：{len(pending)} 项（按原文归并，两类记录可能重合）。")
+    if blockers or pending:
+        info("执行准备：仍有未解决事项，当前按待确认稿审阅；文件校验不会解除所列阻碍，执行前须核实。")
+    else:
+        info("执行准备：未记录阻碍项；实际内容与现场条件仍需核对，文件校验不代替审阅或签收。")
 
 
 def main(argv=None) -> int:
@@ -69,7 +85,8 @@ def main(argv=None) -> int:
     if failed:
         info(f"未通过：{', '.join(failed)}")
         return 1
-    info("全部通过。")
+    info("文件结构与引用检查通过；文字密度提示及内容判断仍按审阅规则处理。")
+    report_execution_gaps(p)
     return 0
 
 

@@ -141,6 +141,7 @@ def main(argv=None) -> int:
     open_gaps = [g for g in manifest.get("gaps", []) if g.get("status", "open") == "open"]
     if open_gaps:
         info("")
+        info("覆盖度仅表示已有对应结论，不表示同主题的开放缺口已解决。")
         info("未解决的缺口：")
         for g in open_gaps:
             blocks = ", ".join(g.get("blocks", [])) or "none"
@@ -156,7 +157,7 @@ def main(argv=None) -> int:
             info(f"[错误] {e}")
         info(f"\n未通过：{len(errors)} 个错误")
         return 1
-    info("\n通过。")
+    info("\n资料结构与来源引用检查通过；开放缺口仍按所列范围处理。")
     return 0
 
 
