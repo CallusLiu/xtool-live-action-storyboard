@@ -130,7 +130,7 @@ python scripts/check_run.py runs/<run> --no-export
 
 Markdown 分镜表按全片是否有口播显示「口播 / 字幕」或「字幕」栏；同一镜头二者相同只显示一次，不同时分别标明。屏幕文字、特殊音效各有独立列，无口播的全片导出字幕全文，不再输出空配音稿。CSV 保留口播、字幕双语独立列以便后期使用，全片无口播时省去口播列；省略字幕或字幕双语均为空时，导出的字幕默认沿用口播。
 
-口播 / 字幕可选择严谨清晰、生动亲切或营销活泼，在方案的 `writing_style` 中记录 `preset` 与可选 `notes`，后续沿用。默认按内容类型推荐，用户可更换或附参考文案。规则整合在 `references/scene_plan_rules.md`，配置在 `config/writing_profiles.yaml`。
+口播 / 字幕可选择严谨清晰、生动亲切或营销活泼，在方案的 `writing_style` 中记录 `preset` 与可选 `notes`，后续沿用。默认按内容类型推荐，用户可更换或附参考文案。AI 须读取所选 guidance 并通读审阅实际语气，拆镜时核对画面、口播与动作时长；文字检查不评判风格。规则整合在 `references/scene_plan_rules.md`，配置在 `config/writing_profiles.yaml`。
 
 `check_run.py` 会生成 `writing_review.md`，辅助定位明显的英文文字过载；有提示时由 AI 结合画面调整并复查。脚本不评判文案风格，不自动改稿，也不因密度提示阻止导出。数值为带容差的内部可调参考；屏幕文字仅在必要画面提示，其余留空，分镜表不增加检查列。
 
@@ -154,7 +154,7 @@ sources/lark_raw/         飞书 raw 方式的原始输出
 
 分镜中的 `reference_images` 按需关联 `visual_references/` 图片，Markdown 表格直接显示，CSV 记录图片路径、说明和来源；CSV 本身不嵌入图片。视频抽帧需保留原片时间码，图片目录与分镜文件一起交付。
 
-参考画面先按分镜草稿的动作、角度与状态缺口检索：官网 / Support 用于维护与具体操作；YouTube 的 xTool Support、Make With xTool 分别作为操作教学和横版案例的优先入口，也可按关键词补查。TikTok 仅在明确竖版时启用。优先尝试当前可操作的原生复制 / 保存视频帧，不可用则截图视频区域，不下载完整视频。详细流程见 `references/scene_plan_rules.md`。
+参考画面在首次提交分镜前主动按关键动作、角度与状态缺口补查：官网 / Support 用于维护与具体操作；YouTube 的 xTool Support、Make With xTool 分别作为操作教学和横版案例的优先入口，也可按关键词补查。TikTok 仅在明确竖版时启用，Facebook / Instagram 不作默认检索入口。低清或无具体参考价值的图不入表，不按覆盖率凑图；Atomm 按具体操作的设置、反馈与结果择要取图。优先尝试当前可操作的原生复制 / 保存视频帧，不可用则截图视频区域，不下载完整视频。详细流程见 `references/scene_plan_rules.md`。
 
 ## 资料快照的保留与清理
 

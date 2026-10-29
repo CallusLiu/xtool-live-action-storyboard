@@ -121,7 +121,7 @@ python scripts/collect_sources.py --run-dir runs/<run> --keywords ... --lark-pla
 读 profile 的 `narrative_structure` 与规则文件；配置了 `outline_template` 时同时读取对应骨架。`machine_training` 使用 `templates/machine_training_outline.md`，`case_tutorial` 使用 `templates/case_tutorial_outline.md`。写 `proposal.json`（schema 见 `schemas/proposal.schema.json`）与 `proposal.md`（通用文档模板 `templates/proposal.md`）。叙事骨架可按已确认需求调整，不强制相同段数或时长。
 
 - `information_boundary.confirmed` 只放 confirmed claim；`pending` 放阻碍 script 的 gap。
-- 教学、排障、软件类：清晰、准确、易执行优先。不做「电影感」，不给情绪化方向。
+- 操作与判断须清晰、准确、易执行；表达语气按所选风格。案例中的软件与机器步骤也沿用全片风格，不因进入教学段就退回说明书语气；安全与参数直接准确，不为活泼增添承诺。
 - 备选方案的差异在结构或素材比例。
 - `decision_log` 记一条：为什么推荐这个而不是备选。
 - 在 `writing_style` 记录选定的 `preset`（严谨清晰 / 生动亲切 / 营销活泼）及可选 `notes`，并在方案中显示。用户可在原有方案确认环节更换或补充参考文案，不额外增加问卷；后续脚本、分镜沿用。
@@ -152,7 +152,7 @@ python scripts/checkpoint.py approve runs/<run> proposal --notes "<用户的话>
 - 引用了 pending claim 的段落写 `pending_items`。
 - 产品功能教学、案例制作与售后类 `global_safety_note` 必填，该段有风险就写 `risk_note`；提示依据本机型与本次操作的适用要求。
 - 不输出 AI 视频提示词。
-- 按方案风格写作并参考分镜规则。文字检查提示明显过载时，由 AI 结合画面调整措辞、分句或展示时长，再复查；不机械截字或删除关键条件。
+- 写作前读取 `config/writing_profiles.yaml` 中所选风格的 guidance，按分镜规则通读口播，检查实际措辞、节奏与语气是否体现该风格；不能只填写 preset。文字检查提示明显过载时，由 AI 结合画面调整措辞、分句或展示时长，再复查；不机械截字或删除关键条件。
 
 ```bash
 python scripts/validate_timing.py runs/<run>
@@ -174,9 +174,9 @@ python scripts/checkpoint.py set runs/<run> script completed
 - 口播 `voiceover {zh, en}` 与字幕 `subtitle {zh, en}` 从脚本按镜头内容切分；有口播时字幕默认沿用口播，无口播时只写字幕、口播留空。特殊音效 `sfx` 按需填写，BGM 不纳入分镜；屏幕文字 `on_screen_text` 独立记录标题、指引、标注等，并给简短显示建议。
 - `evidence_refs` 指向 claim；流程结论要引用到步（`C36.3`）；为空必须写 `evidence_note`。校验器会做漏步检查：被引用的流程结论里没有镜头的步骤报错，确实不拍的写进 `skipped_steps`。
 - `pending_items` 只写阻碍执行的未知项。
-- 先写镜头草稿，再按具体动作、机位或状态的画面缺口寻找参考；相邻镜头合并检索、已有图直接复用。按 `references/scene_plan_rules.md` 选择来源和取帧方式，不逐站搜索。用 `reference_images` 引用本 run `visual_references/` 下的图片，写明参考点、来源与视频时间码；Markdown 表内显示图片，CSV 保留路径。不要求每镜都有图。
+- 先写镜头草稿，主动检查关键操作、部件位置、层序和结果的参考缺口，在首次提交分镜前完成有价值的检索与筛图；不能等用户催补。按 `references/scene_plan_rules.md` 选择来源、UI 状态与取帧方式，相邻镜头合并检索，不逐站搜索或为覆盖率凑图。用 `reference_images` 引用本 run `visual_references/` 下的合格图片，写明参考点、来源与视频时间码；Markdown 表内显示图片，CSV 保留路径。无合格图时说明具体缺口，不要求每镜都有图。
 - `global_notes` 写拍摄 / 录屏通用要求。
-- 自查 `writing_review.md`：有明显过载时先由 AI 调整并复查，分镜表不增加检查列。
+- 逐镜对照口播、画面与操作结果，检查信息出现时机、动作时长和风格延续，不能只核对口播拼接一致；写法见分镜规则。`writing_review.md` 只辅助发现文字过载，有提示时由 AI 调整并复查，分镜表不增加检查列。
 
 ```bash
 python scripts/check_run.py runs/<run>
