@@ -83,7 +83,7 @@ python scripts/collect_sources.py --run-dir runs/<run> --keywords <机型> <功�
 
 - 获准后使用当前可用的 Chrome / 浏览器控制 Skill，按它的交互与权限规则操作；只执行获准的测试范围。页面若在提交前显示本次 credits 消耗，就如实告知；否则完成后记录实际扣减。发现额外付费、发布、分享或其他未授权动作时先停下。记录实际入口、输入、逐步操作与可见反馈、最终结果、页面 URL、实测日期，以及可见的界面语言 / 版本。不要把一次成功当成所有账号或版本都适用的承诺。
 - 流程需要上传图片时，说明图片会上传到 Atomm，并请用户指定或确认具体文件；可以提议使用无敏感信息的测试图。已知要上传时与浏览器控制许可一起询问，过程中才发现则在上传前询问。只有这张图获得明确上传许可后才执行，不自行翻找或选取用户的本机图片。若用户不允许上传，跳过依赖图片的实测，按下条处理未核实的步骤。
-- 将去敏后的实测记录存入本 run 的 `sources/snapshots/`，在 manifest 中以 `source_id: atomm_live_ui` 手工登记；逐步可核对的 UI 操作按 `references/source_authority_rules.md` 的 Atomm 实测规则写成 claim。用实际动作和结果写脚本的演示动作、预期结果，再安排录屏镜头及必要的界面提示；不把等待过程逐秒照搬。`collect_sources.py` 不负责浏览器实测。
+- 将去敏后的实测记录存入本 run 的 `sources/snapshots/`，在 manifest 中以 `source_id: atomm_live_ui` 手工登记；逐步可核对的 UI 操作按 `references/source_authority_rules.md` 的 Atomm 实测规则写成 claim。按需截取关键入口、设置及结果画面，去敏后放入本 run 的 `visual_references/`，供对应分镜直接引用；不把等待过程逐秒照搬。用实际动作和结果写脚本的演示动作、预期结果，再安排录屏镜头及必要的界面提示。`collect_sources.py` 不负责浏览器实测。
 - 用户不允许、浏览器不可用或流程无法完成时，继续查内部 / 官方说明；无法确认的界面动作和结果写入 `gaps` / `pending_items`，不凭印象补齐。若写 Script 或 Scene Plan 时才发现需要 Atomm 实操，先回到本步骤核实，再写对应内容；这不增加新的 Proposal / Script / Scene Plan 确认关卡。
 
 写完跑校验：
@@ -166,6 +166,7 @@ python scripts/checkpoint.py set runs/<run> script completed
 - 口播 `voiceover {zh, en}` 与字幕 `subtitle {zh, en}` 从脚本按镜头内容切分；有口播时字幕默认沿用口播，无口播时只写字幕、口播留空。特殊音效 `sfx` 按需填写，BGM 不纳入分镜；屏幕文字 `on_screen_text` 独立记录标题、指引、标注等，并给简短显示建议。
 - `evidence_refs` 指向 claim；流程结论要引用到步（`C36.3`）；为空必须写 `evidence_note`。校验器会做漏步检查：被引用的流程结论里没有镜头的步骤报错，确实不拍的写进 `skipped_steps`。
 - `pending_items` 只写阻碍执行的未知项。
+- 有助于理解机位、动作或界面状态时，在镜头的 `reference_images` 引用本 run `visual_references/` 下的图片，并注明参考点与原始来源；视频抽帧注明原片时间码。Markdown 分镜表直接显示图片，CSV 保留路径与来源。获取与使用规则见 `references/scene_plan_rules.md`；不要求每镜都有图。
 - `global_notes` 写拍摄 / 录屏通用要求。
 - 自查 `writing_review.md`：有明显过载时先由 AI 调整并复查，分镜表不增加检查列。
 

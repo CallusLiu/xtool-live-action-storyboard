@@ -92,6 +92,19 @@
           },
           "material_mode": {"enum": ["shoot", "screen_recording", "reuse", "composite"]},
           "material_needs": {"type": "string", "minLength": 1, "description": "要拍什么 / 要录什么 / 复用哪个资产 / 需合成什么"},
+          "reference_images": {
+            "type": "array",
+            "description": "可选的镜头参考画面。图片放在本 run 的 visual_references/ 下；它只说明构图或界面状态，不替代成片素材与事实依据",
+            "items": {
+              "type": "object", "required": ["path", "note", "source"], "additionalProperties": false,
+              "properties": {
+                "path": {"type": "string", "pattern": "^visual_references/.+\\.(png|jpg|jpeg|webp)$", "description": "相对 run 目录的图片路径"},
+                "note": {"type": "string", "minLength": 1, "description": "此图供镜头参考的具体内容"},
+                "source": {"type": "string", "minLength": 1, "description": "Atomm 实测页面、官方图片地址、原视频地址或内部素材标识"},
+                "source_timecode": {"type": "string", "description": "视频抽帧在原片中的时间码，例如 01:23"}
+              }
+            }
+          },
           "screen_recording": {
             "type": "object",
             "description": "material_mode=screen_recording 时必填",

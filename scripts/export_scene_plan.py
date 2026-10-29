@@ -11,6 +11,7 @@ import argparse
 import csv
 import sys
 from collections import defaultdict
+from urllib.parse import quote
 
 from _common import ds, fmt_s, fmt_tc, has_voiceover, subtitle_text, writing_style_summary, load_json, run_paths, write_text, info
 
@@ -22,11 +23,11 @@ MODE_LABEL = {
 }
 
 # Markdown：口播与相同字幕合并展示，特殊音效和屏幕文字各自独立。
-COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作", "拍摄方式",
+COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作", "参考画面", "拍摄方式",
            "口播 / 字幕", "屏幕文字", "特殊音效", "material_mode", "素材需求", "资料依据", "待确认项"]
 
 # CSV：把双语、建议、拍摄方式拆成独立列，方便表格软件筛选
-CSV_COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作",
+CSV_COLUMNS = ["镜号", "成片时间码", "镜头目的", "画面与动作", "参考画面路径", "参考画面说明", "参考画面来源",
                "相机位置", "画框", "焦点", "运镜与起落",
                "口播_EN", "口播_中文", "字幕_EN", "字幕_中文", "特殊音效", "屏幕文字_EN", "屏幕文字_中文", "屏幕文字建议",
                "material_mode", "素材需求", "资料依据", "待确认项"]
@@ -38,6 +39,18 @@ def shooting_cell(sh: dict) -> str:
         return "\n".join([f"相机位置：{st.get('position', '')}", f"画框：{st.get('frame', '')}",
                           f"焦点：{st.get('focus', '')}", f"运镜与起落：{st.get('movement', '')}"])
     return sh.get("camera", "")
+
+
+def reference_image_cell(sh: dict) -> str:
+    parts = []
+    for i, ref in enumerate(sh.get("reference_images", []), 1):
+        path = quote(ref["path"], safe="/")
+        label = f"参考画面 {i}"
+        detail = ref["note"]
+        if ref.get("source_timecode"):
+            detail += f"（原片 {ref['source_timecode']}）"
+        parts.append(f"![{label}]({path})<br>{detail}<br>来源：{ref['source']}")
+    return "<br>".join(parts)
 
 
 def cell(text: str) -> str:
@@ -143,6 +156,10 @@ def build_rows(scene: dict, claims: dict) -> list[dict]:
             "成片时间码": f"{fmt_tc(sh['start_s'])}–{fmt_tc(sh['end_s'])} ({dur:g}s)",
             "镜头目的": sh["purpose"],
             "画面与动作": sh["visual_action"],
+            "参考画面": reference_image_cell(sh),
+            "参考画面路径": "\n".join(ref["path"] for ref in sh.get("reference_images", [])),
+            "参考画面说明": "\n".join(ref["note"] for ref in sh.get("reference_images", [])),
+            "参考画面来源": "\n".join(ref["source"] + (f" @ {ref['source_timecode']}" if ref.get("source_timecode") else "") for ref in sh.get("reference_images", [])),
             "拍摄方式": shooting_cell(sh),
             "相机位置": (sh.get("shooting") or {}).get("position", sh.get("camera", "")),
             "画框": (sh.get("shooting") or {}).get("frame", ""),

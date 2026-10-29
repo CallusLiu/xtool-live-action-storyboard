@@ -141,11 +141,14 @@ research_packet.md        给人读的证据包
 proposal.json / .md       方案
 script.json → script.md   脚本（md 由脚本渲染）
 scene_plan.json → scene_plan.md / .csv   分镜与素材需求表
+visual_references/        分镜表内直接显示的参考画面（按需创建，随 run 交付）
 writing_review.md         表达风格与英文文字负担检查、修改提示
 sources/index.json        检索命中记录
 sources/snapshots/        资料正文快照（只读、本机）
 sources/lark_raw/         飞书 raw 方式的原始输出
 ```
+
+分镜中的 `reference_images` 按需关联 `visual_references/` 图片，Markdown 表格直接显示，CSV 记录图片路径、说明和来源；CSV 本身不嵌入图片。视频抽帧需保留原片时间码，图片目录与分镜文件一起交付。
 
 ## 资料快照的保留与清理
 

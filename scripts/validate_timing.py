@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 from _common import (
     ds,
@@ -171,8 +172,15 @@ def main(argv=None) -> int:
             sections = {s["id"]: s for s in (script or {}).get("sections", [])}
             mode_seconds: dict[str, int] = defaultdict(int)
             step_refs: dict[str, set] = {}
+            image_root = (p["root"] / "visual_references").resolve()
             for sh in scene["shots"]:
                 mode_seconds[sh["material_mode"]] += ds(sh["end_s"]) - ds(sh["start_s"])
+                for ref in sh.get("reference_images", []):
+                    path = (p["root"] / Path(ref["path"])).resolve()
+                    if not path.is_relative_to(image_root):
+                        errors.append(f"镜 {sh['shot_id']}: 参考画面必须位于本 run 的 visual_references/ 下：{ref['path']}")
+                    elif not path.is_file():
+                        errors.append(f"镜 {sh['shot_id']}: 找不到参考画面文件：{ref['path']}")
                 if script is not None:
                     sec = sections.get(sh["section_id"])
                     if not sec:
