@@ -62,3 +62,79 @@ jobs:
               if style:
                   assert set(style['properties']['preset']['enum']) == set(writing['styles']), 'Inconsistent style presets'
           print('Release skill checks passed.')
+      - name: Check confirmation gates and reference exports
+        shell: python {0}
+        run: |
+          import base64
+          import contextlib
+          import csv
+          import io
+          import json
+          from pathlib import Path
+          import sys
+          import tempfile
+          sys.path.insert(0, str(Path.cwd() / 'scripts'))
+          import checkpoint
+          import check_run
+          import export_scene_plan
+          import validate_timing
+
+          def quiet(fn, *args):
+              with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                  try:
+                      return fn(list(map(str, args)))
+                  except SystemExit as error:
+                      return error.code
+
+          with tempfile.TemporaryDirectory() as tmp:
+              gate = Path(tmp) / 'gate'
+              assert quiet(checkpoint.main, 'init', gate, '--content-type', 'product_promo') == 0
+              assert quiet(checkpoint.main, 'set', gate, 'script', 'in_progress') == 2
+              assert quiet(checkpoint.main, 'approve', gate, 'research') == 2
+              assert quiet(checkpoint.main, 'set', gate, 'research', 'completed') == 0
+              assert quiet(checkpoint.main, 'set', gate, 'proposal', 'completed') == 0
+              assert quiet(checkpoint.main, 'set', gate, 'script', 'in_progress') == 2
+              assert quiet(checkpoint.main, 'approve', gate, 'proposal') == 0
+              assert quiet(checkpoint.main, 'set', gate, 'script', 'completed') == 0
+              assert quiet(checkpoint.main, 'policy', gate, 'all_at_once') == 0
+              cp = json.loads((gate / 'checkpoint.json').read_text(encoding='utf-8'))
+              assert cp['stages']['script']['status'] == 'completed'
+              assert cp['stages']['script']['human_approved'] is False
+              assert quiet(checkpoint.main, 'set', gate, 'scene_plan', 'completed') == 0
+              assert quiet(checkpoint.main, 'policy', gate, 'per_gate') == 0
+              cp = json.loads((gate / 'checkpoint.json').read_text(encoding='utf-8'))
+              assert cp['stages']['proposal']['status'] == 'completed'
+              assert cp['stages']['script']['status'] == 'awaiting_human'
+              assert cp['stages']['scene_plan']['status'] == 'awaiting_human'
+              assert quiet(checkpoint.main, 'approve', gate, 'scene_plan') == 2
+              assert quiet(checkpoint.main, 'approve', gate, 'script') == 0
+              assert quiet(checkpoint.main, 'approve', gate, 'scene_plan') == 0
+              assert quiet(checkpoint.main, 'revise', gate, 'proposal', '--notes', 'Change scope') == 0
+              cp = json.loads((gate / 'checkpoint.json').read_text(encoding='utf-8'))
+              assert cp['stages']['script']['status'] == 'not_started'
+              assert cp['stages']['scene_plan']['human_approved'] is False
+
+              invalid = Path(tmp) / 'invalid'
+              invalid.mkdir()
+              (invalid / 'scene_plan.json').write_text('{"content_type":"product_promo"}', encoding='utf-8')
+              (invalid / 'scene_plan.md').write_text('Previous export', encoding='utf-8')
+              assert quiet(check_run.main, invalid) == 1
+              assert (invalid / 'scene_plan.md').read_text(encoding='utf-8') == 'Previous export'
+              assert not (invalid / 'scene_plan.csv').exists()
+
+              run = Path(tmp) / 'reference'
+              (run / 'visual_references').mkdir(parents=True)
+              frame = run / 'visual_references' / 'one frame.png'
+              frame.write_bytes(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR6sAAAAASUVORK5CYII='))
+              ref = {'path': 'visual_references/one frame.png', 'note': 'Frame composition', 'source': 'Official video', 'source_timecode': '00:07'}
+              shot = {'shot_id': '01', 'section_id': 'S01', 'start_s': 0, 'end_s': 4, 'purpose': 'Result overview', 'visual_action': 'Show finished work', 'voiceover': {'zh': '', 'en': ''}, 'on_screen_text': {'zh': '', 'en': ''}, 'material_mode': 'composite', 'material_needs': 'Result card', 'evidence_refs': [], 'evidence_note': 'No product facts', 'pending_items': [], 'reference_images': [ref]}
+              scene = {'version': '1.0', 'run_id': 'reference', 'content_type': 'product_promo', 'title': 'Preview', 'target_duration_s': 4, 'shots': [shot]}
+              (run / 'scene_plan.json').write_text(json.dumps(scene), encoding='utf-8')
+              assert quiet(validate_timing.main, run) == 0
+              assert quiet(export_scene_plan.main, run) == 0
+              assert '![参考画面 1](visual_references/one%20frame.png)' in (run / 'scene_plan.md').read_text(encoding='utf-8')
+              with (run / 'scene_plan.csv').open(encoding='utf-8-sig', newline='') as f:
+                  assert next(csv.DictReader(f))['参考画面路径'] == ref['path']
+              frame.unlink()
+              assert quiet(validate_timing.main, run) == 1
+          print('Confirmation gate and reference export checks passed.')

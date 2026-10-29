@@ -49,13 +49,17 @@ def main(argv=None) -> int:
         if validate_writing.main([a.run_dir]) != 0:
             failed.append("validate_writing")
 
-    if not a.no_export:
+    if not a.no_export and not failed:
         if p["script_json"].exists():
             section("export_script")
-            export_script.main([a.run_dir])
-        if p["scene_json"].exists():
+            if export_script.main([a.run_dir]) != 0:
+                failed.append("export_script")
+        if p["scene_json"].exists() and not failed:
             section("export_scene_plan")
-            export_scene_plan.main([a.run_dir])
+            if export_scene_plan.main([a.run_dir]) != 0:
+                failed.append("export_scene_plan")
+    elif not a.no_export:
+        info("（校验未通过，跳过导出；已有导出文件未更新）")
 
     if p["checkpoint"].exists():
         section("checkpoint")

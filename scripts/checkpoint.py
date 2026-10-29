@@ -16,6 +16,8 @@
   - approve 把该阶段置为 completed + human_approved=true。
   - revise 把该阶段置为 revising，version 加一，清掉 human_approved。
   - all_at_once 策略下关卡不阻断，但 status 里仍会标出哪些阶段没有人工确认。
+  - 上游未 completed 时不能推进或确认下游；未完成的阶段不能直接 approve。
+  - 切换策略会重新计算未确认的产物关卡状态，不伪造 human_approved。
 """
 from __future__ import annotations
 
@@ -55,6 +57,13 @@ def _save(run_dir: str, cp: dict) -> None:
     dump_json(run_paths(run_dir)["checkpoint"], cp)
 
 
+def _require_upstream_completed(cp: dict, stage: str) -> None:
+    for previous in STAGES[:STAGES.index(stage)]:
+        status = cp["stages"].get(previous, {}).get("status", "not_started")
+        if status != "completed":
+            die(f"不能推进 {stage}：上游 {previous} 仍为 {status}。先完成该阶段及其确认。")
+
+
 def cmd_init(a) -> int:
     p = run_paths(a.run_dir)
     if p["checkpoint"].exists() and not a.force:
@@ -82,6 +91,8 @@ def cmd_init(a) -> int:
 
 def cmd_set(a) -> int:
     cp = _load(a.run_dir)
+    if a.status in ("in_progress", "awaiting_human", "completed"):
+        _require_upstream_completed(cp, a.stage)
     st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
     status = a.status
     gated = st.get("gated", False) and cp["approval_policy"] == "per_gate"
@@ -101,7 +112,10 @@ def cmd_set(a) -> int:
 
 def cmd_approve(a) -> int:
     cp = _load(a.run_dir)
+    _require_upstream_completed(cp, a.stage)
     st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
+    if st["status"] not in ("awaiting_human", "completed"):
+        die(f"不能确认 {a.stage}：当前为 {st['status']}。先完成产物并 set ... completed。")
     st["status"] = "completed"
     st["human_approved"] = True
     st["updated_at"] = now_iso()
@@ -138,6 +152,15 @@ def cmd_revise(a) -> int:
 def cmd_policy(a) -> int:
     cp = _load(a.run_dir)
     cp["approval_policy"] = a.policy
+    for st in cp["stages"].values():
+        if not st.get("gated") or st.get("human_approved"):
+            continue
+        if a.policy == "all_at_once" and st["status"] == "awaiting_human":
+            st["status"] = "completed"
+            st["updated_at"] = now_iso()
+        elif a.policy == "per_gate" and st["status"] == "completed":
+            st["status"] = "awaiting_human"
+            st["updated_at"] = now_iso()
     _save(a.run_dir, cp)
     info(f"确认策略 -> {a.policy}")
     return 0
