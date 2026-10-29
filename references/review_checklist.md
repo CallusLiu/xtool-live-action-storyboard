@@ -21,7 +21,8 @@ python scripts/check_run.py runs/<run_id>
 - [ ] 每条 confirmed claim 的 `evidence_excerpt` 打开快照能找到原句。
 - [ ] 必确认项覆盖度里没有 missing；有 pending 的在 gaps 里写清找谁确认。
 - [ ] 外部参考全部是 `style_reference`。
-- [ ] 软件 UI 类 claim 都带版本。
+- [ ] 软件 UI 类 claim 都带版本；网页未显示版本时注明实测日期与「版本未显示」。
+- [ ] 需要展示 Atomm 具体操作时，已先询问该流程的浏览器控制许可；获准后的实测步骤与结果有记录，未实测的界面细节已标待确认。
 - [ ] 给用户的摘要：几篇资料、几条结论、几个待确认，一段话。
 
 ## Proposal

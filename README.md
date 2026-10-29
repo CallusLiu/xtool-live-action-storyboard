@@ -107,6 +107,8 @@ python scripts/check_run.py runs/<run> --no-export
 
 外部网页（`web_search`）不由脚本处理，Claude 用 WebSearch 找到后手工登记，权威固定为 `inspiration_only`，只能作形式参考。
 
+脚本若需要展示 Atomm 的具体功能操作，先征询用户是否允许在其浏览器中实测该流程。获准后记录实际操作与界面反馈，用于核对脚本及录屏分镜；未获准或无法实测时，依正式资料继续规划并标明未核实的界面细节。仅提及 Atomm 或展示成品不触发实测。
+
 ### 飞书：live 与 raw 两种方式
 
 - **live**：`collect_sources.py` 直接调 `lark-cli`。普通安装的 Python 可用。

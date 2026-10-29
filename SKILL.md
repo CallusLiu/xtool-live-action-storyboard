@@ -79,6 +79,12 @@ python scripts/collect_sources.py --run-dir runs/<run> --keywords <机型> <功�
 - 外部形式参考：用 WebSearch 找，手工登记为 `authority: inspiration_only` 的 document，claim 只能是 `style_reference`。
 - 官网页面：把 URL 传给 `--urls`，域名必须在白名单里。support.xtool.com 的文章页可直接抓，但站内搜索不可用：先用 WebSearch 查 `site:support.xtool.com <机型> <主题>` 找到文章地址，再把地址传给 `--urls`。搜索结果页本身不是来源，抓下来的文章才是。产品页（如 `/product/70`）可作种子，脚本会自动跟一层文章链接。
 
+**Atomm 操作按需实测**：若脚本或分镜需要展示 Atomm 某项具体功能的入口、设置、生成 / 导出步骤或界面反馈，先向用户说明准备验证的流程与测试输入，以及已知的 credits 消耗，再询问是否允许控制其浏览器在已登录的 Atomm 中走完该流程。仅提及 Atomm、展示成品或放 CTA 时不触发。用户已明确授权本次同一流程时不重复询问；未获许可前不操作浏览器。
+
+- 获准后使用当前可用的 Chrome / 浏览器控制 Skill，按它的交互与权限规则操作；只执行获准的测试范围。发现额外付费、发布、分享或其他未授权动作时先停下。记录实际入口、输入、逐步操作与可见反馈、最终结果、页面 URL、实测日期，以及可见的界面语言 / 版本和 credits 消耗。不要把一次成功当成所有账号或版本都适用的承诺。
+- 将去敏后的实测记录存入本 run 的 `sources/snapshots/`，在 manifest 中以 `source_id: atomm_live_ui` 手工登记；逐步可核对的 UI 操作按 `references/source_authority_rules.md` 的 Atomm 实测规则写成 claim。用实际动作和结果写脚本的演示动作、预期结果，再安排录屏镜头及必要的界面提示；不把等待过程逐秒照搬。`collect_sources.py` 不负责浏览器实测。
+- 用户不允许、浏览器不可用或流程无法完成时，继续查内部 / 官方说明；无法确认的界面动作和结果写入 `gaps` / `pending_items`，不凭印象补齐。若写 Script 或 Scene Plan 时才发现需要 Atomm 实操，先回到本步骤核实，再写对应内容；这不增加新的 Proposal / Script / Scene Plan 确认关卡。
+
 写完跑校验：
 
 ```bash

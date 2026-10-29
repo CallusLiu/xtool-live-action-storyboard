@@ -6,7 +6,7 @@
 
 | key | 内容 | 缺失时 |
 |---|---|---|
-| `software_version` | 软件名称、版本号、操作系统 | 阻碍 Proposal |
+| `software_version` | 软件名称、版本号、操作系统；Atomm 网页未显示版本时记录实测日期、浏览器并注明「版本未显示」 | 阻碍 Proposal |
 | `ui_path` | 每一步的菜单 / 面板 / 按钮名称与位置，以文档措辞为准 | 阻碍 Script |
 | `expected_result` | 每一步操作后界面应出现什么 | 阻碍 Script |
 

@@ -151,7 +151,7 @@ profiles:
     tone: 简短、只说意图和结果、不念光标
     required_confirmations:
       - key: software_version
-        label: 软件名称、版本号、操作系统
+        label: 软件名称、版本号（网页未显示版本时记录实测日期）、操作系统 / 浏览器
         blocks: [proposal]
       - key: ui_path
         label: 关键 UI 路径（菜单 / 面板 / 按钮名称）
