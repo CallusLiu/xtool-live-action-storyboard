@@ -13,6 +13,7 @@ import checkpoint
 import export_scene_plan
 import export_script
 import validate_research
+import validate_references
 import validate_timing
 import validate_writing
 from _common import group_pending, load_json, run_paths, info
@@ -64,6 +65,10 @@ def main(argv=None) -> int:
         section("validate_writing")
         if validate_writing.main([a.run_dir]) != 0:
             failed.append("validate_writing")
+        if p["scene_json"].exists() and not failed:
+            section("validate_references")
+            if validate_references.main([a.run_dir]) != 0:
+                failed.append("validate_references")
 
     if not a.no_export and not failed:
         if p["script_json"].exists():

@@ -20,6 +20,33 @@
       }
     },
     "global_notes": {"type": "array", "items": {"type": "string"}, "description": "全片通用的拍摄 / 录屏要求"},
+    "reference_search": {
+      "type": "array",
+      "description": "获准后的画面缺口处理记录；按动作分组覆盖全部镜号，非用户分镜表的新列。",
+      "items": {
+        "type": "object", "required": ["id", "shot_ids", "need", "status", "note"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "shot_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "need": {"type": "string", "minLength": 1},
+          "status": {"enum": ["pending", "reused", "captured", "no_match", "blocked", "not_needed"]},
+          "note": {"type": "string", "minLength": 1},
+          "reference_paths": {"type": "array", "items": {"type": "string"}},
+          "attempts": {
+            "type": "array", "maxItems": 2,
+            "items": {
+              "type": "object", "required": ["source", "outcome", "note", "adjustments"], "additionalProperties": false,
+              "properties": {
+                "source": {"type": "string", "minLength": 1},
+                "outcome": {"enum": ["selected", "rejected", "blocked"]},
+                "note": {"type": "string", "minLength": 1},
+                "adjustments": {"type": "integer", "minimum": 0, "maximum": 3}
+              }
+            }
+          }
+        }
+      }
+    },
     "skipped_steps": {
       "type": "array",
       "description": "被引用的流程结论里，明确决定不拍的步骤及原因。漏步检查对这些步骤放行",

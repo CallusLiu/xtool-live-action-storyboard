@@ -62,7 +62,7 @@ jobs:
               if style:
                   assert set(style['properties']['preset']['enum']) == set(writing['styles']), 'Inconsistent style presets'
           print('Release skill checks passed.')
-      - name: Check confirmation gates, presentation modes and reference exports
+      - name: Check confirmation gates, video reference workflow and exports
         shell: python {0}
         run: |
           import base64
@@ -79,6 +79,7 @@ jobs:
           import export_scene_plan
           import export_script
           import validate_timing
+          import validate_references
           from copy import deepcopy
           from _common import group_pending, load_profiles
 
@@ -103,6 +104,8 @@ jobs:
               cp = json.loads((gate / 'checkpoint.json').read_text(encoding='utf-8'))
               assert cp['stages']['script']['status'] == 'completed'
               assert cp['stages']['script']['human_approved'] is False
+              assert quiet(checkpoint.main, 'set', gate, 'scene_plan', 'completed') == 2
+              assert quiet(checkpoint.main, 'references', gate, 'decline', '--notes', 'User declined online video reference search') == 0
               assert quiet(checkpoint.main, 'set', gate, 'scene_plan', 'completed') == 0
               assert quiet(checkpoint.main, 'policy', gate, 'per_gate') == 0
               cp = json.loads((gate / 'checkpoint.json').read_text(encoding='utf-8'))
@@ -222,6 +225,76 @@ jobs:
                   result = check_run.main([str(run), '--no-export'])
               assert result == 0, output.getvalue()
               assert '执行准备：未记录阻碍项' in output.getvalue()
+
+              assert quiet(validate_references.main, run) == 0  # Existing runs remain compatible.
+              workflow = Path(tmp) / 'reference-workflow'
+              assert quiet(checkpoint.main, 'init', workflow, '--content-type', 'product_promo') == 0
+              assert quiet(checkpoint.main, 'references', workflow, 'start') == 2
+              assert quiet(checkpoint.main, 'references', workflow, 'grant') == 2
+              assert quiet(validate_references.main, workflow) == 1
+              assert quiet(checkpoint.main, 'references', workflow, 'grant', '--notes', 'User allowed public video search and frame capture in their browser') == 0
+              assert quiet(checkpoint.main, 'references', workflow, 'start') == 2  # Draft first.
+              draft = deepcopy(scene)
+              def save_draft():
+                  (workflow / 'scene_plan.json').write_text(json.dumps(draft), encoding='utf-8')
+              save_draft()
+              assert quiet(checkpoint.main, 'references', workflow, 'start') == 0
+              assert quiet(validate_references.main, workflow) == 1  # Missing processing records.
+              group = {'id': 'result', 'shot_ids': ['01', '02'], 'need': 'Work and hand position', 'status': 'pending', 'note': 'Needs a visual reference'}
+              draft['reference_search'] = [group]
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1
+              group['status'] = 'no_match'
+              group['note'] = 'The project has not been filmed yet'
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1  # Not a searched candidate.
+              attempt = {'source': ref['source'], 'outcome': 'rejected', 'note': 'Hand blocks the contact point', 'adjustments': 2}
+              group.update(note='Viewed the candidate; contact point is obscured', attempts=[attempt])
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 0
+              group['attempts'] = [deepcopy(attempt) for _ in range(3)]
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1  # Candidate budget.
+              group['attempts'] = [attempt]
+              attempt['adjustments'] = 4
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1  # Seek budget.
+              attempt['adjustments'] = 2
+              group['shot_ids'] = ['01']
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1  # Unreviewed shot 02.
+              group['shot_ids'] = ['01', '02']
+              group['status'] = 'blocked'
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1
+              attempt.update(outcome='blocked', source='Browser connection', note='Connection unavailable')
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 0
+              group.update(status='captured', reference_paths=[ref['path']])
+              attempt.update(outcome='selected', source=ref['source'], note='Clear enough for composition')
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1  # Image not present in this run.
+              (workflow / 'visual_references').mkdir()
+              (workflow / ref['path']).write_bytes(frame.read_bytes())
+              assert quiet(validate_references.main, workflow) == 0
+              for sh in draft['shots']:
+                  sh['reference_images'][0].pop('source_timecode')
+              save_draft()
+              assert quiet(validate_references.main, workflow) == 1
+              for sh in draft['shots']:
+                  sh['reference_images'][0]['source_timecode'] = '00:07'
+              save_draft()
+              for stage in ('research', 'proposal', 'script'):
+                  assert quiet(checkpoint.main, 'set', workflow, stage, 'completed') == 0
+                  if stage != 'research':
+                      assert quiet(checkpoint.main, 'approve', workflow, stage) == 0
+              assert quiet(checkpoint.main, 'set', workflow, 'scene_plan', 'completed') == 0
+              group['status'] = 'pending'
+              save_draft()
+              assert quiet(checkpoint.main, 'approve', workflow, 'scene_plan') == 2
+              assert quiet(checkpoint.main, 'policy', workflow, 'all_at_once') == 2
+              assert quiet(checkpoint.main, 'references', workflow, 'decline', '--notes', 'User does not want further video reference search') == 0
+              assert quiet(checkpoint.main, 'approve', workflow, 'scene_plan') == 0
               frame.unlink()
               assert quiet(validate_timing.main, run) == 1
-          print('Confirmation gate, presentation mode and reference export checks passed.')
+          print('Confirmation gate, presentation mode, video reference workflow and export checks passed.')

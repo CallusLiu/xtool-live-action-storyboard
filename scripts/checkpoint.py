@@ -7,6 +7,7 @@
   python checkpoint.py approve <run_dir> <stage> [--notes "..."]
   python checkpoint.py revise <run_dir> <stage> --notes "用户要改什么"
   python checkpoint.py policy <run_dir> all_at_once|per_gate
+   python checkpoint.py references <run_dir> grant|decline|start [--notes "用户回答及范围"]
   python checkpoint.py status <run_dir>
   python checkpoint.py next   <run_dir>
 
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from _common import (
@@ -64,6 +66,13 @@ def _require_upstream_completed(cp: dict, stage: str) -> None:
             die(f"不能推进 {stage}：上游 {previous} 仍为 {status}。先完成该阶段及其确认。")
 
 
+def _require_reference_review(run_dir: str) -> None:
+    from validate_references import check
+    errors = check(run_dir)
+    if errors:
+        die("不能提交分镜，视频参考流程尚未完成：\n  " + "\n  ".join(errors))
+
+
 def cmd_init(a) -> int:
     p = run_paths(a.run_dir)
     if p["checkpoint"].exists() and not a.force:
@@ -77,6 +86,7 @@ def cmd_init(a) -> int:
         "topic": a.topic or "",
         "created_at": now_iso(),
         "approval_policy": a.policy,
+        "reference_search": {"consent": "pending"},
         "stages": {
             s: {"status": "not_started", "gated": s in gates, "human_approved": False, "version": 1}
             for s in STAGES
@@ -93,6 +103,8 @@ def cmd_set(a) -> int:
     cp = _load(a.run_dir)
     if a.status in ("in_progress", "awaiting_human", "completed"):
         _require_upstream_completed(cp, a.stage)
+    if a.stage == "scene_plan" and a.status in ("awaiting_human", "completed"):
+        _require_reference_review(a.run_dir)
     st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
     status = a.status
     gated = st.get("gated", False) and cp["approval_policy"] == "per_gate"
@@ -116,6 +128,8 @@ def cmd_approve(a) -> int:
     st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
     if st["status"] not in ("awaiting_human", "completed"):
         die(f"不能确认 {a.stage}：当前为 {st['status']}。先完成产物并 set ... completed。")
+    if a.stage == "scene_plan":
+        _require_reference_review(a.run_dir)
     st["status"] = "completed"
     st["human_approved"] = True
     st["updated_at"] = now_iso()
@@ -149,8 +163,32 @@ def cmd_revise(a) -> int:
     return 0
 
 
+def cmd_references(a) -> int:
+    cp = _load(a.run_dir)
+    control = cp.setdefault("reference_search", {"consent": "pending"})
+    if a.action in ("grant", "decline"):
+        if not a.notes.strip():
+            die("须在 --notes 记录用户的实际回答与授权范围，不自行推定许可。")
+        control["consent"] = "granted" if a.action == "grant" else "declined"
+        control["consent_note"] = a.notes
+    else:
+        if control["consent"] != "granted":
+            die("用户尚未允许在线视频检索与浏览器取参考帧，不能启动。")
+        if not run_paths(a.run_dir)["scene_json"].exists():
+            die("先写分镜草稿、明确动作缺口，再启动参考检索。")
+        control.setdefault("started_at", now_iso())
+    _save(a.run_dir, cp)
+    info(f"视频参考授权：{control['consent']}；无需逐视频重复询问同范围许可。")
+    if a.action == "start":
+        info("参考检索已启动：默认整轮 10 分钟预算，每组最多 2 条候选、每条最多 3 次定位调整；达到预算先交付已有结果与具体缺口。")
+    return 0
+
+
 def cmd_policy(a) -> int:
     cp = _load(a.run_dir)
+    scene = cp["stages"].get("scene_plan", {})
+    if a.policy == "all_at_once" and scene.get("status") == "awaiting_human" and not scene.get("human_approved"):
+        _require_reference_review(a.run_dir)
     cp["approval_policy"] = a.policy
     for st in cp["stages"].values():
         if not st.get("gated") or st.get("human_approved"):
@@ -181,6 +219,24 @@ def cmd_status(a) -> int:
     info(f"run: {cp['run_id']}  类型: {cp['content_type']}  策略: {cp['approval_policy']}")
     if cp.get("topic"):
         info(f"主题: {cp['topic']}")
+    control = cp.get("reference_search")
+    if control:
+        info(f"视频参考授权：{control['consent']}，与 Atomm 实测许可分别记录。")
+        scene_path = run_paths(a.run_dir)["scene_json"]
+        try:
+            scene = load_json(scene_path) if scene_path.exists() else {}
+            groups = scene.get("reference_search", []) if isinstance(scene, dict) else []
+        except (OSError, ValueError):
+            groups = []
+        submitted = cp["stages"].get("scene_plan", {}).get("status") in ("awaiting_human", "completed")
+        if submitted and isinstance(groups, list) and groups and all(isinstance(g, dict) and g.get("status") in ("reused", "captured", "no_match", "blocked", "not_needed") for g in groups):
+            info("参考组已有处理结果记录；仍需核对图片质量与具体缺口。")
+        elif control.get("started_at"):
+            try:
+                elapsed = (datetime.fromisoformat(now_iso()) - datetime.fromisoformat(control["started_at"])).total_seconds() / 60
+                info(f"参考流程自启动约 {max(0, elapsed):.1f} 分钟；10 分钟为整轮执行预算，超时停止新增检索并整理已有结果。")
+            except (ValueError, TypeError):
+                info("参考流程启动时间格式无效，请核对记录。")
     info("")
     info(f"{'阶段':<12}{'状态':<16}{'关卡':<6}{'已确认':<8}{'版本':<6}备注")
     for s in STAGES:
@@ -222,6 +278,10 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("policy"); p.add_argument("run_dir")
     p.add_argument("policy", choices=["per_gate", "all_at_once"]); p.set_defaults(fn=cmd_policy)
+
+    p = sub.add_parser("references", help="记录视频搜帧许可或启动已获准流程"); p.add_argument("run_dir")
+    p.add_argument("action", choices=["grant", "decline", "start"])
+    p.add_argument("--notes", default=""); p.set_defaults(fn=cmd_references)
 
     p = sub.add_parser("status"); p.add_argument("run_dir"); p.set_defaults(fn=cmd_status)
     p = sub.add_parser("next"); p.add_argument("run_dir"); p.set_defaults(fn=cmd_next)

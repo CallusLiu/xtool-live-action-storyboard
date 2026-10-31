@@ -51,7 +51,7 @@ description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指
 - 在任何阶段发现需要用户决定的信息、操作许可或登录协助时，使用当前环境可用的提问 / 请求输入工具；不要只在开头调用，也不绑定某个工具名称。没有可用工具时用文字询问并等待实际回复。
 - 已从需求、历史回复或本 run 记录确认的内容不重复问；同一范围的有效授权沿用。把影响后续执行的回答及授权范围简记在对应阶段 `notes`、证据包或实测记录中。
 - 只问影响当前判断或执行的缺口；一次合并相关问题。等待回复时可继续不依赖答案的工作，依赖该回答的动作须等到用户回复后再做。
-- Atomm 实测、图片上传与 Studio 桌面控制按各自规则在执行前询问；登录受阻时请用户协助。公开资料检索、选视频与取参考图由 AI 在任务范围内执行，不逐平台、逐视频或逐图增加确认。
+- Atomm 实测、图片上传与 Studio 桌面控制按各自规则在执行前询问；登录受阻时请用户协助。在线视频检索及使用用户浏览器取参考帧也须先获得本次范围的许可；获准后不逐平台、逐视频或逐图重复问。查文字资料的授权不自动等于浏览器搜帧许可。
 - 风格与画幅在 Proposal 确认中一起审阅，参考画面随 Scene Plan 审阅；保留原有三个确认关卡。`all_at_once` 只跳过中途产物关卡，不代替操作授权、阻断信息的回答或用户登录。
 
 ### 浏览器选择与登录态
@@ -71,11 +71,15 @@ description: "把 xTool 内部知识库、飞书 Wiki、官网资料转成可指
 3. **时长、平台与画幅**：横版还是竖版；未指定时使用 profile 默认值并在 Proposal 明示，未明确竖版时不启用 TikTok 参考搜索。
 4. **表达形式**：有口播（配音或出镜）并配字幕，还是无口播、仅讲解字幕（可配 BGM）。需求未说明时，与其他缺口一起询问并等待回答，不能默认英文口播；形式与文案风格分别确认。已指定的形式不重复问。
 
+同时简要询问是否允许“搜索公开教程视频，并在用户浏览器中截取关键画面作为分镜参考”；可与 Atomm 操作许可合并提问，但两个范围须说清、分别记录，不用仅限 Atomm 的回答代替视频搜帧授权。已有同范围明确许可不再问。
+
 按上面的全流程规则一次询问尚缺的信息；已有答案不再问，可采用的默认值随方案确认。然后：
 
 ```bash
 python scripts/checkpoint.py init runs/<slug>_<YYYYMMDD> --content-type <type> --topic "<一句话>"
 ```
+
+新 run 自动登记视频参考授权为 pending。按用户真实回答运行 `checkpoint.py references <run> grant --notes "<回答与范围>"` 或 `decline --notes "<用户不启用的回答>"`；未回答时可继续独立研究，不能自行填 grant / decline。此记录不新增产物确认关卡，`all_at_once` 也不替代授权。
 
 用户若说「这次一路做完不用逐步确认」，加 `--policy all_at_once`，或事后 `checkpoint.py policy <run> all_at_once`。
 
@@ -186,7 +190,7 @@ python scripts/checkpoint.py set runs/<run> script completed
 - 口播 `voiceover {zh, en}` 与字幕 `subtitle {zh, en}` 从脚本按镜头内容切分；有口播时字幕默认沿用口播，无口播时只写字幕、口播留空。特殊音效 `sfx` 按需填写，BGM 不纳入分镜；屏幕文字 `on_screen_text` 独立记录标题、指引、标注等，并给简短显示建议。
 - `evidence_refs` 指向 claim；流程结论要引用到步（`C36.3`）；为空必须写 `evidence_note`。校验器会做漏步检查：被引用的流程结论里没有镜头的步骤报错，确实不拍的写进 `skipped_steps`。
 - `pending_items` 只写直接阻碍本镜头执行的未知项，不把整段脚本的所有缺口复制给每镜。全片约定写在 `global_notes`；同一阻碍涉及多镜时沿用同一句简短原文，导出会归并并保留适用范围。
-- 先写镜头草稿，主动检查关键操作、部件位置、层序和结果的参考缺口，在首次提交分镜前完成有价值的检索与筛图；不能等用户催补。按 `references/scene_plan_rules.md` 选择来源、UI 状态与取帧方式，相邻镜头合并检索，不逐站搜索或为覆盖率凑图。用 `reference_images` 引用本 run `visual_references/` 下的合格图片，写明参考点、来源与视频时间码；Markdown 表内显示图片，CSV 保留路径。无合格图时说明具体缺口，不要求每镜都有图。
+- 先写镜头草稿，按 `references/scene_plan_rules.md` 的“获准后的搜帧流程”分组处理画面需求；获准后运行 `checkpoint.py references <run> start`，记录候选与结果，不能等用户催补或用“本案例未实拍”跳过找参考。用 `reference_images` 引用合格图片，`reference_search` 记录已复用、取帧、实际淘汰、具体受阻或无需配图的结果；无需每镜都有图，也不在分镜表新增检查列。
 - `global_notes` 写拍摄 / 录屏通用要求。
 - 逐镜对照口播、画面与操作结果，检查信息出现时机、动作时长和风格延续，不能只核对口播拼接一致；写法见分镜规则。`writing_review.md` 只辅助发现文字过载，有提示时由 AI 调整并复查，分镜表不增加检查列。
 
@@ -240,6 +244,7 @@ scripts/
   collect_sources.py          检索三种资料源，登记文档，落快照；--lark-plan 打印飞书 raw 命令
   validate_research.py        来源权威、覆盖度校验
   validate_timing.py          时长、连续性、引用、material_mode 校验
+  validate_references.py      视频搜帧授权、镜号处理与候选结果记录检查
   validate_writing.py         风格设置、英文口播/字幕负担与屏幕文字精简提示
   export_script.py            script.json → script.md
   export_scene_plan.py        scene_plan.json → scene_plan.md + .csv

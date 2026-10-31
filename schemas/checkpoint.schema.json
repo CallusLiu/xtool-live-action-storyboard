@@ -10,6 +10,15 @@
     "topic": {"type": "string"},
     "created_at": {"type": "string"},
     "approval_policy": {"enum": ["per_gate", "all_at_once"], "description": "per_gate 每个关卡停；all_at_once 一路做完最后一起看"},
+    "reference_search": {
+      "type": "object", "required": ["consent"], "additionalProperties": false,
+      "description": "公开视频检索及浏览器取参考帧的独立授权；新 run 自动创建，旧 run 可省略。",
+      "properties": {
+        "consent": {"enum": ["pending", "granted", "declined"]},
+        "consent_note": {"type": "string"},
+        "started_at": {"type": "string"}
+      }
+    },
     "stages": {
       "type": "object",
       "additionalProperties": {
