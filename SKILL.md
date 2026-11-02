@@ -137,8 +137,9 @@ python scripts/collect_sources.py --run-dir runs/<run> --keywords ... --lark-pla
 - 操作与判断须清晰、准确、易执行；表达语气按所选风格。案例中的软件与机器步骤也沿用全片风格，不因进入教学段就退回说明书语气；安全与参数直接准确，不为活泼增添承诺。
 - 备选方案的差异在结构或素材比例。
 - `decision_log` 记一条：为什么推荐这个而不是备选。
-- 在 `writing_style` 记录选定的 `preset`（严谨清晰 / 生动亲切 / 营销活泼）及可选 `notes`，并在方案中显示。用户可在原有方案确认环节更换或补充参考文案，不额外增加问卷；后续脚本、分镜沿用。
+- `writing_style.preset` 是主风格，未指定时按 `writing_profiles.yaml` 的类型默认值选择，案例用生动亲切；`notes` 只作补充，不能用“自然亲切”抵消严谨清晰的主风格。用户另选时在已有 `decision_log` 中以 `decision: writing_style` 记录用户依据，`options_considered` 写默认和所选 preset；不自行改回其他风格。
 - 将已确认的表达形式记为 `presentation_mode: voiceover / subtitles_only`，并在方案中明示；成片语言与录屏界面语言分开说明。新任务写入该字段，旧产物省略时保持兼容，不推断为已确认口播。
+- 在 `writing_sample {context, zh, en}` 写一小段对应实际情境的代表性文案，显示在原方案中随方案一起确认；口播体现实际说法，纯字幕体现阅读方式，不用形容词代替样例。新 run 的方案提交会检查这些设置，旧产物保持兼容；不增加确认关卡，也不在 Proposal 提前扩写全片脚本。
 
 自查 `references/review_checklist.md` 的 Proposal 段，然后：
 
@@ -167,7 +168,8 @@ python scripts/checkpoint.py approve runs/<run> proposal --notes "<用户的话>
 - 引用了 pending claim 的段落写 `pending_items`。
 - 产品功能教学、案例制作与售后类 `global_safety_note` 必填，该段有风险就写 `risk_note`；提示依据本机型与本次操作的适用要求。
 - 不输出 AI 视频提示词。
-- 写作前读取 `config/writing_profiles.yaml` 中所选风格的 guidance，按分镜规则通读口播，检查实际措辞、节奏与语气是否体现该风格；不能只填写 preset。文字检查提示明显过载时，由 AI 结合画面调整措辞、分句或展示时长，再复查；不机械截字或删除关键条件。
+- 写作前读取已确认方案的主风格、`writing_sample` 和对应 guidance。按画面把操作写成适合观众听懂的讲解，择要说明目的、变化或判断，不把每段写成指令清单，也不逐段套固定句式；具体写法与通读审阅见分镜规则。未核实的工艺留在 `pending_items`，不以“按经验证的方法”等制作备注代替正式口播。
+- 成稿后由 AI 连贯通读，逐段核对样例语气、教学信息和当前画面，发现拗口、空泛或风格漂移先改稿，再做文字负担检查；在现有 Script 阶段 notes 简记关键修改即可。文字检查只辅助定位明显过载，不代替语义审阅，也不机械截字或删除关键条件。
 
 ```bash
 python scripts/validate_timing.py runs/<run>
@@ -245,7 +247,7 @@ scripts/
   validate_research.py        来源权威、覆盖度校验
   validate_timing.py          时长、连续性、引用、material_mode 校验
   validate_references.py      视频搜帧授权、镜号处理与候选结果记录检查
-  validate_writing.py         风格设置、英文口播/字幕负担与屏幕文字精简提示
+  validate_writing.py         风格与样例设置、英文口播/字幕负担与屏幕文字精简提示
   export_script.py            script.json → script.md
   export_scene_plan.py        scene_plan.json → scene_plan.md + .csv
   check_run.py                一键跑完以上校验与导出

@@ -62,7 +62,7 @@ jobs:
               if style:
                   assert set(style['properties']['preset']['enum']) == set(writing['styles']), 'Inconsistent style presets'
           print('Release skill checks passed.')
-      - name: Check confirmation gates, video reference workflow and exports
+      - name: Check confirmation gates, writing plans, video references and exports
         shell: python {0}
         run: |
           import base64
@@ -80,6 +80,7 @@ jobs:
           import export_script
           import validate_timing
           import validate_references
+          import validate_writing
           from copy import deepcopy
           from _common import group_pending, load_profiles
 
@@ -93,6 +94,10 @@ jobs:
           with tempfile.TemporaryDirectory() as tmp:
               gate = Path(tmp) / 'gate'
               assert quiet(checkpoint.main, 'init', gate, '--content-type', 'product_promo') == 0
+              # Isolate the legacy gate state machine; writing-plan checks are exercised below.
+              gate_cp = json.loads((gate / 'checkpoint.json').read_text(encoding='utf-8'))
+              gate_cp.pop('writing_sample_required')
+              (gate / 'checkpoint.json').write_text(json.dumps(gate_cp), encoding='utf-8')
               assert quiet(checkpoint.main, 'set', gate, 'script', 'in_progress') == 2
               assert quiet(checkpoint.main, 'approve', gate, 'research') == 2
               assert quiet(checkpoint.main, 'set', gate, 'research', 'completed') == 0
@@ -229,6 +234,9 @@ jobs:
               assert quiet(validate_references.main, run) == 0  # Existing runs remain compatible.
               workflow = Path(tmp) / 'reference-workflow'
               assert quiet(checkpoint.main, 'init', workflow, '--content-type', 'product_promo') == 0
+              workflow_cp = json.loads((workflow / 'checkpoint.json').read_text(encoding='utf-8'))
+              workflow_cp.pop('writing_sample_required')
+              (workflow / 'checkpoint.json').write_text(json.dumps(workflow_cp), encoding='utf-8')
               assert quiet(checkpoint.main, 'references', workflow, 'start') == 2
               assert quiet(checkpoint.main, 'references', workflow, 'grant') == 2
               assert quiet(validate_references.main, workflow) == 1
@@ -295,6 +303,42 @@ jobs:
               assert quiet(checkpoint.main, 'policy', workflow, 'all_at_once') == 2
               assert quiet(checkpoint.main, 'references', workflow, 'decline', '--notes', 'User does not want further video reference search') == 0
               assert quiet(checkpoint.main, 'approve', workflow, 'scene_plan') == 0
+
+              voice = Path(tmp) / 'writing-plan'
+              assert quiet(checkpoint.main, 'init', voice, '--content-type', 'case_tutorial') == 0
+              assert quiet(checkpoint.main, 'set', voice, 'research', 'completed') == 0
+              assert quiet(checkpoint.main, 'set', voice, 'proposal', 'completed') == 2
+              voice_plan = deepcopy(proposal)
+              voice_plan.update(content_type='case_tutorial', writing_style={'preset': 'friendly_lively'})
+              def save_voice():
+                  (voice / 'proposal.json').write_text(json.dumps(voice_plan), encoding='utf-8')
+              save_voice()
+              assert quiet(validate_writing.main, voice) == 1  # A label alone is not a writing sample.
+              assert quiet(checkpoint.main, 'set', voice, 'proposal', 'completed') == 2
+              voice_plan['writing_sample'] = {'context': 'Opening on the finished gift', 'zh': '我们来做一份小礼物，先从设计开始。', 'en': "Let's make a small gift. We'll start with the design."}
+              save_voice()
+              assert quiet(validate_writing.main, voice) == 0
+              voice_plan['writing_style'] = {'preset': 'clear_precise', 'notes': '自然亲切'}
+              save_voice()
+              assert quiet(validate_writing.main, voice) == 1  # Notes cannot silently replace the default preset.
+              voice_plan['decision_log'] = [{'decision': 'writing_style', 'options_considered': ['friendly_lively', 'clear_precise'], 'reason': 'User explicitly asked for concise technical narration.'}]
+              save_voice()
+              assert quiet(validate_writing.main, voice) == 0  # An explicit user choice is valid.
+              voice_plan['writing_sample']['en'] = ' '
+              save_voice()
+              assert quiet(checkpoint.main, 'set', voice, 'proposal', 'completed') == 2
+              voice_plan['writing_sample']['en'] = "Let's make a small gift. We'll start with the design."
+              voice_plan['presentation_mode'] = 'subtitles_only'
+              save_voice()
+              assert quiet(validate_writing.main, voice) == 0  # Sample also supports subtitle-led work.
+              assert quiet(checkpoint.main, 'set', voice, 'proposal', 'completed') == 0
+              sample = voice_plan.pop('writing_sample')
+              save_voice()
+              assert quiet(checkpoint.main, 'approve', voice, 'proposal') == 2
+              assert quiet(checkpoint.main, 'policy', voice, 'all_at_once') == 2
+              voice_plan['writing_sample'] = sample
+              save_voice()
+              assert quiet(checkpoint.main, 'approve', voice, 'proposal') == 0
               frame.unlink()
               assert quiet(validate_timing.main, run) == 1
-          print('Confirmation gate, presentation mode, video reference workflow and export checks passed.')
+          print('Confirmation gate, writing plan, presentation mode, video reference workflow and export checks passed.')

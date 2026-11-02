@@ -21,6 +21,15 @@
         "notes": {"type": "string", "description": "可选自定义要求或参考文案，不改变已核实的事实"}
       }
     },
+    "writing_sample": {
+      "type": "object", "required": ["context", "zh", "en"], "additionalProperties": false,
+      "description": "随方案一起审阅的一小段代表性文案；口播按听觉写，纯字幕按阅读写。新 run 必填，旧产物可省略。",
+      "properties": {
+        "context": {"type": "string", "minLength": 1, "description": "对应的画面、操作或开场情境"},
+        "zh": {"type": "string", "minLength": 1, "description": "内部对照，不增加英文中没有的事实"},
+        "en": {"type": "string", "minLength": 1, "description": "实际英文说法，体现所选风格，不写风格形容词"}
+      }
+    },
     "aspect_ratio": {"type": "string"},
     "language": {"type": "string"},
     "presentation_mode": {

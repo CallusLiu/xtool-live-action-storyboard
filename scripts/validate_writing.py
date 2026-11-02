@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""辅助定位明显英文文字过载，输出 writing_review.md 供 AI 调整后复查。
+"""检查方案风格与样例设置，辅助定位明显英文文字过载，输出 writing_review.md。
 
 用法：python validate_writing.py <run_dir>
 密度问题只给提示，不评判文案风格或自动改稿；格式、设置或配置错误返回非零。
@@ -125,6 +125,32 @@ def review(script: dict | None, scene: dict | None, limits: dict) -> list[str]:
     return notes
 
 
+def check_writing_plan(proposal: dict | None, config: dict, required: bool = False) -> list[str]:
+    """检查明确的方案设置与样例，不评判语气或对文案打分。调用前先校验 schema。"""
+    if proposal is None:
+        return ["新 run 缺少方案：先确认表达形式、主风格与代表性文案。"] if required else []
+    errors: list[str] = []
+    sample = proposal.get("writing_sample")
+    if required:
+        if proposal.get("presentation_mode") not in ("voiceover", "subtitles_only"):
+            errors.append("新 run 须先记录用户确认的 presentation_mode，不能用文案风格代替表达形式。")
+        if not proposal.get("writing_style"):
+            errors.append("新 run 须在 writing_style.preset 记录主风格，不能只在备注描述语气。")
+        if sample is None:
+            errors.append("新 run 缺少 writing_sample：在原方案中提供 context、zh、en 的一小段实际文案，随方案一起确认。")
+    if sample is not None and any(not sample[key].strip() for key in ("context", "zh", "en")):
+        errors.append("writing_sample 的情境和双语文案不能只有空白。")
+    if required and proposal.get("writing_style"):
+        default = config["default_by_content_type"].get(proposal["content_type"], config["default_style"])
+        selected = proposal["writing_style"]["preset"]
+        decisions = proposal.get("decision_log", [])
+        documented = any(d["decision"] == "writing_style" and d["reason"].strip()
+                         and {default, selected} <= set(d["options_considered"]) for d in decisions)
+        if selected != default and not documented:
+            errors.append(f"主风格 {selected} 偏离类型默认 {default}：未指定时沿用默认；用户另选时在 decision_log 中以 writing_style 记录用户依据与两个 preset，不能用 notes 抵消主风格。")
+    return errors
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("run_dir")
@@ -142,6 +168,8 @@ def main(argv=None) -> int:
             info(f"[错误] {error}")
         return 1
     config = load_writing_profiles()
+    cp = load_json(paths["checkpoint"]) if paths["checkpoint"].exists() else {}
+    errors.extend(check_writing_plan(objects.get("proposal"), config, cp.get("writing_sample_required", False)))
     limits = config["review_limits"]
     for key in ("voiceover_wpm", "subtitle_cps", "screen_recording_factor", "numeric_detail_factor",
                 "screen_text_max_words", "screen_text_max_chars", "overload_ratio"):

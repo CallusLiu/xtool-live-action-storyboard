@@ -9,6 +9,7 @@
     "content_type": {"type": "string", "enum": ["machine_training", "case_tutorial", "product_unboxing", "service_troubleshooting", "software_tutorial", "product_promo"]},
     "topic": {"type": "string"},
     "created_at": {"type": "string"},
+    "writing_sample_required": {"type": "boolean", "description": "新 run 启用风格及代表性文案的方案提交检查；旧 run 省略时保持兼容。"},
     "approval_policy": {"enum": ["per_gate", "all_at_once"], "description": "per_gate 每个关卡停；all_at_once 一路做完最后一起看"},
     "reference_search": {
       "type": "object", "required": ["consent"], "additionalProperties": false,

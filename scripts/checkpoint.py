@@ -33,6 +33,7 @@ from _common import (
     dump_json,
     load_json,
     load_profiles,
+    load_writing_profiles,
     now_iso,
     run_paths,
     validate_schema,
@@ -73,6 +74,21 @@ def _require_reference_review(run_dir: str) -> None:
         die("不能提交分镜，视频参考流程尚未完成：\n  " + "\n  ".join(errors))
 
 
+def _require_writing_plan(run_dir: str, cp: dict) -> None:
+    if not cp.get("writing_sample_required"):
+        return
+    from validate_writing import check_writing_plan
+    path = run_paths(run_dir)["proposal_json"]
+    if not path.exists():
+        die("不能提交方案：先写清表达形式、主风格及一小段代表性文案。")
+    proposal = load_json(path)
+    errors = validate_schema(proposal, "proposal")
+    if not errors:
+        errors = check_writing_plan(proposal, load_writing_profiles(), required=True)
+    if errors:
+        die("不能提交方案，文案设置尚未齐备：\n  " + "\n  ".join(errors))
+
+
 def cmd_init(a) -> int:
     p = run_paths(a.run_dir)
     if p["checkpoint"].exists() and not a.force:
@@ -86,6 +102,7 @@ def cmd_init(a) -> int:
         "topic": a.topic or "",
         "created_at": now_iso(),
         "approval_policy": a.policy,
+        "writing_sample_required": True,
         "reference_search": {"consent": "pending"},
         "stages": {
             s: {"status": "not_started", "gated": s in gates, "human_approved": False, "version": 1}
@@ -105,6 +122,8 @@ def cmd_set(a) -> int:
         _require_upstream_completed(cp, a.stage)
     if a.stage == "scene_plan" and a.status in ("awaiting_human", "completed"):
         _require_reference_review(a.run_dir)
+    if a.stage == "proposal" and a.status in ("awaiting_human", "completed"):
+        _require_writing_plan(a.run_dir, cp)
     st = cp["stages"].setdefault(a.stage, {"status": "not_started"})
     status = a.status
     gated = st.get("gated", False) and cp["approval_policy"] == "per_gate"
@@ -130,6 +149,8 @@ def cmd_approve(a) -> int:
         die(f"不能确认 {a.stage}：当前为 {st['status']}。先完成产物并 set ... completed。")
     if a.stage == "scene_plan":
         _require_reference_review(a.run_dir)
+    if a.stage == "proposal":
+        _require_writing_plan(a.run_dir, cp)
     st["status"] = "completed"
     st["human_approved"] = True
     st["updated_at"] = now_iso()
@@ -186,6 +207,9 @@ def cmd_references(a) -> int:
 
 def cmd_policy(a) -> int:
     cp = _load(a.run_dir)
+    proposal = cp["stages"].get("proposal", {})
+    if a.policy == "all_at_once" and proposal.get("status") == "awaiting_human" and not proposal.get("human_approved"):
+        _require_writing_plan(a.run_dir, cp)
     scene = cp["stages"].get("scene_plan", {})
     if a.policy == "all_at_once" and scene.get("status") == "awaiting_human" and not scene.get("human_approved"):
         _require_reference_review(a.run_dir)
